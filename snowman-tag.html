@@ -79,7 +79,7 @@
     #feed { top: 96px; right: 10px; font-size: 12px; }
   }
 </style>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
 </head>
 <body>
@@ -99,7 +99,8 @@
     <div id="stepRoom" hidden>
       <div class="small">방 코드</div>
       <div id="roomCode" class="code"></div>
-      <button id="btnCopy" class="gray">초대 링크 복사</button>
+      <button id="btnCopy" class="gray">📨 친구 초대 링크 보내기</button>
+      <div id="hostNote" class="small" hidden>방장은 친구들이 다 들어올 때까지 이 화면을 켜 두세요. 잠깐 카톡에 다녀오는 건 괜찮아요.</div>
       <ul id="plist"></ul>
       <button id="btnStart" class="full" hidden>게임 시작</button>
       <div id="waitTxt" class="small">방장이 시작하길 기다리는 중…</div>
@@ -533,8 +534,9 @@ function musicBoxNote(vol) {
 }
 
 // ───────────────────────── 상태 ─────────────────────────
-let peer = null, isHost = false, myId = null, hostConn = null, roomCode = '';
-const conns = new Map();      // (방장) peerId -> conn
+let net = null, netGen = 0, isHost = false, myId = null, roomCode = '';
+const lastSeen = new Map();   // (방장) playerId -> 마지막으로 소식 받은 시각
+let lastHost = 0, helloTimer = 0, joinTimer = 0;
 const players = new Map();    // id -> {id,name,color,x,z,r,m,tagger,av, tx,tz,tr, px,pz}
 let phase = 'menu';           // menu | lobby | play | end
 let timeLeft = GAME_DUR, freezeLeft = 0, endAt = 0, freezeUntil = 0, soloPractice = false;
@@ -548,64 +550,132 @@ function myName() { return ($('name').value.trim() || '하찮은 콩' + Math.flo
 function genCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; let s = ''; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 
 const params = new URLSearchParams(location.search);
-if (params.get('room')) $('code').value = params.get('room').toUpperCase();
+if (params.get('room')) {
+  $('code').value = params.get('room').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+  setTimeout(() => showErr(`초대받은 방: ${$('code').value} — 닉네임을 적고 초록색 [참가]를 누르세요`), 0);
+}
 $('name').value = localStorage.getItem('snowtag-name') || '';
 
 // ───────────────────────── 네트워크: 방장 ─────────────────────────
 function cleanCode() { const v = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); $('code').value = v; return v; }
-function resetPeer() { if (peer) { try { peer.destroy(); } catch (e) {} } peer = null; }
-function createRoom(retry = 0) {
+// 폰끼리 직접 연결(WebRTC)은 데이터·학교 와이파이에서 자주 막혀서,
+// 무료 공개 중계 서버(MQTT over WebSocket)를 거쳐 주고받는다. 모든 기기가 같은 서버를 쓰도록 순서대로 시도.
+const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+const TOPIC = 'gongpo-snowman/v2/';
+function connectBroker(i = 0) {
+  return new Promise((res, rej) => {
+    if (i >= BROKERS.length) return rej(new Error('no broker'));
+    const c = mqtt.connect(BROKERS[i], { clientId: 'gs_' + Math.random().toString(36).slice(2, 12), clean: true, connectTimeout: 6000, reconnectPeriod: 1500, keepalive: 20 });
+    let done = false;
+    const t = setTimeout(() => { if (done) return; done = true; try { c.end(true); } catch (e) {} connectBroker(i + 1).then(res, rej); }, 7000);
+    c.once('connect', () => { if (done) return; done = true; clearTimeout(t); res(c); });
+  });
+}
+function pub(sub, obj, opts) { if (net) net.publish(TOPIC + roomCode + sub, JSON.stringify(obj), opts || { qos: 0 }); }
+function resetNet() {
+  netGen++;
+  clearInterval(helloTimer); clearTimeout(joinTimer);
+  if (net) { try { net.end(true); } catch (e) {} }
+  net = null; isHost = false; lastSeen.clear();
+}
+const resetPeer = resetNet;
+// 방 코드에 남아 있는 '방 있음' 표시(retained)를 1.8초 동안 엿본다
+function peekRoom(code) {
+  return new Promise(res => {
+    const t = TOPIC + code + '/room'; let got = null; const c = net;
+    const h = (topic, buf) => { if (topic === t) { try { got = buf.length ? JSON.parse(buf.toString()) : null; } catch (e) {} } };
+    c.on('message', h); c.subscribe(t);
+    setTimeout(() => { c.removeListener('message', h); c.unsubscribe(t); res(got); }, 1800);
+  });
+}
+function onNetMsg(topic, buf) {
+  let d; try { d = JSON.parse(buf.toString()); } catch (e) { return; }
+  if (!d || typeof d !== 'object') return;
+  if (isHost && topic.endsWith('/up')) hostOnData(String(d.from || ''), d);
+  else if (!isHost && topic.endsWith('/down')) clientOnData(d);
+}
+function announce() { if (isHost) pub('/room', { host: myId, ts: Date.now() }, { qos: 0, retain: true }); }
+
+async function createRoom() {
   initAudio();
   localStorage.setItem('snowtag-name', $('name').value.trim());
   const want = cleanCode();
   if (want.length > 0 && want.length < 4) { showErr('방 코드는 4자리로 적어 주세요. (비워 두면 자동)'); return; }
   const chosen = want.length === 4;
   showErr('방 만드는 중…');
-  roomCode = chosen ? want : genCode();
-  peer = new Peer(PREFIX + roomCode, { debug: 0 });
-  peer.on('open', id => {
-    myId = id; isHost = true; showErr('');
-    addPlayer({ id, name: myName(), color: 0 });
-    me = players.get(id);
-    enterRoom();
-    broadcastLobby();
-  });
-  peer.on('connection', c => {
-    c.on('data', d => hostOnData(c, d));
-    c.on('close', () => hostDrop(c.peer));
-    c.on('error', () => hostDrop(c.peer));
-  });
-  peer.on('error', e => {
-    if (phase !== 'menu') return;
-    resetPeer();
-    if (e.type === 'unavailable-id' && chosen) showErr(`'${roomCode}' 방이 이미 있어요. [참가]를 누르거나 다른 코드를 적어 주세요.`);
-    else if (e.type === 'unavailable-id' && retry < 3) createRoom(retry + 1);
-    else showErr('연결 오류: ' + e.type + ' (네트워크를 바꿔 다시 시도해 주세요)');
-  });
+  const gen = netGen;
+  let c; try { c = await connectBroker(); } catch (e) { if (gen === netGen) showErr('서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); return; }
+  if (gen !== netGen) { c.end(true); return; }
+  net = c;
+  for (let tries = 0; tries < 4; tries++) {
+    roomCode = chosen ? want : genCode();
+    const info = await peekRoom(roomCode);
+    if (gen !== netGen) return;
+    const busy = info && info.host && Date.now() - info.ts < 60000;
+    if (!busy) break;
+    if (chosen) { resetNet(); showErr(`'${roomCode}' 방이 이미 있어요. [참가]를 누르거나 다른 코드를 적어 주세요.`); return; }
+  }
+  myId = PREFIX + roomCode; isHost = true; showErr('');
+  net.on('message', onNetMsg);
+  net.on('connect', () => { if (isHost) { announce(); broadcastLobby(); } });   // 폰이 잠깐 꺼졌다 돌아와 재접속한 경우
+  net.subscribe(TOPIC + roomCode + '/up');
+  announce();
+  addPlayer({ id: myId, name: myName(), color: 0 });
+  me = players.get(myId);
+  enterRoom();
+  broadcastLobby();
 }
-function hostOnData(c, d) {
-  if (!d || typeof d !== 'object') return;
+function sendTo(id, msg) { pub('/down', { ...msg, to: id }); }
+function hostOnData(from, d) {
+  if (!from || from === myId) return;
+  if (players.has(from)) lastSeen.set(from, Date.now());
   if (d.t === 'hello') {
-    if (phase !== 'lobby') { c.send({ t: 'kick', msg: '이미 게임이 진행 중이에요. 끝나면 다시 들어와 주세요.' }); setTimeout(() => c.close(), 300); return; }
-    if (players.size >= 8) { c.send({ t: 'kick', msg: '방이 꽉 찼어요 (최대 8명).' }); setTimeout(() => c.close(), 300); return; }
+    if (players.has(from)) { broadcastLobby(); return; }
+    if (phase !== 'lobby') { sendTo(from, { t: 'kick', msg: '이미 게임이 진행 중이에요. 끝나면 다시 [참가]를 눌러 주세요.' }); return; }
+    if (players.size >= 8) { sendTo(from, { t: 'kick', msg: '방이 꽉 찼어요 (최대 8명).' }); return; }
     const used = new Set([...players.values()].map(p => p.color));
     let color = 0; while (used.has(color)) color++;
-    conns.set(c.peer, c);
-    addPlayer({ id: c.peer, name: String(d.name || '콩').slice(0, 8), color });
+    addPlayer({ id: from, name: String(d.name || '콩').slice(0, 8), color });
+    lastSeen.set(from, Date.now());
     broadcastLobby();
   } else if (d.t === 'pos') {
-    const p = players.get(c.peer); if (!p || phase !== 'play') return;
+    const p = players.get(from); if (!p || phase !== 'play') return;
     if ([d.x, d.z, d.r].every(Number.isFinite)) { p.tx = clamp(d.x, -MAP, MAP); p.tz = clamp(d.z, -MAP, MAP); p.tr = d.r; p.m = d.m | 0; }
-  }
+  } else if (d.t === 'bye') hostDrop(from);
 }
 function hostDrop(id) {
-  if (!conns.has(id)) return;
-  conns.delete(id);
+  if (!players.has(id) || id === myId) return;
+  lastSeen.delete(id);
   broadcast({ t: 'leave', id });
   if (phase === 'lobby') broadcastLobby();
 }
-function broadcast(msg) { for (const c of conns.values()) { try { c.open && c.send(msg); } catch (e) {} } handle(msg); }
+function broadcast(msg) { pub('/down', msg); handle(msg); }
 function broadcastLobby() { broadcast({ t: 'lobby', players: [...players.values()].map(p => ({ id: p.id, name: p.name, color: p.color })) }); }
+// 2초마다: 방장은 생존 신호 + 응답 없는 참가자 정리, 참가자는 생존 신호 + 방장 끊김 감지
+setInterval(() => {
+  if (!net) return;
+  const now = Date.now();
+  if (isHost) {
+    if (phase === 'lobby') pub('/down', { t: 'lobby', players: [...players.values()].map(p => ({ id: p.id, name: p.name, color: p.color })) });
+    else pub('/down', { t: 'hb' });
+    const limit = phase === 'play' ? 12000 : 40000;
+    for (const [id, t] of [...lastSeen]) if (now - t > limit) hostDrop(id);
+  } else if (phase !== 'menu') {
+    pub('/up', { t: 'ping', from: myId });
+    if (now - lastHost > (phase === 'play' ? 15000 : 60000)) hostGone();
+  }
+}, 2000);
+setInterval(() => { if (isHost && net) announce(); }, 15000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !net) return;
+  if (isHost) { announce(); if (phase === 'lobby') broadcastLobby(); }
+  else lastHost = Date.now();   // 내 폰이 잠깐 꺼졌던 것이니 바로 끊김 처리하지 않는다
+});
+addEventListener('pagehide', () => {
+  if (!net) return;
+  if (isHost) net.publish(TOPIC + roomCode + '/room', '', { retain: true });   // 빈 retained = 방 없앰
+  else pub('/up', { t: 'bye', from: myId });
+});
 
 function hostStart() {
   const ids = [...players.keys()];
@@ -654,27 +724,42 @@ function hostReset() {
 setInterval(() => { if (isHost) hostTick(); else sendPos(); }, 66);
 
 // ───────────────────────── 네트워크: 참가자 ─────────────────────────
-function joinRoom() {
+function sayHello() { pub('/up', { t: 'hello', from: myId, name: myName() }); }
+async function joinRoom() {
   const code = cleanCode();
   if (code.length !== 4) { showErr('방 코드 4자리를 입력해 주세요.'); return; }
   initAudio(); showErr('접속 중…');
   localStorage.setItem('snowtag-name', $('name').value.trim());
-  roomCode = code;
-  peer = new Peer({ debug: 0 });
-  const timeout = setTimeout(() => { if (phase === 'menu') showErr('방을 찾지 못했어요. 코드를 확인하거나 네트워크(와이파이↔데이터)를 바꿔 보세요.'); }, 12000);
-  peer.on('open', id => {
-    myId = id;
-    hostConn = peer.connect(PREFIX + code, { serialization: 'json', reliable: true });
-    hostConn.on('open', () => hostConn.send({ t: 'hello', name: myName() }));
-    hostConn.on('data', d => { if (phase === 'menu' && d.t === 'lobby') { clearTimeout(timeout); showErr(''); } handle(d); });
-    hostConn.on('close', () => hostGone());
-  });
-  peer.on('error', e => {
-    if (phase !== 'menu') return;
-    clearTimeout(timeout); resetPeer();
-    if (e.type === 'peer-unavailable') showErr(`'${code}' 방은 아직 없어요. 이 코드로 새 방을 열려면 [방 만들기]를 누르세요.`);
-    else showErr('연결 오류: ' + e.type);
-  });
+  const gen = netGen;
+  let c; try { c = await connectBroker(); } catch (e) { if (gen === netGen) showErr('서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); return; }
+  if (gen !== netGen) { c.end(true); return; }
+  net = c; isHost = false; roomCode = code;
+  myId = 'p' + Math.random().toString(36).slice(2, 10);
+  const info = await peekRoom(code);
+  if (gen !== netGen) return;
+  if (!info || !info.host || Date.now() - info.ts > 30 * 60000) {
+    resetNet(); showErr(`'${code}' 방을 찾지 못했어요. 코드를 다시 확인하거나, 이 코드로 새 방을 열려면 [방 만들기]를 누르세요.`); return;
+  }
+  net.on('message', onNetMsg);
+  net.subscribe(TOPIC + code + '/down', () => sayHello());
+  lastHost = Date.now();
+  helloTimer = setInterval(() => { if (phase === 'menu') sayHello(); else clearInterval(helloTimer); }, 1500);
+  if (Date.now() - info.ts > 40000) showErr('방장 응답을 기다리는 중… (방장 폰에서 게임 화면이 켜져 있어야 해요)');
+  joinTimer = setTimeout(() => {
+    if (phase === 'menu' && gen === netGen) { resetNet(); showErr('방장이 응답하지 않아요. 방장 폰에서 게임 화면을 켜 둔 채로 다시 [참가]를 눌러 주세요.'); }
+  }, 25000);
+}
+function clientOnData(d) {
+  if (d.to && d.to !== myId) return;
+  lastHost = Date.now();
+  if (d.t === 'kick') { if (phase === 'menu') { resetNet(); showErr(d.msg); } return; }
+  if (d.t === 'hb') return;
+  if (d.t === 'lobby' && !d.players.some(p => p.id === myId)) { sayHello(); return; }   // 아직 안 들어갔거나 빠졌으면 다시 인사
+  if (phase === 'menu') {
+    if (d.t !== 'lobby') return;
+    clearInterval(helloTimer); clearTimeout(joinTimer); showErr('');
+  }
+  handle(d);
 }
 function hostGone() {
   if (phase === 'menu') return;
@@ -686,8 +771,8 @@ function hostGone() {
   document.exitPointerLock?.();
 }
 function sendPos() {
-  if (phase !== 'play' || !hostConn || !hostConn.open || !me) return;
-  hostConn.send({ t: 'pos', x: +me.x.toFixed(2), z: +me.z.toFixed(2), r: +me.r.toFixed(2), m: me.m });
+  if (phase !== 'play' || !net || !net.connected || !me) return;
+  pub('/up', { t: 'pos', from: myId, x: +me.x.toFixed(2), z: +me.z.toFixed(2), r: +me.r.toFixed(2), m: me.m });
 }
 
 // ───────────────────────── 공통 메시지 처리 ─────────────────────────
@@ -781,7 +866,7 @@ function enterRoom() {
   setPlaying(false);
   $('lobby').style.display = 'flex'; $('end').style.display = 'none'; $('hud').style.display = 'none';
   setStep('room'); $('roomCode').textContent = roomCode;
-  $('btnStart').hidden = !isHost; $('waitTxt').hidden = isHost;
+  $('btnStart').hidden = !isHost; $('waitTxt').hidden = isHost; $('hostNote').hidden = !isHost;
 }
 function renderPlist() {
   const ul = $('plist'); ul.innerHTML = '';
@@ -814,8 +899,12 @@ $('btnStart').onclick = () => { if (isHost && phase === 'lobby') { goLandscape()
 $('btnAgain').onclick = () => { if (isHost) hostReset(); };
 $('btnCopy').onclick = async () => {
   const url = location.origin + location.pathname + '?room=' + roomCode;
-  try { await navigator.clipboard.writeText(url); $('btnCopy').textContent = '복사됨! ✔'; } catch (e) { $('btnCopy').textContent = url; }
-  setTimeout(() => $('btnCopy').textContent = '초대 링크 복사', 2000);
+  const label = $('btnCopy').textContent;
+  if (TOUCH && navigator.share) {   // 폰: 카톡 등으로 바로 보내기
+    try { await navigator.share({ title: '공포의 눈사람', text: `☃️ 공포의 눈사람 같이 하자! 방 코드 ${roomCode}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); $('btnCopy').textContent = '복사됨! 카톡에 붙여넣기 ✔'; } catch (e) { $('btnCopy').textContent = url; }
+  setTimeout(() => $('btnCopy').textContent = label, 2500);
 };
 
 // ───────────────────────── 입력 ─────────────────────────
