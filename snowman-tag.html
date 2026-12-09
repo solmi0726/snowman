@@ -146,6 +146,9 @@ window.__inAppTarget = function (ua, url) {
       ☃️ 눈사람에게 잡히면 <b>나도 눈사람</b>이 됩니다.<br>
       ⏰ <b>3분</b> 버티면 도망자 승리, 전원 잡히면 눈사람 승리.<br>
       🔔 뛰면 방울 소리가 나서 들킵니다.<br>
+      🎩 빛나는 눈사람 모자를 주우면 3초 동안 눈사람으로 변장!<br>
+      💉 잡힌 눈사람은 바닥의 백신을 주우면 다시 사람으로! (처음 술래는 불가)<br>
+      👣 도망자는 지나간 자리에 발자국이 3초 동안 남아요.<br>
       ⌨️ PC: WASD 이동 · 스페이스바/Shift 달리기 · 마우스/←→ 시점<br>
       📱 폰(가로 화면): 왼쪽 엄지로 이동 · 오른쪽 드래그로 시점 · 🏃 버튼 달리기
     </div>
@@ -191,7 +194,8 @@ const COLORS = [0xff6b6b, 0x4dabf7, 0x69db7c, 0xffd43b, 0xda77f2, 0xff922b, 0x63
 const MAP = 38;              // 이동 가능 범위 (±)
 const GAME_DUR = 180;        // 3분
 const FREEZE = 6;            // 술래 출발 대기
-const TAG_DIST = 1.15;
+const TAG_DIST = 1.45;   // 눈사람 몸(발밑 눈 웅덩이 포함)에 닿기만 해도 감염
+const TAG_SLACK = 3;     // 화면에서 닿았다는 신고를 받을 때 통신 지연만큼 봐주는 거리
 const SPD_WALK = 4.4, SPD_RUN = 7.4, SPD_SNOW = 5.7;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -488,6 +492,102 @@ function makeLabel(text, color) {
   return s;
 }
 
+// ───────────── 변장 아이템: 눈사람 모자 (도망자가 주우면 3초간 겉모습만 눈사람) ─────────────
+const DISGUISE_SEC = 3, ITEM_COUNT = 3, ITEM_RESPAWN = 8000, GRAB_DIST = 1.1;
+const items = new Map();   // id → { x, z, g }
+function makeHatItem() {
+  const g = new THREE.Group(), black = mat(0x1a1a22), hat = new THREE.Group();
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 14), black);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.3, 0.45, 14), black); crown.position.y = 0.25;
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.305, 0.305, 0.09, 14), glow(0xe03131)); band.position.y = 0.08;
+  hat.add(brim, crown, band); hat.rotation.z = 0.25; g.add(hat);
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.75, 12, 10), new THREE.MeshBasicMaterial({ color: 0x9fd4ff, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending }));
+  halo.position.y = 0.2; g.add(halo);
+  g.userData = { hat, halo };
+  return g;
+}
+// 주사기: 눈사람(술래)이 주우면 다시 사람으로 (바닥에 누워 있음)
+const SYR_COUNT = 2, SYR_RESPAWN = 15000, CURE_SAFE = 2000;
+function makeSyringeItem() {
+  const g = new THREE.Group(), syr = new THREE.Group();
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.7, 12), new THREE.MeshStandardMaterial({ color: 0xdff3ff, transparent: true, opacity: 0.55, roughness: 0.2 }));
+  const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.42, 12), glow(0x40c057)); liquid.position.y = -0.1;
+  const plunger = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 8), mat(0xcfd4e0)); plunger.position.y = 0.48;
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.04, 12), mat(0xcfd4e0)); cap.position.y = 0.63;
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.1), mat(0xcfd4e0)); wing.position.y = 0.34;
+  const needle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.32, 6), mat(0xeeeeee)); needle.position.y = -0.51;
+  syr.add(tube, liquid, plunger, cap, wing, needle); syr.rotation.z = Math.PI / 2; g.add(syr);
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.75, 12, 10), new THREE.MeshBasicMaterial({ color: 0x69db7c, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending }));
+  g.add(halo);
+  g.userData = { hat: syr, halo, spinAxis: 'y' };
+  return g;
+}
+function setItems(list) {
+  const keep = new Set(list.map(i => i.id));
+  for (const [id, it] of items) if (!keep.has(id)) { scene.remove(it.g); items.delete(id); }
+  for (const i of list) if (!items.has(i.id)) {
+    const kind = i.k || 'hat';
+    const g = kind === 'syr' ? makeSyringeItem() : makeHatItem(); g.position.set(i.x, 0.6, i.z); scene.add(g);
+    items.set(i.id, { x: i.x, z: i.z, g, kind });
+  }
+}
+function animateItems(t) {
+  for (const [id, it] of items) {
+    it.g.position.y = 0.6 + Math.sin(t * 2.2 + id) * 0.15;
+    if (it.kind === 'syr') it.g.rotation.y = t * 1.6 + id;
+    else it.g.userData.hat.rotation.y = t * 1.6 + id;
+    it.g.userData.halo.material.opacity = 0.14 + Math.sin(t * 4 + id) * 0.06;
+  }
+}
+// 내가 아이템에 닿았는지: 도망자는 모자, 눈사람은 주사기
+let grabCool = 0, lastCureWarn = 0;
+function checkGrab(dt) {
+  grabCool -= dt;
+  if (!me || grabCool > 0) return;
+  const want = me.tagger ? 'syr' : 'hat';
+  for (const [id, it] of items) {
+    if (it.kind !== want || Math.hypot(it.x - me.x, it.z - me.z) >= GRAB_DIST) continue;
+    grabCool = 0.5;
+    if (want === 'syr' && me.original) {
+      // 처음부터 술래였던 눈사람은 백신을 쓸 수 없다
+      if (performance.now() - lastCureWarn > 3000) { lastCureWarn = performance.now(); showMsg('💉 처음부터 눈사람이었던 술래는 백신을 쓸 수 없어요', 1800); }
+      break;
+    }
+    if (isHost) hostGrab(myId, id); else pub('/up', { t: 'grab', from: myId, item: id });
+    break;
+  }
+}
+
+// ───────────── 발자국: 도망자가 지나간 자리에 남고 3초 뒤 사라짐 ─────────────
+const FOOT_LIFE = 3, FOOT_STEP = 0.75;
+const footGeo = new THREE.CircleGeometry(0.11, 10); footGeo.rotateX(-Math.PI / 2); footGeo.scale(1, 1, 1.7);
+const footPool = [];   // { m, age }
+function addFootprint(x, z, r, side) {
+  let f = footPool.find(f => f.age >= FOOT_LIFE);
+  if (!f) {
+    const m = new THREE.Mesh(footGeo, new THREE.MeshLambertMaterial({ color: 0x5c6584, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+    scene.add(m); f = { m, age: 0 }; footPool.push(f);
+  }
+  const sx = Math.cos(r) * 0.14 * side, sz = -Math.sin(r) * 0.14 * side;
+  f.m.position.set(x + sx, 0.025, z + sz); f.m.rotation.y = r; f.age = 0; f.m.visible = true;
+}
+function updateFootprints(dt) {
+  for (const p of players.values()) {
+    if (phase !== 'play' || p.tagger) { p.fx = undefined; continue; }
+    if (p.fx === undefined) { p.fx = p.x; p.fz = p.z; p.fside = 1; continue; }
+    const d = Math.hypot(p.x - p.fx, p.z - p.fz);
+    if (d > 6) { p.fx = p.x; p.fz = p.z; continue; }   // 순간이동(시작 위치 등)은 건너뜀
+    if (d >= FOOT_STEP) { addFootprint(p.x, p.z, p.r, p.fside); p.fside = -p.fside; p.fx = p.x; p.fz = p.z; }
+  }
+  for (const f of footPool) {
+    if (f.age >= FOOT_LIFE) continue;
+    f.age += dt;
+    if (phase !== 'play') f.age = FOOT_LIFE;
+    f.m.material.opacity = 0.55 * Math.min(1, (FOOT_LIFE - f.age) / 1);   // 마지막 1초 동안 흐려짐
+    if (f.age >= FOOT_LIFE) f.m.visible = false;
+  }
+}
+
 class Avatar {
   constructor(p) {
     this.group = new THREE.Group();
@@ -674,7 +774,34 @@ function hostOnData(from, d) {
   } else if (d.t === 'pos') {
     const p = players.get(from); if (!p || phase !== 'play') return;
     if ([d.x, d.z, d.r].every(Number.isFinite)) { p.tx = clamp(d.x, -MAP, MAP); p.tz = clamp(d.z, -MAP, MAP); p.tr = d.r; p.m = d.m | 0; }
+  } else if (d.t === 'grab') {
+    hostGrab(from, d.item);
+  } else if (d.t === 'hit') {
+    if (from === d.victim || from === d.by) hostHit(d.victim, d.by);
   } else if (d.t === 'bye') hostDrop(from);
+}
+// 누군가의 화면에서 눈사람과 도망자가 닿았다 → 방장이 확인하고 감염 처리
+function hostHit(victim, by) {
+  if (phase !== 'play' || performance.now() < freezeUntil) return;
+  const v = players.get(victim), t = players.get(by);
+  if (!v || !t || v.tagger || !t.tagger) return;
+  if (performance.now() < (v.safeUntil || 0)) return;   // 백신 맞은 직후 2초는 보호
+  if (Math.hypot(t.tx - v.tx, t.tz - v.tz) > TAG_DIST + TAG_SLACK) return;
+  v.tagger = true; broadcast({ t: 'tagged', id: v.id, by: t.id });
+}
+// 내 화면 기준으로 닿았는지 검사 (내 위치는 정확하고, 상대는 화면에 보이는 위치)
+let hitCool = 0;
+function checkTouch(dt) {
+  hitCool -= dt;
+  if (!me || hitCool > 0 || freezeLeft > 0) return;
+  for (const p of players.values()) {
+    if (p === me || p.tagger === me.tagger) continue;
+    if (Math.hypot(p.x - me.x, p.z - me.z) >= TAG_DIST) continue;
+    const victim = me.tagger ? p.id : myId, by = me.tagger ? myId : p.id;
+    if (isHost) hostHit(victim, by); else pub('/up', { t: 'hit', from: myId, victim, by });
+    hitCool = 0.25;
+    break;
+  }
 }
 function hostDrop(id) {
   if (!players.has(id) || id === myId) return;
@@ -721,6 +848,42 @@ function hostStart() {
   const now = performance.now();
   freezeUntil = now + FREEZE * 1000; endAt = freezeUntil + GAME_DUR * 1000;
   broadcast({ t: 'start', spawns, taggers, dur: GAME_DUR, fr: FREEZE });
+  hostItems = [];
+  for (let i = 0; i < ITEM_COUNT; i++) hostSpawnItem('hat');
+  for (let i = 0; i < SYR_COUNT; i++) hostSpawnItem('syr');
+  broadcastItems();
+}
+let hostItems = [], hostItemSeq = 0;
+function hostSpawnItem(kind) {
+  for (let tries = 0; tries < 60; tries++) {
+    const x = (Math.random() * 2 - 1) * (MAP - 4), z = (Math.random() * 2 - 1) * (MAP - 4);
+    if (blocked(x, z, 1.2)) continue;
+    if ([...players.values()].some(p => Math.hypot(p.tx - x, p.tz - z) < 5)) continue;
+    if (hostItems.some(i => Math.hypot(i.x - x, i.z - z) < 8)) continue;
+    hostItems.push({ id: ++hostItemSeq, k: kind, x: +x.toFixed(2), z: +z.toFixed(2) });
+    return;
+  }
+}
+function broadcastItems() { broadcast({ t: 'items', items: hostItems }); }
+function hostGrab(pid, itemId) {
+  if (phase !== 'play') return;
+  const p = players.get(pid), it = hostItems.find(i => i.id === itemId);
+  if (!p || !it) return;
+  if (Math.hypot(p.tx - it.x, p.tz - it.z) > GRAB_DIST + TAG_SLACK) return;
+  if (it.k === 'syr') {
+    // 백신: 감염된 눈사람만 (처음부터 술래였던 사람은 불가)
+    if (!p.tagger || p.original) return;
+    if ([...players.values()].filter(q => q.tagger).length <= 1) return;   // 눈사람이 0명이 되는 일은 막는다
+    p.tagger = false; p.safeUntil = performance.now() + CURE_SAFE;
+    broadcast({ t: 'cured', id: pid });
+  } else {
+    if (p.tagger) return;
+    broadcast({ t: 'disguise', id: pid, dur: DISGUISE_SEC });
+  }
+  hostItems = hostItems.filter(i => i !== it);
+  broadcastItems();
+  const kind = it.k;
+  setTimeout(() => { if (isHost && phase === 'play') { hostSpawnItem(kind); broadcastItems(); } }, kind === 'syr' ? SYR_RESPAWN : ITEM_RESPAWN);
 }
 function hostTick() {
   if (phase !== 'play') return;
@@ -728,7 +891,7 @@ function hostTick() {
   const tl = Math.max(0, (endAt - now) / 1000), fr = Math.max(0, (freezeUntil - now) / 1000);
   const list = [...players.values()];
   if (fr <= 0) {
-    for (const t of list) if (t.tagger) for (const r of list) if (!r.tagger && Math.hypot(t.tx - r.tx, t.tz - r.tz) < TAG_DIST) {
+    for (const t of list) if (t.tagger) for (const r of list) if (!r.tagger && !(now < (r.safeUntil || 0)) && Math.hypot(t.tx - r.tx, t.tz - r.tz) < TAG_DIST) {
       r.tagger = true; broadcast({ t: 'tagged', id: r.id, by: t.id });
     }
   }
@@ -827,12 +990,34 @@ function handle(d) {
       renderPlist();
       break;
     }
+    case 'items': {
+      if (phase === 'play') setItems(d.items);
+      break;
+    }
+    case 'cured': {
+      const p = players.get(d.id); if (!p || phase !== 'play') break;
+      p.tagger = false; p.disguiseT = 0;
+      if (d.id === myId) {
+        flash('#c3fae8');
+        showMsg('💉 백신을 맞았다!<br><span style="font-size:20px">다시 사람이 됐어요. 2초 동안 안전</span>', 2500);
+        updateRoleUI();
+      }
+      feed(`💉 ${p.name} 사람으로 돌아옴`);
+      break;
+    }
+    case 'disguise': {
+      const p = players.get(d.id); if (!p || phase !== 'play') break;
+      p.disguiseT = d.dur;
+      if (d.id === myId) showMsg(`🎩 ${d.dur}초 동안 눈사람으로 변장!`, 1800);
+      break;
+    }
     case 'start': {
-      phase = 'play';
+      phase = 'play'; setItems([]);
+      for (const p of players.values()) p.disguiseT = 0;
       for (const [id, [x, z]] of Object.entries(d.spawns)) {
         const p = players.get(id); if (!p) continue;
         p.x = p.tx = p.px = x; p.z = p.tz = p.pz = z; p.r = p.tr = Math.atan2(-x, -z);
-        p.tagger = d.taggers.includes(id); p.av.setTagger(p.tagger); p.m = 0;
+        p.tagger = d.taggers.includes(id); p.original = p.tagger; p.safeUntil = 0; p.av.setTagger(p.tagger); p.m = 0;
       }
       timeLeft = d.dur; freezeLeft = d.fr; stamina = 1; exhausted = false;
       if (me) camYaw = Math.atan2(me.x, me.z);
@@ -873,7 +1058,7 @@ function handle(d) {
       break;
     }
     case 'end': {
-      phase = 'end'; document.exitPointerLock?.(); setPlaying(false);
+      phase = 'end'; setItems([]); document.exitPointerLock?.(); setPlaying(false);
       $('hud').style.display = 'none'; $('vignette').style.opacity = 0;
       if (d.result === 'snow') { $('endTitle').textContent = '☃️ 모두 눈사람이 되었습니다…'; $('endBody').textContent = '마을에는 하찮은 눈사람들만 남았습니다.'; }
       else {
@@ -1123,11 +1308,24 @@ function tick() {
     }
     const moved = Math.hypot(p.x - p.px, p.z - p.pz) / Math.max(dt, 1e-3);
     p.px = p.x; p.pz = p.z;
+    // 변장 중이면 겉모습만 눈사람 (역할·속도·판정은 그대로)
+    if (p.disguiseT > 0) p.disguiseT = Math.max(0, p.disguiseT - dt);
+    const look = p.tagger || (phase === 'play' && p.disguiseT > 0);
+    if (p.av.snowman.visible !== look) p.av.setTagger(look);
     p.av.group.position.set(p.x, 0, p.z);
     p.av.group.rotation.y = p.r;
     p.av.animate(dt, phase === 'lobby' ? 0 : moved / 6, p === me);
     p.av.label.visible = phase !== 'play' || (p !== me && (!(me && me.tagger) || p.tagger));  // 눈사람에겐 도망자 이름이 안 보임
+    // 눈사람끼리는 서로의 위치가 벽·어둠·거리와 상관없이 보인다
+    const ally = phase === 'play' && me && me.tagger && p.tagger && p !== me, lm = p.av.label.material;
+    p.ally = ally;
+    lm.depthTest = !ally; p.av.label.renderOrder = ally ? 999 : 0;
+    if (lm.fog === ally) { lm.fog = !ally; lm.needsUpdate = true; }
+    const lk = ally ? Math.max(1, Math.hypot(p.x - camera.position.x, p.z - camera.position.z) / 9) : 1;
+    p.av.label.scale.set(1.7 * lk, 0.42 * lk, 1);
   }
+  if (phase === 'play') { checkTouch(dt); checkGrab(dt); }
+  animateItems(t); updateFootprints(dt);
 
   // 정전 이벤트 (방장 타이머 기준이라 모두 동시에)
   const blackout = (window.__game && __game.forceBlackout && phase === 'play') || phase === 'play' && GAME_DUR - timeLeft > 15 && (timeLeft % 35) < 2.4;
@@ -1136,7 +1334,7 @@ function tick() {
   // 정전 중: 도망자는 완전 깜깜, 눈사람만 아주 살짝 보인다
   const snowSight = !!(me && me.tagger);
   for (const p of players.values()) {
-    if (blackout) p.av.label.visible = false;
+    if (blackout && !p.ally) p.av.label.visible = false;
     p.av.bean.userData.beam.material.opacity = blackout ? 0 : 0.07;
   }
 
@@ -1150,12 +1348,12 @@ function tick() {
   ORN_MATS.forEach((m, i) => m.emissiveIntensity = blackout ? 0 : 1.3 + Math.sin(t * 1.3 + i) * 0.5);
   starLight.intensity = blackout ? 0 : 12 + Math.sin(t * 3) * 2;
   star.rotation.y = t * 0.8;
-  hemi.intensity = blackout ? (snowSight ? 0.09 : 0) : 1.1;
-  moon.intensity = blackout ? (snowSight ? 0.06 : 0) : 0.6;
-  scene.fog.density = blackout ? (snowSight ? 0.13 : 0.6) : (snowSight ? 0.04 : 0.058);   // 눈사람은 조금 더 멀리 본다
-  scene.fog.color.setHex(blackout ? 0x000000 : SKY);
-  scene.background.setHex(blackout ? 0x000000 : SKY);
-  snow.material.opacity = blackout ? (snowSight ? 0.15 : 0) : 1;
+  hemi.intensity = blackout ? (snowSight ? 0.4 : 0) : 1.1;
+  moon.intensity = blackout ? (snowSight ? 0.2 : 0) : 0.6;
+  scene.fog.density = blackout ? (snowSight ? 0.06 : 0.6) : (snowSight ? 0.04 : 0.058);   // 눈사람은 조금 더 멀리 본다
+  scene.fog.color.setHex(blackout ? (snowSight ? 0x05060c : 0x000000) : SKY);
+  scene.background.setHex(blackout ? (snowSight ? 0x05060c : 0x000000) : SKY);
+  snow.material.opacity = blackout ? (snowSight ? 0.4 : 0) : 1;
 
   // 가짜 눈사람: 가끔 고개를 돌린다
   decoys.forEach((d, i) => { d.userData.head.rotation.y = Math.sin(t * 0.3 + i * 2) > 0.92 ? 0.8 : 0; });
@@ -1171,7 +1369,7 @@ function tick() {
     }
     flashlight.position.set(me.x, 1.4, me.z);
     flashlight.target.position.set(me.x + Math.sin(me.r) * 8, 0.2, me.z + Math.cos(me.r) * 8);
-    flashlight.intensity = blackout ? 0 : 40;
+    flashlight.intensity = blackout ? (me.tagger ? 22 : 0) : 40;   // 정전 때 눈사람만 붉은 빛이 약하게 남는다
   } else {
     menuT += dt * 0.12;
     camera.position.set(Math.sin(menuT) * 13, 5.5, Math.cos(menuT) * 13);
@@ -1222,7 +1420,7 @@ function tick() {
   renderer.render(scene, camera);
 }
 tick();
-window.__game = { players, get phase() { return phase; }, get me() { return me; }, get isHost() { return isHost; }, blood: bloodSplat, forceBlackout: false };
+window.__game = { players, get phase() { return phase; }, get me() { return me; }, get isHost() { return isHost; }, blood: bloodSplat, forceBlackout: false, camera, items, footPool };
 </script>
 </body>
 </html>
