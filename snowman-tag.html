@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>공포의 눈사람 - 하찮은 크리스마스 술래잡기</title>
 <style>
   * { box-sizing: border-box; }
@@ -32,7 +32,7 @@
   .small { font-size: 13px; color: #8f9bc4; }
   #hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; display: none; }
   #topbar { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; }
-  .pill { background: rgba(0,0,0,.55); padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 16px; }
+  .pill { white-space: nowrap; background: rgba(0,0,0,.55); padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 16px; }
   #role.runner { background: rgba(47,158,68,.85); }
   #role.snow { background: rgba(224,49,49,.9); }
   #timer { font-size: 22px; min-width: 80px; text-align: center; }
@@ -47,6 +47,37 @@
   #end { display: none; }
   #endTitle { font-size: 30px; font-weight: 900; margin-bottom: 10px; }
   #endBody { color: #c5cbe3; line-height: 1.7; margin-bottom: 8px; }
+  /* ── 모바일 ── */
+  html, body, canvas { touch-action: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  .overlay { overflow: auto; padding: 12px 0; }
+  .card { max-height: calc(100% - 8px); overflow: auto; margin: auto; touch-action: pan-y; }
+  #joy { position: fixed; width: 124px; height: 124px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); transform: translate(-50%, -50%); display: none; pointer-events: none; z-index: 7; }
+  #knob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(255,255,255,.6); }
+  #joyHint { position: fixed; left: 34px; bottom: 34px; width: 110px; height: 110px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.25); display: none; align-items: center; justify-content: center; font-size: 13px; color: rgba(255,255,255,.55); pointer-events: none; z-index: 6; text-align: center; line-height: 1.3; }
+  #runBtn { position: fixed; right: 26px; bottom: 34px; width: 96px; height: 96px; border-radius: 50%; padding: 0; background: rgba(224,49,49,.72); border: 3px solid rgba(255,255,255,.45); box-shadow: none; font-size: 16px; display: none; z-index: 7; pointer-events: auto; touch-action: none; }
+  #runBtn.on { background: rgba(255,120,120,.9); transform: scale(.94); }
+  #lookHint { position: fixed; right: 20px; bottom: 150px; font-size: 12px; color: rgba(255,255,255,.5); display: none; z-index: 6; pointer-events: none; }
+  body.touch #tip { display: none; }
+  body.touch #stamWrap { bottom: auto; top: 62px; width: 150px; height: 10px; }
+  body.touch.playing #joyHint { display: flex; }
+  body.touch.playing #lookHint { display: block; }
+  body.touch.playing.runner #runBtn { display: block; }
+  #rotate { position: fixed; inset: 0; z-index: 50; background: #0b1020; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; font-weight: 800; font-size: 20px; line-height: 1.5; }
+  #rotate .ico { font-size: 64px; animation: tilt 1.6s ease-in-out infinite; }
+  @keyframes tilt { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+  @media (orientation: portrait) { body.touch.playing #rotate, body.touch.ended #rotate { display: flex; } }
+  @media (max-width: 640px), (max-height: 500px) {
+    .title { font-size: 27px; }
+    .card { padding: 18px 16px; border-radius: 18px; }
+    .sub { margin-bottom: 12px; }
+    .howto { font-size: 12px; }
+    .code { font-size: 36px; }
+    #msg { font-size: 24px; top: 24%; }
+    .pill { font-size: 13px; padding: 6px 10px; }
+    #timer { font-size: 16px; min-width: 58px; }
+    #topbar { top: 10px; gap: 6px; }
+    #feed { top: 96px; right: 10px; font-size: 12px; }
+  }
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
@@ -80,7 +111,8 @@
       ☃️ 눈사람에게 잡히면 <b>나도 눈사람</b>이 됩니다.<br>
       ⏰ <b>3분</b> 버티면 도망자 승리, 전원 잡히면 눈사람 승리.<br>
       🔔 뛰면(Shift) 방울 소리가 나서 들킵니다.<br>
-      ⌨️ WASD 이동 · Shift 달리기 · 마우스/←→ 시점
+      ⌨️ PC: WASD 이동 · Shift 달리기 · 마우스/←→ 시점<br>
+      📱 폰(가로 화면): 왼쪽 엄지로 이동 · 오른쪽 드래그로 시점 · 🏃 버튼 달리기
     </div>
   </div>
 </div>
@@ -96,6 +128,11 @@
   <div id="stamWrap"><div id="stam"></div></div>
   <div id="tip">화면 클릭 → 마우스로 시점 회전 (ESC 해제)<br>WASD 이동 · Shift 달리기 · ←→ 시점</div>
 </div>
+<div id="rotate"><div class="ico">📱</div><div>휴대폰을 <span style="color:#ffd43b">가로로</span> 돌려주세요<br><span style="font-size:14px;color:#8f9bc4">화면 회전 잠금이 켜져 있으면 꺼 주세요</span></div></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="joyHint">왼쪽<br>엄지로<br>이동</div>
+<div id="lookHint">오른쪽 드래그 → 시점</div>
+<button id="runBtn">🏃<br>달리기</button>
 <div id="vignette"></div>
 <div id="flash"></div>
 
@@ -124,8 +161,10 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 // ───────────────────────── 렌더러 / 씬 ─────────────────────────
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const TOUCH = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches;
+if (TOUCH) document.body.classList.add('touch');
+const renderer = new THREE.WebGLRenderer({ antialias: !TOUCH, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, TOUCH ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.prepend(renderer.domElement);
@@ -135,7 +174,9 @@ const SKY = 0x0d1328;
 scene.background = new THREE.Color(SKY);
 scene.fog = new THREE.FogExp2(SKY, 0.05);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 220);
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+function fitView() { camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 80 : 62; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }
+fitView();
+addEventListener('resize', fitView);
 
 const hemi = new THREE.HemisphereLight(0x8090d0, 0x2a3350, 1.1);
 scene.add(hemi);
@@ -361,7 +402,7 @@ const bulbs = [];
 }
 
 // 내리는 눈
-const SNOW_N = 2600, SNOW_R = 30, SNOW_H = 22;
+const SNOW_N = TOUCH ? 1300 : 2600, SNOW_R = 30, SNOW_H = 22;
 const snowGeo = new THREE.BufferGeometry();
 const snowPos = new Float32Array(SNOW_N * 3), snowSeed = new Float32Array(SNOW_N);
 for (let i = 0; i < SNOW_N; i++) { snowPos[i * 3] = (Math.random() - 0.5) * SNOW_R * 2; snowPos[i * 3 + 1] = Math.random() * SNOW_H; snowPos[i * 3 + 2] = (Math.random() - 0.5) * SNOW_R * 2; snowSeed[i] = Math.random() * 10; }
@@ -641,7 +682,7 @@ function hostGone() {
   for (const p of players.values()) p.av.dispose();
   players.clear();
   $('hud').style.display = 'none'; $('end').style.display = 'none'; $('lobby').style.display = 'flex';
-  setStep('name'); showErr('방장과 연결이 끊겼어요. 다시 참가해 주세요.');
+  setStep('name'); showErr('방장과 연결이 끊겼어요. 다시 참가해 주세요.'); setPlaying(false); resetPeer();
   document.exitPointerLock?.();
 }
 function sendPos() {
@@ -684,6 +725,7 @@ function handle(d) {
       timeLeft = d.dur; freezeLeft = d.fr; stamina = 1; exhausted = false;
       if (me) camYaw = Math.atan2(me.x, me.z);
       $('lobby').style.display = 'none'; $('end').style.display = 'none'; $('hud').style.display = 'block'; $('feed').innerHTML = '';
+      setPlaying(true);
       updateRoleUI();
       if (!me) break;
       if (players.size === 1) showMsg('연습 모드: 혼자서 마을 구경 ☃️', 3000);
@@ -719,7 +761,7 @@ function handle(d) {
       break;
     }
     case 'end': {
-      phase = 'end'; document.exitPointerLock?.();
+      phase = 'end'; document.exitPointerLock?.(); setPlaying(false);
       $('hud').style.display = 'none'; $('vignette').style.opacity = 0;
       if (d.result === 'snow') { $('endTitle').textContent = '☃️ 모두 눈사람이 되었습니다…'; $('endBody').textContent = '마을에는 하찮은 눈사람들만 남았습니다.'; }
       else {
@@ -736,6 +778,7 @@ function handle(d) {
 
 // ───────────────────────── UI ─────────────────────────
 function enterRoom() {
+  setPlaying(false);
   $('lobby').style.display = 'flex'; $('end').style.display = 'none'; $('hud').style.display = 'none';
   setStep('room'); $('roomCode').textContent = roomCode;
   $('btnStart').hidden = !isHost; $('waitTxt').hidden = isHost;
@@ -755,6 +798,7 @@ function updateRoleUI() {
   $('role').textContent = me.tagger ? '☃️ 눈사람' : '🏃 도망자';
   $('role').className = 'pill ' + (me.tagger ? 'snow' : 'runner');
   $('stamWrap').style.display = me.tagger ? 'none' : 'block';
+  document.body.classList.toggle('runner', !me.tagger);
   scene.fog.density = me.tagger ? 0.04 : 0.058;   // 눈사람은 조금 더 멀리 본다
   flashlight.color.set(me.tagger ? 0xff4040 : 0xfff1c4);
 }
@@ -763,10 +807,10 @@ function showMsg(html, ms) { $('msg').innerHTML = html; $('msg').style.opacity =
 function feed(text) { const d = document.createElement('div'); d.textContent = text; $('feed').prepend(d); setTimeout(() => d.remove(), 6000); }
 function flash() { const f = $('flash'); f.style.transition = 'none'; f.style.opacity = 0.9; requestAnimationFrame(() => { f.style.transition = 'opacity .8s'; f.style.opacity = 0; }); }
 
-$('btnCreate').onclick = () => { if (phase !== 'menu') return; resetPeer(); createRoom(); };
-$('btnJoin').onclick = () => { if (phase !== 'menu') return; resetPeer(); joinRoom(); };
+$('btnCreate').onclick = () => { if (phase !== 'menu') return; goLandscape(); resetPeer(); createRoom(); };
+$('btnJoin').onclick = () => { if (phase !== 'menu') return; goLandscape(); resetPeer(); joinRoom(); };
 $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnJoin').click(); });
-$('btnStart').onclick = () => { if (isHost && phase === 'lobby') hostStart(); };
+$('btnStart').onclick = () => { if (isHost && phase === 'lobby') { goLandscape(); hostStart(); } };
 $('btnAgain').onclick = () => { if (isHost) hostReset(); };
 $('btnCopy').onclick = async () => {
   const url = location.origin + location.pathname + '?room=' + roomCode;
@@ -778,7 +822,60 @@ $('btnCopy').onclick = async () => {
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; keys[e.code] = true; });
 addEventListener('keyup', e => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-renderer.domElement.addEventListener('click', () => { if (phase === 'play') renderer.domElement.requestPointerLock?.(); });
+renderer.domElement.addEventListener('click', () => { if (phase === 'play' && !TOUCH) renderer.domElement.requestPointerLock?.(); });
+
+// 터치: 왼쪽 절반 = 이동 조이스틱, 오른쪽 = 시점 드래그, 달리기 버튼
+const joy = { id: null, ox: 0, oy: 0, x: 0, y: 0 }, look = { id: null, lx: 0, ly: 0 };
+let runHeld = false;
+{
+  const cv = renderer.domElement, J = $('joy'), K = $('knob'), R = 56;
+  cv.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || phase !== 'play') return;
+    e.preventDefault();
+    if (e.clientX < innerWidth * 0.5 && joy.id === null) {
+      joy.id = e.pointerId; joy.ox = e.clientX; joy.oy = e.clientY; joy.x = joy.y = 0;
+      J.style.left = e.clientX + 'px'; J.style.top = e.clientY + 'px'; J.style.display = 'block'; K.style.transform = ''; $('joyHint').style.visibility = 'hidden';
+    } else if (look.id === null) { look.id = e.pointerId; look.lx = e.clientX; look.ly = e.clientY; }
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  cv.addEventListener('pointermove', e => {
+    if (e.pointerId === joy.id) {
+      let dx = e.clientX - joy.ox, dy = e.clientY - joy.oy; const d = Math.hypot(dx, dy);
+      if (d > R) { dx *= R / d; dy *= R / d; }
+      joy.x = dx / R; joy.y = dy / R; K.style.transform = `translate(${dx}px,${dy}px)`;
+    } else if (e.pointerId === look.id) {
+      camYaw -= (e.clientX - look.lx) * 0.007;
+      camPitch = clamp(camPitch + (e.clientY - look.ly) * 0.004, 0.1, 1.0);
+      look.lx = e.clientX; look.ly = e.clientY;
+    }
+  });
+  const up = e => {
+    if (e.pointerId === joy.id) { joy.id = null; joy.x = joy.y = 0; J.style.display = 'none'; $('joyHint').style.visibility = ''; }
+    if (e.pointerId === look.id) look.id = null;
+  };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const rb = $('runBtn');
+  const setRun = v => { runHeld = v; rb.classList.toggle('on', v); };
+  rb.addEventListener('pointerdown', e => { e.preventDefault(); setRun(true); try { rb.setPointerCapture(e.pointerId); } catch (_) {} });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) rb.addEventListener(ev, () => setRun(false));
+  rb.addEventListener('contextmenu', e => e.preventDefault());
+}
+// 폰: 전체화면 + 가로 고정 시도 (안드로이드 크롬은 지원, 아이폰은 안내 화면으로 대체)
+function goLandscape() {
+  if (!TOUCH) return;
+  const el = document.documentElement;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  try {
+    const p = req ? req.call(el) : null;
+    const lock = () => screen.orientation?.lock?.('landscape').catch(() => {});
+    if (p && p.then) p.then(lock).catch(() => {}); else lock();
+  } catch (_) {}
+}
+function setPlaying(on) {
+  document.body.classList.toggle('playing', on);
+  document.body.classList.toggle('ended', phase === 'end');
+  if (!on) { joy.id = null; joy.x = joy.y = 0; look.id = null; runHeld = false; $('joy').style.display = 'none'; }
+}
 addEventListener('mousemove', e => {
   if (document.pointerLockElement !== renderer.domElement) return;
   camYaw -= e.movementX * 0.0028;
@@ -820,18 +917,20 @@ function updateLocal(dt) {
   const frozen = me.tagger && freezeLeft > 0;
   if (keys.ArrowLeft) camYaw += dt * 2.2;
   if (keys.ArrowRight) camYaw -= dt * 2.2;
-  const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
-  const s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+  let f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+  let s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+  if (joy.id !== null) { f -= joy.y; s += joy.x; }
   let dx = -Math.sin(camYaw) * f + Math.cos(camYaw) * s;
   let dz = -Math.cos(camYaw) * f - Math.sin(camYaw) * s;
   const len = Math.hypot(dx, dz);
   let speed = 0, running = false;
-  if (len > 0 && !frozen) {
+  if (len > 0.18 && !frozen) {
+    const analog = Math.min(1, len);
     dx /= len; dz /= len;
-    if (me.tagger) speed = SPD_SNOW;
+    if (me.tagger) speed = SPD_SNOW * analog;
     else {
-      running = (keys.ShiftLeft || keys.ShiftRight) && !exhausted;
-      speed = running ? SPD_RUN : SPD_WALK;
+      running = (keys.ShiftLeft || keys.ShiftRight || runHeld) && !exhausted;
+      speed = (running ? SPD_RUN : SPD_WALK) * (running ? 1 : analog);
     }
     me.x += dx * speed * dt; me.z += dz * speed * dt;
     me.r += angDiff(me.r, Math.atan2(dx, dz)) * Math.min(1, dt * 12);
