@@ -4,10 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>공포의 눈사람 - 하찮은 크리스마스 술래잡기</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="공포의 눈사람">
+<meta name="theme-color" content="#0b1020">
+<script>
+// 카톡·인스타 등 앱 안 브라우저로 열리면 전체화면이 안 되므로 바깥 브라우저(크롬·사파리)로 옮긴다
+window.__inAppTarget = function (ua, url) {
+  if (/KAKAOTALK/i.test(ua)) return { go: 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url) };
+  if (/Line\//i.test(ua)) return /openExternalBrowser=1/.test(url) ? { guide: true } : { go: url + (url.indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1' };
+  const inApp = /Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|DaumApps|everytimeApp|Twitter|; wv\)/i.test(ua);
+  if (!inApp) return null;
+  if (/Android/i.test(ua)) return { go: 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end' };
+  return { guide: true };   // 아이폰 인스타 등: 자동 이동 방법이 없어 안내만
+};
+(function () {
+  const t = window.__inAppTarget(navigator.userAgent, location.href);
+  if (!t) return;
+  if (t.go) location.href = t.go;
+  addEventListener('DOMContentLoaded', () => {
+    const d = document.createElement('div');
+    d.id = 'inapp';
+    d.innerHTML = t.go
+      ? '<div style="font-size:54px">🚀</div><b>크롬/사파리로 옮기는 중…</b><span>안 열리면 오른쪽 위(또는 아래) <b>⋮ / ⋯</b> 메뉴에서<br><b>「다른 브라우저로 열기」</b>를 눌러 주세요.</span><button id="inappStay">그냥 여기서 할게요</button>'
+      : '<div style="font-size:54px">🧭</div><b>앱 안 화면에서는 전체화면이 안 돼요</b><span>오른쪽 위 <b>⋯</b> 메뉴 → <b>「Safari로 열기」</b> 또는<br><b>「외부 브라우저로 열기」</b>를 눌러 주세요.</span><button id="inappStay">그냥 여기서 할게요</button>';
+    document.body.append(d);
+    document.getElementById('inappStay').onclick = () => d.remove();
+  });
+})();
+</script>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #fff; user-select: none; }
   canvas { display: block; }
+  #inapp { position: fixed; inset: 0; z-index: 100; background: #0b1020; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; font-size: 18px; line-height: 1.6; }
+  #inapp span { font-size: 15px; color: #b9c3e6; }
+  #inapp button { margin-top: 10px; background: none; border: 1px solid #4a5680; color: #8f9bc4; border-radius: 12px; padding: 10px 18px; font-size: 14px; font-family: inherit; }
   .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 10; }
   .card { width: min(420px, 92vw); background: rgba(14, 20, 40, .82); border: 2px solid rgba(255,255,255,.12); border-radius: 22px; padding: 26px 24px; backdrop-filter: blur(6px); box-shadow: 0 20px 60px rgba(0,0,0,.5); text-align: center; }
   .title { font-size: 34px; font-weight: 900; letter-spacing: -1px; text-shadow: 0 3px 0 #b3261e, 0 0 24px rgba(255,80,80,.5); }
@@ -43,6 +76,7 @@
   #feed { position: absolute; top: 70px; right: 16px; text-align: right; font-size: 14px; font-weight: 700; }
   #feed div { background: rgba(0,0,0,.5); padding: 6px 10px; border-radius: 8px; margin-bottom: 6px; }
   #vignette { position: fixed; inset: 0; pointer-events: none; z-index: 4; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(150,0,0,.95) 100%); opacity: 0; }
+  #blood { position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: 0; display: block; }
   #flash { position: fixed; inset: 0; pointer-events: none; z-index: 6; background: #fff; opacity: 0; transition: opacity .6s; }
   #end { display: none; }
   #endTitle { font-size: 30px; font-weight: 900; margin-bottom: 10px; }
@@ -111,8 +145,8 @@
       🎄 밤새 <b>눈사람</b>(술래)에게서 도망치세요.<br>
       ☃️ 눈사람에게 잡히면 <b>나도 눈사람</b>이 됩니다.<br>
       ⏰ <b>3분</b> 버티면 도망자 승리, 전원 잡히면 눈사람 승리.<br>
-      🔔 뛰면(Shift) 방울 소리가 나서 들킵니다.<br>
-      ⌨️ PC: WASD 이동 · Shift 달리기 · 마우스/←→ 시점<br>
+      🔔 뛰면 방울 소리가 나서 들킵니다.<br>
+      ⌨️ PC: WASD 이동 · 스페이스바/Shift 달리기 · 마우스/←→ 시점<br>
       📱 폰(가로 화면): 왼쪽 엄지로 이동 · 오른쪽 드래그로 시점 · 🏃 버튼 달리기
     </div>
   </div>
@@ -127,7 +161,7 @@
   <div id="feed"></div>
   <div id="msg"></div>
   <div id="stamWrap"><div id="stam"></div></div>
-  <div id="tip">화면 클릭 → 마우스로 시점 회전 (ESC 해제)<br>WASD 이동 · Shift 달리기 · ←→ 시점</div>
+  <div id="tip">화면 클릭 → 마우스로 시점 회전 (ESC 해제)<br>WASD 이동 · 스페이스바 달리기 · ←→ 시점</div>
 </div>
 <div id="rotate"><div class="ico">📱</div><div>휴대폰을 <span style="color:#ffd43b">가로로</span> 돌려주세요<br><span style="font-size:14px;color:#8f9bc4">화면 회전 잠금이 켜져 있으면 꺼 주세요</span></div></div>
 <div id="joy"><div id="knob"></div></div>
@@ -135,6 +169,7 @@
 <div id="lookHint">오른쪽 드래그 → 시점</div>
 <button id="runBtn">🏃<br>달리기</button>
 <div id="vignette"></div>
+<canvas id="blood"></canvas>
 <div id="flash"></div>
 
 <div id="end" class="overlay">
@@ -825,7 +860,7 @@ function handle(d) {
       const p = players.get(d.id), by = players.get(d.by);
       if (p) { p.tagger = true; p.av.setTagger(true); }
       if (d.id === myId) {
-        stinger(); flash();
+        stinger(); flash('#8a0000'); bloodSplat(); shakeT = 0.6;
         showMsg('잡혔다…<br><span style="font-size:20px">이제 당신도 눈사람입니다 ☃️</span>', 3000);
         updateRoleUI();
       } else if (me && !me.tagger) stinger();
@@ -876,13 +911,52 @@ function updateRoleUI() {
   $('role').className = 'pill ' + (me.tagger ? 'snow' : 'runner');
   $('stamWrap').style.display = me.tagger ? 'none' : 'block';
   document.body.classList.toggle('runner', !me.tagger);
-  scene.fog.density = me.tagger ? 0.04 : 0.058;   // 눈사람은 조금 더 멀리 본다
   flashlight.color.set(me.tagger ? 0xff4040 : 0xfff1c4);
 }
 let msgTimer = 0;
 function showMsg(html, ms) { $('msg').innerHTML = html; $('msg').style.opacity = 1; clearTimeout(msgTimer); msgTimer = setTimeout(() => $('msg').style.opacity = 0, ms); }
 function feed(text) { const d = document.createElement('div'); d.textContent = text; $('feed').prepend(d); setTimeout(() => d.remove(), 6000); }
-function flash() { const f = $('flash'); f.style.transition = 'none'; f.style.opacity = 0.9; requestAnimationFrame(() => { f.style.transition = 'opacity .8s'; f.style.opacity = 0; }); }
+function flash(color = '#fff') { const f = $('flash'); f.style.background = color; f.style.transition = 'none'; f.style.opacity = 0.9; requestAnimationFrame(() => { f.style.transition = 'opacity .8s'; f.style.opacity = 0; }); }
+let shakeT = 0, bloodRaf = 0, bloodFade = 0;
+// 잡혔을 때: 화면 가장자리 위주로 핏자국이 튀고, 흘러내린 뒤 서서히 사라진다
+function bloodSplat() {
+  const cv = $('blood'), W = cv.width = innerWidth, H = cv.height = innerHeight, g = cv.getContext('2d');
+  cancelAnimationFrame(bloodRaf); clearTimeout(bloodFade);
+  cv.style.transition = 'none'; cv.style.opacity = 1;
+  const S = Math.min(W, H), R = (a, b) => a + Math.random() * (b - a);
+  const blob = (x, y, r) => {
+    g.beginPath();
+    const n = 14;
+    for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, rr = r * R(0.7, 1.15); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    g.fill();
+  };
+  const drips = [];
+  const splats = 6 + Math.floor(Math.random() * 3);
+  for (let s = 0; s < splats; s++) {
+    const edge = s % 4;   // 네 귀퉁이·가장자리 쪽에 몰리게
+    const x = edge === 0 ? R(0, W * .3) : edge === 1 ? R(W * .7, W) : R(0, W);
+    const y = edge === 2 ? R(0, H * .3) : edge === 3 ? R(H * .6, H) : R(0, H * .8);
+    const r = S * R(0.05, 0.11);
+    g.fillStyle = `rgba(${R(110, 150) | 0},0,${R(0, 8) | 0},0.92)`;
+    blob(x, y, r);
+    for (let k = 0; k < 10; k++) { const a = R(0, 6.28), d = r * R(1.1, 2.4); blob(x + Math.cos(a) * d, y + Math.sin(a) * d, r * R(0.06, 0.2)); }
+    for (let k = 0; k < 3; k++) drips.push({ x: x + R(-r * .7, r * .7), y: y + r * R(.2, .6), w: R(3, 7) * S / 400, len: 0, max: R(H * .12, H * .4), v: R(60, 160) * S / 400, col: g.fillStyle });
+  }
+  let last = performance.now();
+  const step = now => {
+    const dt = (now - last) / 1000; last = now; let moving = false;
+    for (const d of drips) {
+      if (d.len >= d.max) continue; moving = true;
+      const add = d.v * dt; d.v *= 0.985;
+      g.fillStyle = d.col; g.fillRect(d.x - d.w / 2, d.y + d.len, d.w, add + 1);
+      d.len += add;
+      g.beginPath(); g.arc(d.x, d.y + d.len, d.w * 0.75, 0, 6.28); g.fill();
+    }
+    if (moving) bloodRaf = requestAnimationFrame(step);
+  };
+  bloodRaf = requestAnimationFrame(step);
+  bloodFade = setTimeout(() => { cv.style.transition = 'opacity 2.5s'; cv.style.opacity = 0; }, 3500);
+}
 
 $('btnCreate').onclick = () => { if (phase !== 'menu') return; goLandscape(); resetPeer(); createRoom(); };
 $('btnJoin').onclick = () => { if (phase !== 'menu') return; goLandscape(); resetPeer(); joinRoom(); };
@@ -900,7 +974,11 @@ $('btnCopy').onclick = async () => {
 };
 
 // ───────────────────────── 입력 ─────────────────────────
-addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; keys[e.code] = true; });
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') e.preventDefault();   // 스페이스바가 버튼을 누르거나 화면을 스크롤하지 않게
+  keys[e.code] = true;
+});
 addEventListener('keyup', e => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 renderer.domElement.addEventListener('click', () => { if (phase === 'play' && !TOUCH) renderer.domElement.requestPointerLock?.(); });
@@ -1010,7 +1088,7 @@ function updateLocal(dt) {
     dx /= len; dz /= len;
     if (me.tagger) speed = SPD_SNOW * analog;
     else {
-      running = (keys.ShiftLeft || keys.ShiftRight || runHeld) && !exhausted;
+      running = (keys.ShiftLeft || keys.ShiftRight || keys.Space || runHeld) && !exhausted;
       speed = (running ? SPD_RUN : SPD_WALK) * (running ? 1 : analog);
     }
     me.x += dx * speed * dt; me.z += dz * speed * dt;
@@ -1052,21 +1130,32 @@ function tick() {
   }
 
   // 정전 이벤트 (방장 타이머 기준이라 모두 동시에)
-  const blackout = phase === 'play' && GAME_DUR - timeLeft > 15 && (timeLeft % 35) < 2.4;
+  const blackout = (window.__game && __game.forceBlackout && phase === 'play') || phase === 'play' && GAME_DUR - timeLeft > 15 && (timeLeft % 35) < 2.4;
   if (blackout && !wasBlackout) stinger();
   wasBlackout = blackout;
+  // 정전 중: 도망자는 완전 깜깜, 눈사람만 아주 살짝 보인다
+  const snowSight = !!(me && me.tagger);
+  for (const p of players.values()) {
+    if (blackout) p.av.label.visible = false;
+    p.av.bean.userData.beam.material.opacity = blackout ? 0 : 0.07;
+  }
 
   // 가로등 깜빡임
   for (const l of lamps) {
     if (l.off > 0) l.off -= dt; else if (Math.random() < dt * 0.25) l.off = 0.05 + Math.random() * 0.35;
     const on = !blackout && l.off <= 0;
-    l.L.intensity = on ? l.base : 0.3; l.bm.emissiveIntensity = on ? 2 : 0.1;
+    l.L.intensity = on ? l.base : (blackout ? 0 : 0.3); l.bm.emissiveIntensity = on ? 2 : (blackout ? 0 : 0.1);
   }
-  BULB_MATS.forEach((m, i) => m.emissiveIntensity = blackout ? 0.05 : 1.2 + Math.sin(t * 2 + i * 1.6) * 0.9);
-  ORN_MATS.forEach((m, i) => m.emissiveIntensity = blackout ? 0.05 : 1.3 + Math.sin(t * 1.3 + i) * 0.5);
+  BULB_MATS.forEach((m, i) => m.emissiveIntensity = blackout ? 0 : 1.2 + Math.sin(t * 2 + i * 1.6) * 0.9);
+  ORN_MATS.forEach((m, i) => m.emissiveIntensity = blackout ? 0 : 1.3 + Math.sin(t * 1.3 + i) * 0.5);
   starLight.intensity = blackout ? 0 : 12 + Math.sin(t * 3) * 2;
   star.rotation.y = t * 0.8;
-  hemi.intensity = blackout ? 0.25 : 1.1;
+  hemi.intensity = blackout ? (snowSight ? 0.09 : 0) : 1.1;
+  moon.intensity = blackout ? (snowSight ? 0.06 : 0) : 0.6;
+  scene.fog.density = blackout ? (snowSight ? 0.13 : 0.6) : (snowSight ? 0.04 : 0.058);   // 눈사람은 조금 더 멀리 본다
+  scene.fog.color.setHex(blackout ? 0x000000 : SKY);
+  scene.background.setHex(blackout ? 0x000000 : SKY);
+  snow.material.opacity = blackout ? (snowSight ? 0.15 : 0) : 1;
 
   // 가짜 눈사람: 가끔 고개를 돌린다
   decoys.forEach((d, i) => { d.userData.head.rotation.y = Math.sin(t * 0.3 + i * 2) > 0.92 ? 0.8 : 0; });
@@ -1076,9 +1165,13 @@ function tick() {
     const D = 6;
     camera.position.set(me.x + Math.sin(camYaw) * Math.cos(camPitch) * D, 1 + Math.sin(camPitch) * D, me.z + Math.cos(camYaw) * Math.cos(camPitch) * D);
     camera.lookAt(me.x, 1.1, me.z);
+    if (shakeT > 0) {   // 잡혔을 때 화면 흔들림
+      shakeT -= dt; const k = Math.max(0, shakeT) * 0.9;
+      camera.position.x += (Math.random() - 0.5) * k; camera.position.y += (Math.random() - 0.5) * k;
+    }
     flashlight.position.set(me.x, 1.4, me.z);
     flashlight.target.position.set(me.x + Math.sin(me.r) * 8, 0.2, me.z + Math.cos(me.r) * 8);
-    flashlight.intensity = 40;
+    flashlight.intensity = blackout ? 0 : 40;
   } else {
     menuT += dt * 0.12;
     camera.position.set(Math.sin(menuT) * 13, 5.5, Math.cos(menuT) * 13);
@@ -1129,7 +1222,7 @@ function tick() {
   renderer.render(scene, camera);
 }
 tick();
-window.__game = { players, get phase() { return phase; }, get me() { return me; }, get isHost() { return isHost; } };
+window.__game = { players, get phase() { return phase; }, get me() { return me; }, get isHost() { return isHost; }, blood: bloodSplat, forceBlackout: false };
 </script>
 </body>
 </html>
