@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>눈사람이 온다 - 하찮은 크리스마스 술래잡기</title>
+<title>공포의 눈사람 - 하찮은 크리스마스 술래잡기</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #fff; user-select: none; }
@@ -55,13 +55,13 @@
 
 <div id="lobby" class="overlay">
   <div class="card">
-    <div class="title">☃️ 눈사람이 온다</div>
+    <div class="title">☃️ 공포의 눈사람</div>
     <div class="sub">하찮은 크리스마스 공포 술래잡기</div>
     <div id="stepName">
       <input id="name" maxlength="8" placeholder="닉네임 (최대 8자)">
       <button id="btnCreate" class="full">방 만들기</button>
       <div class="row">
-        <input id="code" maxlength="4" placeholder="방 코드 4자리">
+        <input id="code" maxlength="4" placeholder="방 코드 4자리 (숫자·영문)">
         <button id="btnJoin" class="green">참가</button>
       </div>
     </div>
@@ -74,6 +74,7 @@
       <div id="waitTxt" class="small">방장이 시작하길 기다리는 중…</div>
     </div>
     <div id="err"></div>
+    <div class="small">💡 방 코드를 적고 <b>방 만들기</b>를 누르면 그 코드로 방이 열려요. 비워 두면 자동으로 정해져요.</div>
     <div class="howto">
       🎄 밤새 <b>눈사람</b>(술래)에게서 도망치세요.<br>
       ☃️ 눈사람에게 잡히면 <b>나도 눈사람</b>이 됩니다.<br>
@@ -510,10 +511,16 @@ if (params.get('room')) $('code').value = params.get('room').toUpperCase();
 $('name').value = localStorage.getItem('snowtag-name') || '';
 
 // ───────────────────────── 네트워크: 방장 ─────────────────────────
+function cleanCode() { const v = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); $('code').value = v; return v; }
+function resetPeer() { if (peer) { try { peer.destroy(); } catch (e) {} } peer = null; }
 function createRoom(retry = 0) {
-  initAudio(); showErr('방 만드는 중…');
+  initAudio();
   localStorage.setItem('snowtag-name', $('name').value.trim());
-  roomCode = genCode();
+  const want = cleanCode();
+  if (want.length > 0 && want.length < 4) { showErr('방 코드는 4자리로 적어 주세요. (비워 두면 자동)'); return; }
+  const chosen = want.length === 4;
+  showErr('방 만드는 중…');
+  roomCode = chosen ? want : genCode();
   peer = new Peer(PREFIX + roomCode, { debug: 0 });
   peer.on('open', id => {
     myId = id; isHost = true; showErr('');
@@ -528,7 +535,10 @@ function createRoom(retry = 0) {
     c.on('error', () => hostDrop(c.peer));
   });
   peer.on('error', e => {
-    if (e.type === 'unavailable-id' && retry < 3) { peer.destroy(); createRoom(retry + 1); }
+    if (phase !== 'menu') return;
+    resetPeer();
+    if (e.type === 'unavailable-id' && chosen) showErr(`'${roomCode}' 방이 이미 있어요. [참가]를 누르거나 다른 코드를 적어 주세요.`);
+    else if (e.type === 'unavailable-id' && retry < 3) createRoom(retry + 1);
     else showErr('연결 오류: ' + e.type + ' (네트워크를 바꿔 다시 시도해 주세요)');
   });
 }
@@ -604,7 +614,7 @@ setInterval(() => { if (isHost) hostTick(); else sendPos(); }, 66);
 
 // ───────────────────────── 네트워크: 참가자 ─────────────────────────
 function joinRoom() {
-  const code = $('code').value.trim().toUpperCase();
+  const code = cleanCode();
   if (code.length !== 4) { showErr('방 코드 4자리를 입력해 주세요.'); return; }
   initAudio(); showErr('접속 중…');
   localStorage.setItem('snowtag-name', $('name').value.trim());
@@ -619,7 +629,9 @@ function joinRoom() {
     hostConn.on('close', () => hostGone());
   });
   peer.on('error', e => {
-    if (e.type === 'peer-unavailable') { clearTimeout(timeout); showErr('그런 방이 없어요. 코드를 다시 확인해 주세요.'); peer.destroy(); }
+    if (phase !== 'menu') return;
+    clearTimeout(timeout); resetPeer();
+    if (e.type === 'peer-unavailable') showErr(`'${code}' 방은 아직 없어요. 이 코드로 새 방을 열려면 [방 만들기]를 누르세요.`);
     else showErr('연결 오류: ' + e.type);
   });
 }
@@ -751,8 +763,8 @@ function showMsg(html, ms) { $('msg').innerHTML = html; $('msg').style.opacity =
 function feed(text) { const d = document.createElement('div'); d.textContent = text; $('feed').prepend(d); setTimeout(() => d.remove(), 6000); }
 function flash() { const f = $('flash'); f.style.transition = 'none'; f.style.opacity = 0.9; requestAnimationFrame(() => { f.style.transition = 'opacity .8s'; f.style.opacity = 0; }); }
 
-$('btnCreate').onclick = () => { if (!peer) createRoom(); };
-$('btnJoin').onclick = () => { if (!peer) joinRoom(); else { try { peer.destroy(); } catch (e) {} peer = null; joinRoom(); } };
+$('btnCreate').onclick = () => { if (phase !== 'menu') return; resetPeer(); createRoom(); };
+$('btnJoin').onclick = () => { if (phase !== 'menu') return; resetPeer(); joinRoom(); };
 $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnJoin').click(); });
 $('btnStart').onclick = () => { if (isHost && phase === 'lobby') hostStart(); };
 $('btnAgain').onclick = () => { if (isHost) hostReset(); };
