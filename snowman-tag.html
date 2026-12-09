@@ -579,13 +579,14 @@ function resetNet() {
   net = null; isHost = false; lastSeen.clear();
 }
 const resetPeer = resetNet;
-// 방 코드에 남아 있는 '방 있음' 표시(retained)를 1.8초 동안 엿본다
-function peekRoom(code) {
+// 그 코드의 방장이 지금 살아 있는지: 방장은 2초마다 신호를 보내므로 2.6초 동안 들어 본다
+// (공개 서버의 retained 저장은 믿을 수 없어서 쓰지 않는다)
+function probeRoom(code) {
   return new Promise(res => {
-    const t = TOPIC + code + '/room'; let got = null; const c = net;
-    const h = (topic, buf) => { if (topic === t) { try { got = buf.length ? JSON.parse(buf.toString()) : null; } catch (e) {} } };
+    const t = TOPIC + code + '/down'; let alive = false; const c = net;
+    const h = topic => { if (topic === t) alive = true; };
     c.on('message', h); c.subscribe(t);
-    setTimeout(() => { c.removeListener('message', h); c.unsubscribe(t); res(got); }, 1800);
+    setTimeout(() => { c.removeListener('message', h); c.unsubscribe(t); res(alive); }, 2600);
   });
 }
 function onNetMsg(topic, buf) {
@@ -594,7 +595,6 @@ function onNetMsg(topic, buf) {
   if (isHost && topic.endsWith('/up')) hostOnData(String(d.from || ''), d);
   else if (!isHost && topic.endsWith('/down')) clientOnData(d);
 }
-function announce() { if (isHost) pub('/room', { host: myId, ts: Date.now() }, { qos: 0, retain: true }); }
 
 async function createRoom() {
   initAudio();
@@ -609,17 +609,15 @@ async function createRoom() {
   net = c;
   for (let tries = 0; tries < 4; tries++) {
     roomCode = chosen ? want : genCode();
-    const info = await peekRoom(roomCode);
+    const busy = await probeRoom(roomCode);
     if (gen !== netGen) return;
-    const busy = info && info.host && Date.now() - info.ts < 60000;
     if (!busy) break;
     if (chosen) { resetNet(); showErr(`'${roomCode}' 방이 이미 있어요. [참가]를 누르거나 다른 코드를 적어 주세요.`); return; }
   }
   myId = PREFIX + roomCode; isHost = true; showErr('');
   net.on('message', onNetMsg);
-  net.on('connect', () => { if (isHost) { announce(); broadcastLobby(); } });   // 폰이 잠깐 꺼졌다 돌아와 재접속한 경우
+  net.on('connect', () => { if (isHost && phase === 'lobby') broadcastLobby(); });   // 폰이 잠깐 꺼졌다 돌아와 재접속한 경우
   net.subscribe(TOPIC + roomCode + '/up');
-  announce();
   addPlayer({ id: myId, name: myName(), color: 0 });
   me = players.get(myId);
   enterRoom();
@@ -665,17 +663,12 @@ setInterval(() => {
     if (now - lastHost > (phase === 'play' ? 15000 : 60000)) hostGone();
   }
 }, 2000);
-setInterval(() => { if (isHost && net) announce(); }, 15000);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || !net) return;
-  if (isHost) { announce(); if (phase === 'lobby') broadcastLobby(); }
+  if (isHost) { if (phase === 'lobby') broadcastLobby(); }
   else lastHost = Date.now();   // 내 폰이 잠깐 꺼졌던 것이니 바로 끊김 처리하지 않는다
 });
-addEventListener('pagehide', () => {
-  if (!net) return;
-  if (isHost) net.publish(TOPIC + roomCode + '/room', '', { retain: true });   // 빈 retained = 방 없앰
-  else pub('/up', { t: 'bye', from: myId });
-});
+addEventListener('pagehide', () => { if (net && !isHost) pub('/up', { t: 'bye', from: myId }); });
 
 function hostStart() {
   const ids = [...players.keys()];
@@ -735,19 +728,18 @@ async function joinRoom() {
   if (gen !== netGen) { c.end(true); return; }
   net = c; isHost = false; roomCode = code;
   myId = 'p' + Math.random().toString(36).slice(2, 10);
-  const info = await peekRoom(code);
-  if (gen !== netGen) return;
-  if (!info || !info.host || Date.now() - info.ts > 30 * 60000) {
-    resetNet(); showErr(`'${code}' 방을 찾지 못했어요. 코드를 다시 확인하거나, 이 코드로 새 방을 열려면 [방 만들기]를 누르세요.`); return;
-  }
   net.on('message', onNetMsg);
   net.subscribe(TOPIC + code + '/down', () => sayHello());
   lastHost = Date.now();
-  helloTimer = setInterval(() => { if (phase === 'menu') sayHello(); else clearInterval(helloTimer); }, 1500);
-  if (Date.now() - info.ts > 40000) showErr('방장 응답을 기다리는 중… (방장 폰에서 게임 화면이 켜져 있어야 해요)');
+  let waited = 0;
+  helloTimer = setInterval(() => {
+    if (phase !== 'menu') { clearInterval(helloTimer); return; }
+    sayHello(); waited += 1.5;
+    if (waited >= 6) showErr(`'${code}' 방을 찾는 중… (방장 폰에서 게임 화면이 켜져 있어야 해요)`);
+  }, 1500);
   joinTimer = setTimeout(() => {
-    if (phase === 'menu' && gen === netGen) { resetNet(); showErr('방장이 응답하지 않아요. 방장 폰에서 게임 화면을 켜 둔 채로 다시 [참가]를 눌러 주세요.'); }
-  }, 25000);
+    if (phase === 'menu' && gen === netGen) { resetNet(); showErr(`'${code}' 방을 찾지 못했어요. 코드가 맞는지, 방장 폰에서 게임 화면이 켜져 있는지 확인해 주세요. 이 코드로 새 방을 열려면 [방 만들기].`); }
+  }, 20000);
 }
 function clientOnData(d) {
   if (d.to && d.to !== myId) return;
