@@ -12,7 +12,7 @@
 <script>
 // 카톡·인스타 등 앱 안 브라우저로 열리면 전체화면이 안 되므로 바깥 브라우저(크롬·사파리)로 옮긴다
 window.__inAppTarget = function (ua, url) {
-  if (/KAKAOTALK/i.test(ua)) return { go: 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url) };
+  if (/KAKAOTALK/i.test(ua)) return null;   // 카톡은 바깥으로 옮기지 않고 카톡 안에서 그대로 연다
   if (/Line\//i.test(ua)) return /openExternalBrowser=1/.test(url) ? { guide: true } : { go: url + (url.indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1' };
   const inApp = /Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|DaumApps|everytimeApp|Twitter|; wv\)/i.test(ua);
   if (!inApp) return null;
@@ -193,10 +193,13 @@ const PREFIX = 'hachan-xmas-snowtag-v1-';
 const COLORS = [0xff6b6b, 0x4dabf7, 0x69db7c, 0xffd43b, 0xda77f2, 0xff922b, 0x63e6be, 0xf783ac];
 const MAP = 38;              // 이동 가능 범위 (±)
 const GAME_DUR = 180;        // 3분
-const FREEZE = 6;            // 술래 출발 대기
-const TAG_DIST = 1.45;   // 눈사람 몸(발밑 눈 웅덩이 포함)에 닿기만 해도 감염
-const TAG_SLACK = 3;     // 화면에서 닿았다는 신고를 받을 때 통신 지연만큼 봐주는 거리
-const SPD_WALK = 4.4, SPD_RUN = 7.4, SPD_SNOW = 5.7;
+const FREEZE = 8;            // 술래 출발 대기 (밸런스: 6→8)
+// 눈사람(웅덩이·팔 끝 1.05) + 도망자 몸(0.55) = 화면에서 닿아 보이는 거리 ≈ 1.6 → 조금 여유 있게 1.7
+const TAG_DIST = 1.7;    // 눈에 닿아 보이기만 하면 감염
+const TAG_SLACK = 4;     // 화면에서 닿았다는 신고를 받을 때 통신 지연만큼 봐주는 거리
+const SPD_WALK = 4.4, SPD_RUN = 7.4, SPD_SNOW = 5.1;   // 밸런스: 눈사람 5.7→5.1
+const RUN_SEC = 4.5, REST_SEC = 4;   // 달리기 지속(3.2→4.5초), 기력 완전 회복(5→4초)
+const TURN_STUN = 3000;  // 방금 감염된 사람은 3초간 '변신 중'으로 못 움직이고 못 잡음
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -493,7 +496,13 @@ function makeLabel(text, color) {
 }
 
 // ───────────── 변장 아이템: 눈사람 모자 (도망자가 주우면 3초간 겉모습만 눈사람) ─────────────
-const DISGUISE_SEC = 3, ITEM_COUNT = 3, ITEM_RESPAWN = 8000, GRAB_DIST = 1.1;
+const DISGUISE_SEC = 3, ITEM_COUNT = 4, ITEM_RESPAWN = 8000, GRAB_DIST = 1.3, ITEM_SCALE = 1.6;
+// 멀리서도 보이는 빛기둥 (안개를 무시하고 보임, 정전 때는 꺼짐)
+const pillarGeo = new THREE.CylinderGeometry(0.22, 0.22, 16, 10, 1, true);
+function makePillar(color) {
+  const m = new THREE.Mesh(pillarGeo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.4, fog: false, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+  m.position.y = 8; return m;
+}
 const items = new Map();   // id → { x, z, g }
 function makeHatItem() {
   const g = new THREE.Group(), black = mat(0x1a1a22), hat = new THREE.Group();
@@ -507,7 +516,7 @@ function makeHatItem() {
   return g;
 }
 // 주사기: 눈사람(술래)이 주우면 다시 사람으로 (바닥에 누워 있음)
-const SYR_COUNT = 2, SYR_RESPAWN = 15000, CURE_SAFE = 2000;
+const SYR_COUNT = 3, SYR_RESPAWN = 15000, CURE_SAFE = 2000;
 function makeSyringeItem() {
   const g = new THREE.Group(), syr = new THREE.Group();
   const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.7, 12), new THREE.MeshStandardMaterial({ color: 0xdff3ff, transparent: true, opacity: 0.55, roughness: 0.2 }));
@@ -524,11 +533,12 @@ function makeSyringeItem() {
 }
 function setItems(list) {
   const keep = new Set(list.map(i => i.id));
-  for (const [id, it] of items) if (!keep.has(id)) { scene.remove(it.g); items.delete(id); }
+  for (const [id, it] of items) if (!keep.has(id)) { scene.remove(it.g); scene.remove(it.pillar); items.delete(id); }
   for (const i of list) if (!items.has(i.id)) {
     const kind = i.k || 'hat';
-    const g = kind === 'syr' ? makeSyringeItem() : makeHatItem(); g.position.set(i.x, 0.6, i.z); scene.add(g);
-    items.set(i.id, { x: i.x, z: i.z, g, kind });
+    const g = kind === 'syr' ? makeSyringeItem() : makeHatItem(); g.scale.setScalar(ITEM_SCALE); g.position.set(i.x, 0.6, i.z); scene.add(g);
+    const pillar = makePillar(kind === 'syr' ? 0x51cf66 : 0x74c0fc); pillar.position.set(i.x, 8, i.z); scene.add(pillar);
+    items.set(i.id, { x: i.x, z: i.z, g, kind, pillar });
   }
 }
 function animateItems(t) {
@@ -537,6 +547,8 @@ function animateItems(t) {
     if (it.kind === 'syr') it.g.rotation.y = t * 1.6 + id;
     else it.g.userData.hat.rotation.y = t * 1.6 + id;
     it.g.userData.halo.material.opacity = 0.14 + Math.sin(t * 4 + id) * 0.06;
+    it.pillar.visible = !wasBlackout;
+    it.pillar.material.opacity = 0.3 + Math.sin(t * 3 + id) * 0.1;
   }
 }
 // 내가 아이템에 닿았는지: 도망자는 모자, 눈사람은 주사기
@@ -786,6 +798,7 @@ function hostHit(victim, by) {
   const v = players.get(victim), t = players.get(by);
   if (!v || !t || v.tagger || !t.tagger) return;
   if (performance.now() < (v.safeUntil || 0)) return;   // 백신 맞은 직후 2초는 보호
+  if (performance.now() < (t.stunUntil || 0)) return;   // 방금 감염된 눈사람은 3초간 못 잡음
   if (Math.hypot(t.tx - v.tx, t.tz - v.tz) > TAG_DIST + TAG_SLACK) return;
   v.tagger = true; broadcast({ t: 'tagged', id: v.id, by: t.id });
 }
@@ -796,6 +809,8 @@ function checkTouch(dt) {
   if (!me || hitCool > 0 || freezeLeft > 0) return;
   for (const p of players.values()) {
     if (p === me || p.tagger === me.tagger) continue;
+    const snow = me.tagger ? me : p;
+    if (performance.now() < (snow.stunUntil || 0)) continue;   // 변신 중인 눈사람은 못 잡음
     if (Math.hypot(p.x - me.x, p.z - me.z) >= TAG_DIST) continue;
     const victim = me.tagger ? p.id : myId, by = me.tagger ? myId : p.id;
     if (isHost) hostHit(victim, by); else pub('/up', { t: 'hit', from: myId, victim, by });
@@ -818,6 +833,7 @@ setInterval(() => {
   if (isHost) {
     if (phase === 'lobby') pub('/down', { t: 'lobby', players: [...players.values()].map(p => ({ id: p.id, name: p.name, color: p.color })) });
     else pub('/down', { t: 'hb' });
+    if (phase === 'play') pub('/down', { t: 'items', items: hostItems });   // 놓친 사람이 없도록 2초마다 다시 알림
     const limit = phase === 'play' ? 12000 : 40000;
     for (const [id, t] of [...lastSeen]) if (now - t > limit) hostDrop(id);
   } else if (phase !== 'menu') {
@@ -891,7 +907,7 @@ function hostTick() {
   const tl = Math.max(0, (endAt - now) / 1000), fr = Math.max(0, (freezeUntil - now) / 1000);
   const list = [...players.values()];
   if (fr <= 0) {
-    for (const t of list) if (t.tagger) for (const r of list) if (!r.tagger && !(now < (r.safeUntil || 0)) && Math.hypot(t.tx - r.tx, t.tz - r.tz) < TAG_DIST) {
+    for (const t of list) if (t.tagger && !(now < (t.stunUntil || 0))) for (const r of list) if (!r.tagger && !(now < (r.safeUntil || 0)) && Math.hypot(t.tx - r.tx, t.tz - r.tz) < TAG_DIST) {
       r.tagger = true; broadcast({ t: 'tagged', id: r.id, by: t.id });
     }
   }
@@ -1043,10 +1059,10 @@ function handle(d) {
     }
     case 'tagged': {
       const p = players.get(d.id), by = players.get(d.by);
-      if (p) { p.tagger = true; p.av.setTagger(true); }
+      if (p) { p.tagger = true; p.av.setTagger(true); p.stunUntil = performance.now() + TURN_STUN; }
       if (d.id === myId) {
         stinger(); flash('#8a0000'); bloodSplat(); shakeT = 0.6;
-        showMsg('잡혔다…<br><span style="font-size:20px">이제 당신도 눈사람입니다 ☃️</span>', 3000);
+        showMsg('잡혔다…<br><span style="font-size:20px">눈사람으로 변하는 중… 3초 뒤 움직일 수 있어요 ☃️</span>', 3000);
         updateRoleUI();
       } else if (me && !me.tagger) stinger();
       feed(`☃️ ${by ? by.name : '?'} → ${p ? p.name : '?'} 눈사람 됨`);
@@ -1258,7 +1274,7 @@ const angDiff = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
 function updateLocal(dt) {
   if (!me) return;
-  const frozen = me.tagger && freezeLeft > 0;
+  const frozen = me.tagger && (freezeLeft > 0 || performance.now() < (me.stunUntil || 0));
   if (keys.ArrowLeft) camYaw += dt * 2.2;
   if (keys.ArrowRight) camYaw -= dt * 2.2;
   let f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
@@ -1280,7 +1296,7 @@ function updateLocal(dt) {
     me.r += angDiff(me.r, Math.atan2(dx, dz)) * Math.min(1, dt * 12);
   }
   if (!me.tagger) {
-    stamina = clamp(stamina + (running ? -dt / 3.2 : dt / 5), 0, 1);
+    stamina = clamp(stamina + (running ? -dt / RUN_SEC : dt / REST_SEC), 0, 1);
     if (stamina <= 0) exhausted = true;
     if (exhausted && stamina > 0.35) exhausted = false;
     $('stam').style.width = (stamina * 100) + '%';
