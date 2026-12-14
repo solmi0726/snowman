@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="소비자심리 시험">
+<meta name="theme-color" content="#3f6e4a">
+<meta name="format-detection" content="telephone=no">
+<title>소비자심리학 9–14주 시험대비</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root{--g:#3f6e4a;--g2:#e3ecdf;--bg:#f3efe5;--card:#fffdf8;--line:#e4ddcc;--tx:#2b2b26;--mu:#7a7566;--red:#b5483b;--red2:#f7e3df;--ok:#2f7a45;--ok2:#e0f0e3;--st:#c7902a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65;font-size:15.5px}
+header{background:var(--g);color:#fff;padding:18px 20px 12px}
+header h1{margin:0;font-size:21px}
+header p{margin:4px 0 0;opacity:.85;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:4px;padding:8px 10px}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer;color:var(--tx)}
+nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+main{max-width:920px;margin:0 auto;padding:18px 14px 80px}
+section{display:none}section.on{display:block}
+h2{font-size:20px;margin:6px 0 14px;color:var(--g)}
+h3{font-size:17px;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.star{color:var(--st);font-weight:700}
+.st{border-left:4px solid var(--st)}
+.muted{color:var(--mu);font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--g2)}
+.tw{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;background:var(--g2);color:var(--g);border-radius:6px;padding:1px 7px;margin-right:4px}
+.warn{background:#fff6e0;border:1px solid #ecd49a;border-radius:10px;padding:10px 13px;font-size:14px}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.btn{background:var(--g);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-size:14.5px;cursor:pointer;margin:4px 4px 4px 0}
+.btn.sub{background:#fff;color:var(--g);border:1px solid var(--g)}
+.btn.red{background:#fff;color:var(--red);border:1px solid var(--red)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:10px 0}
+.q.right{border-color:var(--ok);background:var(--ok2)}
+.q.wrong{border-color:var(--red);background:var(--red2)}
+.q .qn{font-weight:700;color:var(--g);margin-right:6px}
+.q label{display:block;padding:5px 8px;border-radius:8px;cursor:pointer}
+.q label:hover{background:#f1ece0}
+.q input[type=text],.q textarea,textarea.memo{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.q textarea,textarea.memo{min-height:110px}
+.fb{margin-top:8px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.score{position:sticky;top:52px;z-index:4;background:var(--g);color:#fff;border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
+.wk label{display:inline-block;margin:3px 10px 3px 0;cursor:pointer}
+.gtable td,.gtable th{text-align:center}
+.small{font-size:13px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+header{padding-top:calc(18px + env(safe-area-inset-top))}
+main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+input,select,textarea,button{font-size:16px!important}
+.tw{-webkit-overflow-scrolling:touch}
+nav{-webkit-overflow-scrolling:touch;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+button,label{-webkit-tap-highlight-color:rgba(63,110,74,.15)}
+.q label{padding:8px;margin:2px 0}
+.q input[type=radio],.q input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+@media (max-width:520px){
+ body{font-size:15px}
+ header{padding-left:14px;padding-right:14px}header h1{font-size:18px}
+ main{padding-left:10px;padding-right:10px}
+ h2{font-size:18px}h3{font-size:16px}
+ .card,.q{padding:12px;border-radius:10px}
+ table{font-size:13px}th,td{padding:5px 6px}
+ .gtable th,.gtable td{padding:4px 3px;font-size:12.5px}
+ .score{top:48px;font-size:14px}
+ #btnClearW{float:none!important}
+ .btn{padding:10px 14px}
+ .wk label{margin-right:8px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>📗 소비자심리학 9–14주 시험대비</h1>
+<p>수업 슬라이드 + 교수님 강조 포인트(⭐) 정리 · 퀴즈 무한 생성 · 오답노트</p>
+</header>
+<nav id="nav">
+<button data-tab="home" class="on">홈</button>
+<button data-tab="w9">9주 태도</button>
+<button data-tab="w10">10주 감정</button>
+<button data-tab="w11">11주 의사결정</button>
+<button data-tab="w12">12주 사회적 영향</button>
+<button data-tab="w13">13주 의식적 소비</button>
+<button data-tab="w14">14주 아동 소비자</button>
+<button data-tab="cmp">헷갈리는 개념 비교</button>
+<button data-tab="quiz">📝 퀴즈</button>
+<button data-tab="vocab">📖 단어 퀴즈</button>
+<button data-tab="wrong">❌ 오답노트</button>
+</nav>
+<main>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="on">
+<h2>시험 구성</h2>
+<div class="tw"><table>
+<tr><th>유형</th><th>문항</th><th>배점</th></tr>
+<tr><td>True/False</td><td>6</td><td>각 1점 (6점)</td></tr>
+<tr><td>Multiple choice</td><td>11</td><td>각 1점 (11점)</td></tr>
+<tr><td>Short answer</td><td>5 blanks</td><td>각 2점 (10점)</td></tr>
+<tr><td>Short essay</td><td>1</td><td>3점</td></tr>
+<tr><td>Bonus</td><td>1</td><td>최대 +3점</td></tr>
+<tr><th>합계</th><th>24 + 보너스</th><th>30점 + 3점</th></tr>
+</table></div>
+
+<div class="card st">
+<b class="star">⭐ 교수님이 콕 집은 것</b>
+<ul>
+<li><b>개념을 사례에 적용하는 문제가 나옴 → 개념끼리의 차이를 알아야 함.</b> 「헷갈리는 개념 비교」 탭부터 보세요.</li>
+<li><b>보너스 = 의식적 소비자주의(conscious consumerism)를 내 경우에 적용.</b> 인지(aware) → 결정(deliberate) → 행동(active). 13주 탭에 미리 써 두는 칸이 있습니다.</li>
+<li>태도의 위계: 순응(compliance) &lt; 동일시(identification) &lt; 내면화(internalization)</li>
+<li>감정(emotion)과 기분(mood)의 차이, 기분 3모델, 오귀인(misattribution of affect)</li>
+<li>의사결정 규칙 5가지(사전식·속성별 제거·결합·단순 합산·가중 합산)와 휴리스틱 사례</li>
+<li>서술적 규범(descriptive) vs 당위적 규범(injunctive), 규범적·정보적·가치표현적 영향</li>
+<li>피아제 인지발달 단계, 배양이론(cultivation theory), 광고 리터러시(ad literacy)</li>
+</ul>
+</div>
+
+<div class="card">
+<b>추천 공부 순서</b>
+<ol>
+<li>주차 탭 9 → 14 한 번 훑기 (⭐ 위주)</li>
+<li>「헷갈리는 개념 비교」 탭 외우기</li>
+<li>퀴즈 → 「새 시험지 만들기」 반복 → 틀린 건 오답노트에 자동 저장</li>
+<li>오답노트 → 「오답만 다시 풀기」로 0개 될 때까지</li>
+<li>시험 전날 보너스 답안(13주 탭) 한 번 써 보기</li>
+</ol>
+</div>
+
+<div class="warn">⚠️ <b>교수님 필기와 슬라이드가 다른 곳 1개:</b> 필기에는 사전식(lexicographic)·속성별 제거(EBA)·결합(conjunctive) 규칙이 「보완가능」 아래에 적혀 있지만, <b>슬라이드(11주 p.19)에서는 세 규칙 모두 보완불가 규칙(noncompensatory rules)</b>입니다. 이 사이트는 슬라이드를 따랐습니다. 보완가능 규칙(compensatory)은 단순 합산·가중 합산입니다.</div>
+</section>
+
+<!-- ================= W9 ================= -->
+<section id="w9">
+<h2>9주 · 태도 (Attitude)</h2>
+
+<div class="card st"><h3>1. 태도란? <span class="star">⭐</span></h3>
+<p>사람·사물·광고·이슈에 대한 <b>지속적(lasting)</b>이고 <b>일반적(general)</b>인 평가. 평가하는 대상이 있는데 이것을 <b>태도 대상(attitude object)</b>이라 함.</p>
+<ul>
+<li>지속적: 시간이 지나도 유지됨 / 일반적: 한 번의 일이 아니라 넓게 적용됨 / 대상이 있음</li>
+<li>교수님: 태도는 <b>상대적</b>인 것</li>
+<li>측정: 의미분별척도(semantic differential scale), 예: 좋다 ↔ 나쁘다</li>
+</ul></div>
+
+<div class="card st"><h3>2. 태도의 ABC 모델 (ABC model of attitudes) <span class="star">⭐</span></h3>
+<div class="tw"><table>
+<tr><th>요소</th><th>뜻</th><th>스타벅스 예</th></tr>
+<tr><td>A 정서(Affect)</td><td>대상에 대한 느낌(feels)</td><td>매장에 있으면 편하고 기분이 좋다</td></tr>
+<tr><td>B 행동(Behavior)</td><td>무언가를 하려는 의도(intentions to do)</td><td>다음 주에 신메뉴를 마시러 갈 생각이다</td></tr>
+<tr><td>C 인지(Cognition)</td><td>대상에 대한 신념(beliefs)</td><td>원두 품질이 좋고 맛이 늘 일정하다고 믿는다</td></tr>
+</table></div>
+<p class="muted">교수님: 단순히 「브랜드가 좋다」로 끝내지 말고, 구체적인 A·B·C 각각과 연결할 수 있어야 함.</p></div>
+
+<div class="card st"><h3>3. 명시적 태도 vs 암묵적 태도 <span class="star">⭐</span></h3>
+<div class="tw"><table>
+<tr><th></th><th>명시적 태도(explicit attitude)</th><th>암묵적 태도(implicit attitude)</th></tr>
+<tr><td>형성</td><td>의식적으로, 신중하게 형성</td><td>무의식에서 형성</td></tr>
+<tr><td>표현</td><td>말로 쉽게 표현함</td><td>본인도 알아차리기 어려움</td></tr>
+<tr><td>측정</td><td>설문으로 쉽게 측정</td><td>직접 묻지 않고 우회적 방법 (예: IAT, Project Implicit)</td></tr>
+<tr><td>변화</td><td>역동적, 시간이 흐르면 바뀔 수 있음</td><td>오래 지속, 잘 안 바뀜</td></tr>
+</table></div></div>
+
+<div class="card"><h3>4. 설득 (Persuasion)</h3>
+<p>태도를 <b>형성(shaping)·강화(reinforcing)·변화(modifying)</b>시키려는 시도. 구성 요소: 메시지(message), 출처(source), 채널(channel), 수용자(audience).</p></div>
+
+<div class="card st"><h3>5. 태도의 위계 = 헌신의 수준 (levels of commitment) <span class="star">⭐⭐</span></h3>
+<div class="tw"><table>
+<tr><th>수준</th><th>뜻</th><th>예</th></tr>
+<tr><td>1. 순응(compliance) – 가장 낮음</td><td>보상을 얻거나 처벌을 피하려고 따름. 겉으로만 따르는 수준</td><td>마트 1+1 행사라서 그 브랜드를 삼</td></tr>
+<tr><td>2. 동일시(identification)</td><td>내가 동일시하는 집단(또는 사람)의 기대에 맞추려고 그 태도를 가짐. 순응보다 높음</td><td>한양대 광고홍보학과 사람들이 좋아해서 나도 긍정적 태도를 가짐</td></tr>
+<tr><td>3. 내면화(internalization) – 가장 높음</td><td>태도가 내 가치의 일부가 됨. <b>설득으로 바꾸기 매우 어려움</b></td><td>애플의 철학을 내 가치로 삼아 애플만 씀</td></tr>
+</table></div>
+<p>헌신(commitment)은 관여도(involvement)와 관련됨. 교수님: <b>소비자의 헌신 정도를 알아야 태도 공략법을 정할 수 있다.</b></p></div>
+
+<div class="card"><h3>6. 광고에 대한 태도 (attitude toward the ad, A<sub>ad</sub>)</h3>
+<p>결정 요인: 제품·광고주·모델에 대한 태도 / 광고 실행 방식(ad execution) / 광고를 볼 때의 기분(mood) / 광고가 일으키는 각성(arousal) 정도</p></div>
+
+<div class="card st"><h3>7. 다속성 태도 모델 (multi-attribute attitude model) <span class="star">⭐</span></h3>
+<p><b>태도 = Σ (속성 평가 × 속성 중요도)</b>. 여러 속성을 따져 태도가 정해진다고 봄. 교수님: <b>실용적인 이론</b>.</p>
+<p class="muted">슬라이드 예: Apple Watch 15+20+9+6 = 50, Galaxy Watch 20+12+12+8 = 52 → Galaxy에 대한 태도가 더 높음.</p>
+<b>마케팅 활용 4가지</b>
+<div class="tw"><table>
+<tr><th>전략</th><th>뜻</th><th>예</th></tr>
+<tr><td>제품–속성 연결 강화 (strengthen product-attribute linkages)</td><td>우리 제품이 그 속성을 갖고 있다는 걸 더 강하게 인식시킴</td><td>「배터리 하면 ○○」 반복</td></tr>
+<tr><td>상대적 이점 활용 (capitalize on relative advantage)</td><td>우리가 앞선 속성의 <b>중요도</b>를 높임</td><td>배터리가 경쟁사보다 좋으면 「배터리가 제일 중요하다」고 강조</td></tr>
+<tr><td>새 속성 추가 (add a new attribute)</td><td>소비자가 생각하지 않던 새 기준을 제시</td><td>「이제는 접히는지가 중요하다」</td></tr>
+<tr><td>비교 광고 (comparative advertising)</td><td>경쟁사와 나란히 비교해 우위를 보여줌</td><td>경쟁사 제품과 수치 비교</td></tr>
+</table></div>
+<p class="muted">슬라이드 사례: 삼성 「Join the flip side」(2022.9), 「Welcome to Foldables」(2026.9). 어느 전략인지는 슬라이드 글에 따로 적혀 있지 않으니 수업 필기를 확인하세요.</p></div>
+
+<div class="card st"><h3>8. 균형 이론 (balance theory) <span class="star">⭐</span></h3>
+<p>나(P)–대상(O)–다른 사람(X) 세 요소의 관계(삼각 관계, triad). 세 관계가 <b>균형</b>이면 편하고, <b>불균형</b>이면 불편해서 태도를 바꿈. 이때 <b>덜 중요한 관계의 태도</b>를 바꾼다.</p>
+<ul>
+<li>균형 판단: 세 부호를 곱해서 <b>+면 균형</b>, −면 불균형 (+가 홀수 개면 균형 = −가 0개 또는 2개)</li>
+<li>예: 나 ❤️ 배우(+), 배우가 브랜드 광고(+), 나는 브랜드가 별로(−) → (+)(+)(−) = − → 불균형 → 덜 중요한 「브랜드에 대한 태도」를 +로 바꿈 → <b>셀럽 광고(celebrity endorsement)의 원리</b></li>
+<li>슬라이드 사례: 굿굿(Good Good)–캘러웨이(Callaway), 유해진–버거킹</li>
+</ul></div>
+
+<div class="card"><h3>9. 토론 사례</h3><p>스타벅스 코리아 사과 사례 (브랜드 태도와 위기 대응).</p></div>
+</section>
+
+<!-- ================= W10 ================= -->
+<section id="w10">
+<h2>10주 · 감정 (Emotions)</h2>
+
+<div class="card st"><h3>1. 소비자는 비합리적이다 <span class="star">⭐</span></h3>
+<ul>
+<li>합리적 관점(rational) vs 비합리적 관점(irrational)</li>
+<li>fMRI 연구: 브랜드 평가는 감정이 주도. 브랜드 충성도에는 신뢰보다 <b>긍정적 감정</b>이 더 중요</li>
+<li>교수님: <b>감정 소구가 더 오래 기억되고 효과가 강함</b> ← 인간의 비합리성. 뇌에서도 감정이 먼저, 그 다음 합리성</li>
+</ul></div>
+
+<div class="card st"><h3>2. 용어 구분 <span class="star">⭐⭐</span></h3>
+<div class="tw"><table>
+<tr><th>용어</th><th>특징</th></tr>
+<tr><td>정서 (affect)</td><td>감정·기분·느낌을 모두 아우르는 <b>상위 개념(umbrella term)</b></td></tr>
+<tr><td>필링 (feeling, 교수님 표현 「정서」)</td><td>감정·기분을 <b>의식할 수 있을 만큼</b> 느끼는 것 → 말로 구체적으로 표현 가능</td></tr>
+<tr><td>감정 (emotion)</td><td>원초적, 빠름, 무의식적, 짧고 강렬. <b>외부 원인(대상)이 있음</b>. 구체적으로 말할 수 있음</td></tr>
+<tr><td>기분 (mood)</td><td>내부 상태. 감정보다 <b>덜 강렬하고 오래 감</b>. <b>구체적 대상·원인이 없음</b> → 이유를 설명 못 함. 긍정/부정(valence) 정도로만 느낌</td></tr>
+</table></div>
+<p class="muted">감정은 시간이 지나면 기분으로 옅어질 수 있음.</p></div>
+
+<div class="card"><h3>3. 감정의 차원</h3>
+<ul><li>유인가(valence): 긍정–부정 / 각성(arousal): 흥분–차분 / 지배(dominance): 통제감</li>
+<li>측정: SAM(Self-Assessment Manikin) / 러셀의 원형 모델(circumplex model)</li></ul></div>
+
+<div class="card"><h3>4. 광고에서 감정이 하는 일</h3>
+<p>주의를 끔(attention) · 처리 용량에 영향 · 광고에 끌리게 함(attraction) · 설득에 대한 저항을 줄임(reduced resistance)</p></div>
+
+<div class="card st"><h3>5. 감정 소구 (emotional appeals) <span class="star">⭐</span></h3>
+<div class="tw"><table>
+<tr><th>소구</th><th>핵심</th><th>사례</th></tr>
+<tr><td><b>공포 소구 (fear appeal)</b> ⭐</td><td>위협 + <b>효능감 메시지(efficacy message)</b>가 항상 따라와야 함 → 「어떻게 하면 되는지」 쉽게 알려줘야 함. <b>공익 광고</b>에서 주로 쓰고, 상업 광고에선 잘 안 씀(소비자가 브랜드를 외면할 수 있어서)</td><td>Cancer Institute NSW, RSA Ireland</td></tr>
+<tr><td>죄책감 소구 (guilt appeal)</td><td>책임을 나에게 돌림(attribution) + 부정적 결과. 내 소비가 <b>중요한 타인</b>이나 <b>가치 관련 목표</b>에 영향을 줄 때 효과적</td><td>Save Ralph(가치 관련), Parents for Future 「Sorry」(예상 죄책감, anticipatory guilt)</td></tr>
+<tr><td>유머 소구 (humor appeal)</td><td>정보 처리를 단순하게, 수용성↑. 단 <b>광고 목표·제품 카테고리와 맞아야</b> 함</td><td>Mountain Dew, Hellmann's</td></tr>
+<tr><td>공감 소구 (empathy appeal)</td><td>정서적 공감(affective empathy, 감정 전염 emotional contagion) vs 인지적 공감(cognitive empathy, 관점 수용 perspective-taking)</td><td>John Lewis, McDonald's 「Dad」(철회됨)</td></tr>
+</table></div>
+<p class="muted">교수님: 죄책감·유머·공감 소구 특징은 가볍게 넘어가심. 코카콜라 AI 광고 → 진정성(authenticity) 문제.</p></div>
+
+<div class="card st"><h3>6. 기분 (Mood) <span class="star">⭐</span></h3>
+<p>감정보다 일반적(general)·전반적(pervasive)·일시적·구체적이지 않음(nonspecific). 영향력도 감정보다 작음. 영향을 주는 곳: 정보 처리 방식, 선택적 주의와 회상, 동기.</p>
+<b>기분과 정보 처리 3모델 (Wegener, Petty &amp; Smith, 1995)</b>
+<div class="tw"><table>
+<tr><th>모델</th><th>핵심</th><th>한 줄 사례</th></tr>
+<tr><td>기분 관리 이론 (mood management theory)</td><td>긍정 기분은 <b>유지·강화</b>, 부정 기분은 <b>벗어나려</b> 함 → 쾌락적 동기</td><td>우울해서 코미디 영화를 봄</td></tr>
+<tr><td>정보로서의 느낌 모델 (feelings-as-information)</td><td>기분을 판단 정보로 씀. <b>기분이 괜찮으면 「문제없다」고 보고 깊게 생각 안 함</b></td><td>기분 좋을 때 광고 주장을 대충 믿음</td></tr>
+<tr><td>쾌락 연관 모델 (hedonic contingency)</td><td>내 행동이 기분을 좋게 해줄지 따져서 <b>기분 좋게 해줄 정보만 적극 처리</b></td><td>기분 좋은 사람이 무거운 공익 광고는 피하고 즐거운 광고만 봄</td></tr>
+</table></div></div>
+
+<div class="card st"><h3>7. 매장과 광고 편성에서의 기분 <span class="star">⭐</span></h3>
+<ul>
+<li>매장 단서: 매장 디자인, 음악, 향기, 직원</li>
+<li>프로그램 유발 기분(program-induced mood): 광고 앞 프로그램이 만든 기분이 광고 평가에 영향</li>
+<li><b>오귀인(misattribution of affect)</b>: 기분이 나쁠 때 본 광고를 그 기분의 원인으로 착각 → 광고·브랜드를 나쁘게 평가. 예: 슬픈 뉴스 바로 뒤 광고. 이유 = <b>내 기분의 원인을 구체적으로 알기 어렵기 때문</b></li>
+</ul></div>
+
+<div class="card"><h3>8. 토론 사례</h3><p>Apple 「Crush!」 광고 (부정적 감정 반응).</p></div>
+</section>
+
+<!-- ================= W11 ================= -->
+<section id="w11">
+<h2>11주 · 의사결정 (Decision Making)</h2>
+
+<div class="card"><h3>1. 소비자는 합리적일까?</h3>
+<p>합리적 관점(rational perspective): 꼼꼼히 정보를 모아 결정. 하지만 실제로는 충동(impulse)과 습관(habit)도 많음. 교수님: <b>합리적이려고 노력하지만 충동적일 때도 있음</b>. 구매 모멘텀(purchase momentum): 한 번 사기 시작하면 계속 사게 되는 흐름.</p></div>
+
+<div class="card"><h3>2. 의사결정 유형</h3>
+<div class="tw"><table>
+<tr><th>유형</th><th>특징</th><th>예</th></tr>
+<tr><td>일상적·습관적 문제해결 (routine/habitual)</td><td>거의 생각 안 함, 정보 탐색 거의 없음</td><td>늘 사던 우유</td></tr>
+<tr><td>제한적 문제해결 (limited)</td><td>간단한 규칙으로 빠르게</td><td>처음 보는 과자 중 고르기</td></tr>
+<tr><td>확장적 문제해결 (extensive)</td><td>정보 많이 찾고 오래 비교</td><td>첫 노트북, 자동차</td></tr>
+</table></div></div>
+
+<div class="card"><h3>3. 의사결정 5단계</h3>
+<ol>
+<li>문제 인식(problem recognition): <b>현재 상태와 이상 상태의 차이</b>를 느낌</li>
+<li>정보 탐색(information search): 구매 전 탐색(prepurchase) vs 지속 탐색(ongoing) / 내부 탐색(internal, 기억) vs 외부 탐색(external)<br><span class="muted">LLM 요약으로 공부하면 직접 검색보다 얕게 배움 (Melumad &amp; Yun, 2025)</span></li>
+<li>대안 평가(evaluation of alternatives) ⭐</li>
+<li>제품 선택(product choice) ⭐ 결정 규칙·휴리스틱</li>
+<li>구매 후 결과(outcomes)</li>
+</ol></div>
+
+<div class="card st"><h3>4. 대안 평가: 브랜드 집합 <span class="star">⭐</span></h3>
+<div class="tw"><table>
+<tr><th>집합</th><th>뜻</th><th>Ryan 노트북 예</th></tr>
+<tr><td>상기군 (evoked set)</td><td>떠오르는 브랜드 전체</td><td>8개 전부</td></tr>
+<tr><td>고려군 (consideration set)</td><td>실제로 구매를 고려하는 브랜드</td><td>Apple, Dell, ASUS</td></tr>
+<tr><td>비고려군·배척군 (inept set)</td><td>싫어서 <b>배척</b>하는 브랜드</td><td>Samsung</td></tr>
+<tr><td>무관심군 (inert set)</td><td>좋지도 나쁘지도 않은 브랜드</td><td>Lenovo, HP, Acer, LG</td></tr>
+</table></div>
+<ul>
+<li>평가 기준(evaluative criteria): 비교할 때 쓰는 속성들</li>
+<li>결정 속성(determinant attributes): 실제로 선택을 <b>가르는</b> 속성</li>
+<li>잼 연구(Iyengar &amp; Lepper, 2000): 잼 24종 → 60% 멈춤·3% 구매 / 6종 → 40% 멈춤·약 30% 구매 → <b>선택지가 많으면 오히려 덜 삼(선택 과부하)</b></li>
+<li>AI 쇼핑 비서: 보는 대안이 줄고 자율성이 줄어듦 (Mari et al., 2026)</li>
+</ul></div>
+
+<div class="card st"><h3>5. 결정 규칙 (decision rules) <span class="star">⭐⭐</span></h3>
+<div class="tw"><table>
+<tr><th>구분</th><th>규칙</th><th>방법</th><th>키워드</th></tr>
+<tr><td rowspan="3"><b>보완불가<br>(noncompensatory)</b><br><span class="small">단점을 장점이 못 메움</span></td><td>사전식 규칙 (lexicographic)</td><td>가장 중요한 속성에서 <b>제일 좋은</b> 브랜드 선택. 동점이면 다음 중요 속성으로</td><td>속성별 · 최고 성능</td></tr>
+<tr><td>속성별 제거 규칙 (elimination-by-aspects, EBA)</td><td>중요한 속성 순서대로 <b>기준점(cut-off) 미달</b> 브랜드를 하나씩 탈락, 하나 남을 때까지</td><td>속성별 · 만족할 만한 수준</td></tr>
+<tr><td>결합 규칙 (conjunctive)</td><td><b>브랜드별로</b> 모든 속성의 기준점을 다 넘어야 통과. 하나라도 미달이면 탈락. 오프라인에서 가게별로 둘러볼 때 많이 씀</td><td>브랜드별 · 엄격함</td></tr>
+<tr><td rowspan="2"><b>보완가능<br>(compensatory)</b><br><span class="small">강점이 단점을 메움 → 소비자는 관대함</span></td><td>단순 합산 (simple additive)</td><td>속성 점수를 그냥 더해 최고 선택</td><td>합산</td></tr>
+<tr><td>가중 합산 (weighted additive)</td><td>점수 × 중요도(가중치)를 더해 최고 선택 (다속성 모델과 같은 논리)</td><td>가중치</td></tr>
+</table></div>
+<b>슬라이드 노트북 예제</b>
+<div class="tw"><table class="gtable">
+<tr><th>속성</th><th>ASUS</th><th>Samsung</th><th>LG</th><th>Dell</th><th>Lenovo</th><th>Apple</th><th>기준점</th><th>중요도</th></tr>
+<tr><td>가격</td><td>5</td><td>3</td><td>3</td><td>4</td><td>2</td><td>1</td><td>3</td><td>5</td></tr>
+<tr><td>무게</td><td>3</td><td>4</td><td>5</td><td>4</td><td>3</td><td>4</td><td>4</td><td>5</td></tr>
+<tr><td>성능</td><td>5</td><td>5</td><td>5</td><td>2</td><td>5</td><td>5</td><td>4</td><td>4</td></tr>
+<tr><td>배터리</td><td>1</td><td>3</td><td>1</td><td>3</td><td>1</td><td>5</td><td>3</td><td>4</td></tr>
+<tr><td>A/S</td><td>3</td><td>3</td><td>4</td><td>3</td><td>5</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td>디스플레이</td><td>3</td><td>4</td><td>3</td><td>3</td><td>3</td><td>5</td><td>3</td><td>3</td></tr>
+</table></div>
+<ul>
+<li>사전식 → <b>ASUS</b> (가장 중요한 가격에서 5점 단독 1위)</li>
+<li>속성별 제거 → <b>Samsung</b></li>
+<li>결합 → <b>Samsung</b> (모든 기준점 통과)</li>
+<li>단순 합산 → <b>Apple</b> (20/22/21/19/19/23)</li>
+<li>가중 합산 → <b>Apple</b> (82/88/85/78/73/89)</li>
+</ul>
+<p class="muted">→ 같은 데이터라도 <b>규칙에 따라 고르는 브랜드가 달라짐</b>. 퀴즈에서 표를 무작위로 새로 만들어 계속 연습할 수 있습니다.</p></div>
+
+<div class="card st"><h3>6. 휴리스틱 (heuristics) = 판단의 지름길 <span class="star">⭐</span></h3>
+<p>하나하나 따지지 않고 <b>지름길</b>로 결정. 예: 「가장 많이 팔린 제품」, 「일본산이니까 좋겠지」.</p>
+<ul>
+<li>시장 신념(market beliefs): 「비싸면 좋다」 같은 믿음</li>
+<li>원산지(country of origin): 원산지로 품질 추론</li>
+<li><b>흔한 휴리스틱 6가지 (Duncan, 1990)</b>: 브랜드(brand) · 매장(store) · 가격(price) · 광고(advertising) · 판촉(promotion) · 포장(packaging)</li>
+</ul>
+<div class="tw"><table>
+<tr><th>광고 사례 ⭐</th><th>쓰는 휴리스틱</th></tr>
+<tr><td>삼성 「20년 연속 글로벌 1위」</td><td>인기(popularity) – 많이 팔렸으니 좋겠지</td></tr>
+<tr><td>리콜라(Ricola) – 스위스 허브</td><td>원산지(country of origin)</td></tr>
+<tr><td>오레오 × 베이비몬스터 한정판(빨간 오레오)</td><td>희소성(scarcity)</td></tr>
+</table></div>
+<p class="small">그 밖의 단서: 긴 줄, 사람 몰린 세일, 「엄마들이 가장 많이 선택한」.</p>
+<p class="small muted">AI 휴리스틱(가볍게): 답이 유창하고(fluent) 말투가 따뜻하고 전문적으로 보이면 그냥 믿음 (Shekar, 2025). 선택 환경: 선택지 수, 기본값(default) 설정도 선택에 영향.</p>
+<p><b>교수님: 정보처리 과정의 차이가 중요</b> → 꼼꼼한 경로(규칙으로 따지기) vs 지름길 경로(휴리스틱).</p></div>
+</section>
+
+<!-- ================= W12 ================= -->
+<section id="w12">
+<h2>12주 · 사회적 영향 (Social Influence)</h2>
+
+<div class="card"><h3>1. 집단 (group)</h3><p>정기적 접촉, 서로 영향, 동료애(camaraderie), 공동 목표를 가진 사람들.</p></div>
+
+<div class="card st"><h3>2. 준거집단 (reference group) 4가지 <span class="star">⭐</span></h3>
+<div class="tw"><table>
+<tr><th>유형</th><th>뜻</th><th>슬라이드 사례</th></tr>
+<tr><td>소속 집단 (membership group)</td><td>내가 <b>이미 속한</b> 집단 → 「나랑 비슷하니 나한테도 맞겠다」(친근감)</td><td>Dove 「The Code」</td></tr>
+<tr><td>열망 집단 (aspirational group)</td><td>내가 <b>속하고 싶은</b> 집단 → 「이걸 사면 저 사람들과 가까워질까」(선망)</td><td>Calvin Klein × 정국</td></tr>
+<tr><td>긍정적 준거집단 (positive)</td><td>그 집단 행동을 <b>따라 함(모델링)</b> → 소속감</td><td>Apple 「Mac Students」</td></tr>
+<tr><td>부정적 준거집단 (negative)</td><td>멀리하고 싶은 집단과 <b>반대로</b> 행동 → 나를 구분</td><td>Old Spice (White &amp; Dahl, 2006)</td></tr>
+</table></div>
+<p class="muted">사회적 욕구는 크기 때문에 구매 행동에 영향을 줌.</p></div>
+
+<div class="card st"><h3>3. 사회적 영향 3가지 (Park &amp; Lessig, 1977) <span class="star">⭐⭐</span></h3>
+<div class="tw"><table>
+<tr><th>영향</th><th>핵심 동기</th><th>광고 예</th></tr>
+<tr><td>규범적 영향 (normative influence)</td><td>규범에 대한 <b>순응·동조(conformity)</b></td><td>빼빼로 (빼빼로데이엔 다들 주고받음)</td></tr>
+<tr><td>정보적 영향 (informational influence)</td><td>정보에 대한 <b>신뢰(reliability)</b></td><td>센소다인 (치과의사 추천)</td></tr>
+<tr><td>가치표현적 영향 (value-expressive influence)</td><td>가치·집단과 나를 <b>동일시(identification)</b></td><td>파타고니아 (환경 가치)</td></tr>
+</table></div></div>
+
+<div class="card st"><h3>4. 규범적 영향 <span class="star">⭐</span></h3>
+<p>규범(norm) = 사회적 압력을 주는 통념. 초점 이론(focus theory, Cialdini et al., 1990): 그 순간 주의가 가는 규범이 행동에 영향. 남이 보는 공적 소비(public)에서 더 강함, 사적 소비(private)에선 약함.</p>
+<div class="tw"><table>
+<tr><th></th><th>서술적 규범 (descriptive norm)</th><th>당위적 규범 (injunctive norm)</th></tr>
+<tr><td>말투</td><td>「~는 보통 ~해」 (is) – 다수가 실제로 하는 것</td><td>「~해야 해」 (ought) – 사회적 승인/거부</td></tr>
+<tr><td>작동</td><td>다수 행동을 따라 함</td><td>보상·처벌이 따름</td></tr>
+<tr><td>효과</td><td><b>더 효과적</b> ← 다수를 따르는 게 편함(conformity)</td><td>서술적 규범과 충돌하면 역효과</td></tr>
+</table></div>
+<ul>
+<li>호텔 수건 연구(Goldstein et al., 2008): 「투숙객 대부분이 수건을 재사용합니다」(서술) &gt; 「환경을 위해 재사용하세요」. <b>「이 방에 묵었던 손님 대부분」</b>이 가장 효과적</li>
+<li>충돌 사례: 쓰레기 가득한 곳에 「버리지 마시오」 표지 / 폭음 캠페인 → 「다들 한다」는 메시지가 오히려 행동을 정상화</li>
+<li>MSU 캠페인: 서술·당위 규범을 <b>같은 방향</b>으로 맞춤</li>
+<li>동조에 영향 주는 요인: 문화적 압력, 일탈에 대한 두려움, 헌신(commitment), 대인 영향 민감성(susceptibility to interpersonal influence)</li>
+<li>사례: 두쫀쿠 열풍, <b>FOMO</b>(fear of missing out, 소비자의 취약성 – 한정판, 품절, 긴 줄), #starbucks</li>
+</ul></div>
+
+<div class="card st"><h3>5. 정보적 영향 <span class="star">⭐</span></h3>
+<ul>
+<li>브랜드가 하는 말보다 <b>타인에게 들은 정보</b>를 더 신뢰</li>
+<li>신뢰성(reliability), 유용성(utility), 임계질량(critical mass) – 많은 사람이 쓸수록 유용 (팩스, 메신저)</li>
+<li><b>의견 선도자(opinion leader)</b>: 전문성, 나와 비슷함, 사회적으로 활발, 혁신적. 특정 분야 중심</li>
+<li><b>마켓 메이븐(market maven)</b>: 여러 제품·시장 정보를 두루 알고 나눔. 핵심은 <b>일관성(지속성)·진정성(sincerity)</b></li>
+<li>예전: 2단계 흐름(two-step flow, 미디어→유명인/선도자→대중) → 지금: 새 네트워크, 메이븐도 함께 영향</li>
+<li>구전(WOM, word of mouth), 바이럴 마케팅(viral marketing)</li>
+<li>가짜 구전 사례: 「먹는 위고비」</li>
+</ul></div>
+
+<div class="card st"><h3>6. 가치표현적 영향 <span class="star">⭐</span></h3>
+<ul>
+<li>동일시(identification)·내면화(internalization). 소속 욕구(need to belong) vs 나를 표현하려는 욕구(need to express who we are)</li>
+<li>가치소비: 내가 추구하는 가치를 소비로 표현. 개인 네트워크로 가치를 드러냄</li>
+<li>트라이브(tribes, Seth Godin): 가치를 공유하는 무리</li>
+<li>예전: 1920년대 담배 광고(여성 해방 상징) / 지금: TOMS 「One for One」</li>
+</ul></div>
+</section>
+
+<!-- ================= W13 ================= -->
+<section id="w13">
+<h2>13주 · 의식적 소비자주의 (Conscious Consumerism) – Film Day</h2>
+<div class="card st"><h3>1. 정의 <span class="star">⭐ 보너스 문제</span></h3>
+<p>내 소비가 <b>사회·환경에 어떤 영향을 줄지 생각하고</b> 소비하는 것. 의식적 소비자(Webster, 1975)의 특성:</p>
+<div class="tw"><table>
+<tr><th>교수님 표현</th><th>슬라이드</th><th>뜻</th></tr>
+<tr><td>인지</td><td>Aware (인식)</td><td>내 소비가 사회·환경에 영향을 준다는 걸 앎</td></tr>
+<tr><td>결정</td><td>Deliberate (숙고)</td><td>그 영향을 따져 신중하게 결정함</td></tr>
+<tr><td>행동</td><td>Active (행동)</td><td>실제로 소비 행동을 바꾸고 실천함</td></tr>
+</table></div></div>
+
+<div class="card"><h3>2. 영화</h3>
+<p>Netflix 「Buy Now! The Shopping Conspiracy」(2024, 84분, 감독 Nic Stacey). Amazon·Adidas·Unilever 전 내부자들이 과소비를 부추기는 구조를 폭로.</p>
+<p class="muted">영화 속 내용(예: 영화가 제시하는 「규칙」들)은 슬라이드에 없어 이 사이트에 넣지 않았습니다. 기억나는 내용은 아래 메모 칸에 적어 두세요.</p>
+<textarea class="memo" id="memoFilm" placeholder="영화 내용 메모 (자동 저장)"></textarea></div>
+
+<div class="card st"><h3>3. 보너스 답안 미리 써 보기 <span class="star">⭐</span></h3>
+<p class="small">틀: ① 인지 – 어떤 소비에서 무엇을 알게 됐나 → ② 결정 – 그래서 어떻게 따져 봤나 → ③ 행동 – 실제로 무엇을 바꿨나 / 앞으로 무엇을 할까. 수업 개념(규범적 영향·FOMO·휴리스틱 등)을 하나 엮으면 더 좋음.</p>
+<textarea class="memo" id="memoBonus" placeholder="내 경우: (자동 저장)"></textarea></div>
+</section>
+
+<!-- ================= W14 ================= -->
+<section id="w14">
+<h2>14주 · 아동 소비자 (Child Consumer)</h2>
+<div class="card"><h3>1. 아동 소비자를 보는 4가지 관점</h3><p>마케팅 · 소비자심리 · 교육 · 정책</p></div>
+
+<div class="card st"><h3>2. 피아제 인지발달 단계 (Piaget) <span class="star">⭐⭐</span></h3>
+<div class="tw"><table>
+<tr><th>단계</th><th>나이</th><th>특징</th></tr>
+<tr><td>감각운동기 (sensorimotor)</td><td>0–2세</td><td>물체와 상호작용. <b>대상 영속성(object permanence)</b> – 안 보여도 존재함을 앎 → 애착이 생김</td></tr>
+<tr><td>전조작기 (preoperational)</td><td>2–7세</td><td>상징적 사고(symbolic thinking) 가능 → <b>「왜?」 질문</b></td></tr>
+<tr><td>구체적 조작기 (concrete operational)</td><td>7–11세</td><td>일반화·예측 가능, <b>자기중심성(egocentrism) 감소</b> (상대가 좋아할 선물을 고름)</td></tr>
+<tr><td>형식적 조작기 (formal operational)</td><td>12세~</td><td><b>추상적·가설적 사고</b>, 논리적 추론</td></tr>
+</table></div>
+<b>단계별 브랜드 이해 (Roedder John, 1999)</b>
+<div class="tw"><table>
+<tr><th>단계</th><th>나이</th><th>브랜드와의 관계</th></tr>
+<tr><td>지각 단계 (perceptual)</td><td>3–7세</td><td><b>로고·캐릭터</b> 같은 겉모습으로 브랜드를 앎</td></tr>
+<tr><td>분석 단계 (analytical)</td><td>7–11세</td><td><b>제품 비교</b>, 내 취향 파악</td></tr>
+<tr><td>성찰 단계 (reflective)</td><td>11–16세</td><td><b>설득을 평가</b>, 청소년부터 비판적 사고 가능</td></tr>
+</table></div></div>
+
+<div class="card"><h3>3. 소비자 사회화 (consumer socialization, Ward 1974)</h3>
+<p>아이가 소비 지식·태도를 배우는 과정: 관찰 학습(observational learning) · 강화/처벌(reinforcement/punishment) · 모델링·모방(modeling/imitation) · 동일시(identification) · 배양/고정관념(cultivation/stereotyping)</p></div>
+
+<div class="card st"><h3>4. 배양이론 (cultivation theory, Gerbner &amp; Gross 1976) <span class="star">⭐</span></h3>
+<p>미디어에 많이 노출될수록 <b>미디어 속 과장·왜곡을 현실(진실)로 믿게 됨</b>. 노출 시간이 길수록 더 강함 → 세상을 보는 <b>색안경</b>이 생김.</p></div>
+
+<div class="card"><h3>5. 아동 대상 마케팅</h3>
+<ul>
+<li>포장(packaging), 캐릭터(characters), 광고(advertising)</li>
+<li>미디어: 하루 평균 약 2.5시간 / 2세까지 40%가 태블릿 보유 / 8세까지 4명 중 1명 휴대폰 보유</li>
+<li>사례: 베베핀(Bebefinn)</li>
+<li>키즈 인플루언서·영상 속 광고(embedded ads, De Veirman 2019) → 광고인지 알아채기 어려움</li>
+<li>성별 마케팅(gender marketing)</li>
+</ul></div>
+
+<div class="card st"><h3>6. 아동 보호 <span class="star">⭐</span></h3>
+<ul>
+<li>설득 지식(persuasion knowledge, Friestad &amp; Wright 1994): 「이건 나를 설득하려는 상업적 메시지다」라는 이해</li>
+<li><b>광고 리터러시(ad literacy, Rozendaal 2011) 3단계</b>: 협력적 정보로 봄(cooperative info) → <b>설득 의도를 알아챔</b>(recognize persuasive intent) → <b>비판적으로 반응</b>(critical response)</li>
+<li>개념적 광고 리터러시(conceptual, 아는 것) vs 태도적 광고 리터러시(attitudinal, 광고 자체에 비판적인 태도) – 교수님: <b>광고 자체에 대한 비판적 태도를 갖게 하는 게 필요</b></li>
+<li>부모 중재(parental mediation): 적극적 중재(active, 광고에 대해 대화·설명) · 제한적 중재(restrictive, 시간·내용 제한) · 공동 시청(co-viewing, 함께 봄)</li>
+<li>규제: 한국 / 영국(2026.1.5부터) / 미국(2019, 1억 7천만 달러 제재) / 네덜란드(2024, Epic 112.5만 유로)</li>
+</ul></div>
+</section>
+
+<!-- ================= CMP ================= -->
+<section id="cmp">
+<h2>헷갈리는 개념 비교 ⭐ (사례 적용 문제 대비)</h2>
+
+<div class="card"><h3>감정 vs 기분</h3>
+<div class="tw"><table><tr><th></th><th>감정 (emotion)</th><th>기분 (mood)</th></tr>
+<tr><td>원인·대상</td><td>있음 (구체적)</td><td>없음 / 이유 설명 못 함</td></tr>
+<tr><td>강도·지속</td><td>강렬, 짧음</td><td>약함, 오래 감</td></tr>
+<tr><td>느낌</td><td>구체적 (분노, 놀람…)</td><td>긍정/부정 정도</td></tr>
+<tr><td>판별 팁</td><td>「○○ 때문에 화났다」</td><td>「이유 없이 하루 종일 꿀꿀」</td></tr></table></div></div>
+
+<div class="card"><h3>기분 3모델 — 한 문장으로 구분</h3>
+<div class="tw"><table><tr><th>상황 단서</th><th>정답</th></tr>
+<tr><td>기분을 <b>바꾸려/유지하려</b> 행동함 (우울 → 코미디)</td><td>기분 관리 이론</td></tr>
+<tr><td>기분이 좋아 <b>대충 판단</b>함 (깊게 생각 X)</td><td>정보로서의 느낌 모델</td></tr>
+<tr><td>기분 망칠 정보는 <b>피하고</b> 좋은 정보만 처리</td><td>쾌락 연관(헤도닉) 모델</td></tr>
+<tr><td>나쁜 기분의 원인을 <b>광고로 착각</b></td><td>오귀인</td></tr></table></div></div>
+
+<div class="card"><h3>순응 vs 동일시 vs 내면화</h3>
+<div class="tw"><table><tr><th>단서</th><th>정답</th></tr>
+<tr><td>할인·사은품·벌금 때문에</td><td>순응 (compliance)</td></tr>
+<tr><td>그 집단(사람)처럼 되고 싶어서, 그 집단이 좋아해서</td><td>동일시 (identification)</td></tr>
+<tr><td>내 가치·신념이 되어 안 바뀜</td><td>내면화 (internalization)</td></tr></table></div></div>
+
+<div class="card"><h3>결정 규칙 판별</h3>
+<div class="tw"><table><tr><th>단서</th><th>정답</th></tr>
+<tr><td>「가장 중요한 것 하나에서 1등」, 동점이면 다음</td><td>사전식 (lexicographic) – 보완불가</td></tr>
+<tr><td>「속성 하나씩 기준 미달 탈락시키며 좁힘」</td><td>속성별 제거 (EBA) – 보완불가</td></tr>
+<tr><td>「브랜드(가게) 하나씩 보며 하나라도 미달이면 탈락」</td><td>결합 (conjunctive) – 보완불가</td></tr>
+<tr><td>「이건 별로지만 저게 좋으니 괜찮아」, 점수 합</td><td>단순 합산 – 보완가능</td></tr>
+<tr><td>중요도 곱해서 합</td><td>가중 합산 – 보완가능</td></tr></table></div></div>
+
+<div class="card"><h3>브랜드 집합</h3>
+<div class="tw"><table><tr><th>단서</th><th>정답</th></tr>
+<tr><td>떠오르는 건 다</td><td>상기군 (evoked)</td></tr>
+<tr><td>진짜 살까 고민 중</td><td>고려군 (consideration)</td></tr>
+<tr><td>싫어서/나쁜 경험으로 절대 안 삼</td><td>비고려군 (inept)</td></tr>
+<tr><td>별 생각 없음</td><td>무관심군 (inert)</td></tr></table></div></div>
+
+<div class="card"><h3>서술적 vs 당위적 규범</h3>
+<div class="tw"><table><tr><th>단서</th><th>정답</th></tr>
+<tr><td>「대부분 / ○○%가 ~합니다」</td><td>서술적 (descriptive) – 더 효과적</td></tr>
+<tr><td>「~하세요 / ~하지 마시오 / 벌금」</td><td>당위적 (injunctive)</td></tr></table></div></div>
+
+<div class="card"><h3>사회적 영향 3가지</h3>
+<div class="tw"><table><tr><th>단서</th><th>정답</th></tr>
+<tr><td>남들 다 하니까 / 안 하면 이상해 보여서 / FOMO</td><td>규범적 (normative)</td></tr>
+<tr><td>전문가·친구 말이라 믿을 만해서 / 리뷰</td><td>정보적 (informational)</td></tr>
+<tr><td>내 가치·정체성을 드러내려고</td><td>가치표현적 (value-expressive)</td></tr></table></div></div>
+
+<div class="card"><h3>준거집단 4가지</h3>
+<div class="tw"><table><tr><th>단서</th><th>정답</th></tr>
+<tr><td>이미 속한 곳 (과 친구들)</td><td>소속 집단</td></tr>
+<tr><td>되고 싶은 곳 (셀럽, 선배 직무)</td><td>열망 집단</td></tr>
+<tr><td>따라 하고 싶음</td><td>긍정적 준거집단</td></tr>
+<tr><td>저 사람들처럼 보이기 싫음</td><td>부정적 준거집단</td></tr></table></div></div>
+
+<div class="card"><h3>의견 선도자 vs 마켓 메이븐</h3>
+<div class="tw"><table><tr><th>의견 선도자 (opinion leader)</th><th>마켓 메이븐 (market maven)</th></tr>
+<tr><td>특정 분야 전문성, 혁신적, 사회적 활동</td><td>여러 제품·시장 전반 정보, 일관성·진정성</td></tr></table></div></div>
+
+<div class="card"><h3>감정 소구 4가지</h3>
+<div class="tw"><table><tr><th>단서</th><th>정답</th></tr>
+<tr><td>위험 경고 + 「이렇게 하세요」</td><td>공포 (fear) + 효능감</td></tr>
+<tr><td>「네 탓에 누가 피해 봐」</td><td>죄책감 (guilt)</td></tr>
+<tr><td>웃기기</td><td>유머 (humor)</td></tr>
+<tr><td>등장인물 감정에 같이 빠짐 / 입장 이해</td><td>공감 (정서적 / 인지적)</td></tr></table></div></div>
+
+<div class="card"><h3>아동 발달 단계</h3>
+<div class="tw"><table><tr><th>단서</th><th>정답</th></tr>
+<tr><td>안 보여도 있다는 걸 앎</td><td>감각운동기 (0–2)</td></tr>
+<tr><td>「왜?」, 상징</td><td>전조작기 (2–7)</td></tr>
+<tr><td>남 입장 고려, 일반화</td><td>구체적 조작기 (7–11)</td></tr>
+<tr><td>가설·추상</td><td>형식적 조작기 (12~)</td></tr>
+<tr><td>로고·캐릭터 / 비교 / 설득 비판</td><td>지각(3–7) / 분석(7–11) / 성찰(11–16)</td></tr></table></div></div>
+
+<div class="card"><h3>부모 중재</h3>
+<div class="tw"><table><tr><th>단서</th><th>정답</th></tr>
+<tr><td>광고에 대해 대화·설명</td><td>적극적 중재 (active)</td></tr>
+<tr><td>시간·내용 제한</td><td>제한적 중재 (restrictive)</td></tr>
+<tr><td>같이 봄</td><td>공동 시청 (co-viewing)</td></tr></table></div></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+<h2>📝 Quiz</h2>
+<div class="card">
+<b>Select weeks</b>
+<div class="wk" id="wkSel"></div>
+<button class="btn" id="btnNew">🔄 New Exam</button>
+<span class="muted">Each click generates a new exam (new questions, option order, and calculation numbers). Same format as the real exam: True/False 6 · Multiple choice 11 · Short answer 5 · Short essay 1 · Bonus 1</span>
+</div>
+<div id="quizBox"></div>
+</section>
+
+<!-- ================= VOCAB ================= -->
+<section id="vocab">
+<h2>📖 단어 퀴즈</h2>
+<div class="card">
+<b>범위</b>
+<div class="wk" id="vWk"></div>
+<label class="small"><input type="checkbox" id="vOnlyWrong"> 틀린 단어만 다시 풀기 (맞히면 목록에서 빠짐)</label>
+<div style="margin:8px 0">유형
+<select id="vMode" style="font:inherit;padding:4px;border-radius:6px"><option value="mix">섞어서</option><option value="en2ko">영어 → 한국어 뜻 (객관식)</option><option value="ko2en">한국어 → 영어 (객관식)</option><option value="def2en">설명 → 영어 용어 (객관식)</option><option value="type">한국어 → 영어 직접 쓰기</option></select>
+&nbsp;문항 수
+<select id="vCnt" style="font:inherit;padding:4px;border-radius:6px"><option>10</option><option selected>20</option><option>30</option><option value="all">전체</option></select>
+</div>
+<button class="btn" id="vNewBtn">🔄 단어 퀴즈 만들기</button>
+</div>
+<div id="vBox"></div>
+<details class="card"><summary><b>단어장 전체 보기</b> (<span id="vCount"></span>개)</summary><div id="vList"></div></details>
+</section>
+
+<!-- ================= WRONG ================= -->
+<section id="wrong">
+<h2>❌ 오답노트</h2>
+<div class="card">
+<button class="btn" id="btnRetry">오답만 다시 풀기</button>
+<label class="small"><input type="checkbox" id="rmOk" checked> 다시 풀어서 맞히면 오답노트에서 빼기</label>
+<button class="btn red" id="btnClearW" style="float:right">전체 비우기</button>
+</div>
+<div id="wrongBox"></div>
+<div id="vwBox"></div>
+</section>
+</main>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const WEEKS={9:"9주 태도",10:"10주 감정",11:"11주 의사결정",12:"12주 사회적 영향",13:"13주 의식적 소비",14:"14주 아동 소비자"};
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.tab));
+  if(b.dataset.tab==="wrong")renderWrong();
+  window.scrollTo(0,0);
+});
+function goTab(id){document.querySelector('#nav button[data-tab="'+id+'"]').click();}
+
+/* ---------- memos ---------- */
+["memoFilm","memoBonus"].forEach(id=>{const el=$("#"+id);el.value=LS.get("cp-"+id,"");el.oninput=()=>LS.set("cp-"+id,el.value);});
+
+/* ================= QUESTION BANK (English) ================= */
+const WEEKS_EN={9:"W9 Attitudes",10:"W10 Emotions",11:"W11 Decision Making",12:"W12 Social Influence",13:"W13 Conscious Consumerism",14:"W14 Child Consumers"};
+const TF_RAW=[
+[9,"An attitude is a lasting, general evaluation that has an object (the attitude object).",true,"Three elements: lasting, general, and directed at an attitude object."],
+[9,"Implicit attitudes can be measured easily by asking consumers directly in a survey.",false,"Implicit attitudes are hard to notice even for the consumer, so indirect methods such as the IAT are used. Surveys measure explicit attitudes."],
+[9,"Explicit attitudes are dynamic and can change over time.",true,"Explicit attitudes are formed deliberately, easy to verbalize, measured by surveys, and can change."],
+[9,"Implicit attitudes are formed unconsciously and are resistant to change.",true,"Implicit attitudes: unconscious, long-lasting, hard to change."],
+[9,"In the levels of commitment, compliance is the deepest level.",false,"Compliance is the lowest level; identification is in the middle; internalization is the deepest."],
+[9,"Internalized attitudes are very difficult to change through persuasion.",true,"The attitude has become part of the person's values."],
+[9,"Identification is a higher level of commitment than compliance.",true,"Compliance < identification < internalization."],
+[9,"According to balance theory, when imbalance occurs, people usually change their attitude toward the more important element.",false,"People change the less important relation to restore balance."],
+[9,"In balance theory, a triad is balanced when the product of the three signs is positive.",true,"e.g., (+)(+)(+) or (+)(−)(−) are balanced."],
+[9,"In the multi-attribute attitude model, attitude = Σ (evaluation of an attribute × importance of the attribute).",true,"That is the formula of the multi-attribute model."],
+[9,"Comparative advertising is one of the marketing applications of the multi-attribute model.",true,"Four applications: strengthen product–attribute linkages, capitalize on relative advantage, add a new attribute, comparative advertising."],
+[9,"In the ABC model, Cognition refers to beliefs about the attitude object.",true,"A = feelings, B = intentions to do, C = beliefs."],
+[9,"In the ABC model, Behavior refers only to purchases the consumer has already made.",false,"Behavior includes intentions to do something."],
+[9,"Persuasion only means changing an attitude; it does not include forming or reinforcing one.",false,"Persuasion = shaping, reinforcing, and modifying attitudes."],
+[10,"Affect is an umbrella term that covers emotions, moods, and feelings.",true,"Affect = umbrella term."],
+[10,"Moods are more intense and shorter-lived than emotions.",false,"The opposite: moods are milder and last longer."],
+[10,"Emotions have a specific cause or target.",true,"Emotions have an external trigger; moods have no clear cause."],
+[10,"People often cannot explain the specific reason for their mood.",true,"Moods are nonspecific, so the cause is hard to identify."],
+[10,"A fear appeal works best when it is accompanied by an efficacy message.",true,"Professor's emphasis: always tell people simply what they can do."],
+[10,"Fear appeals are used more often in commercial ads than in public service ads.",false,"Commercial brands avoid them because consumers may turn away from the brand."],
+[10,"Misattribution of affect happens because people find it hard to identify the exact cause of their mood.",true,"So they blame the ad they happened to see."],
+[10,"According to the feelings-as-information model, people in a good mood process information more deeply.",false,"A good mood signals that everything is fine, so people do not think deeply."],
+[10,"According to the hedonic contingency model, people in a good mood selectively process messages that will keep them feeling good.",true,"They actively process only mood-maintaining information."],
+[10,"According to mood management theory, consumers in a negative mood try to escape that mood.",true,"Maintain positive moods, escape negative moods (hedonic motivation)."],
+[10,"Emotions can fade into moods over time.",true,"Emotions fade into moods."],
+[10,"Humor appeals are equally effective for every product category.",false,"Humor must fit the ad objectives and the product category."],
+[10,"The dimensions of emotion include valence, arousal, and dominance.",true,"Measured with SAM (Self-Assessment Manikin)."],
+[11,"Routine (habitual) problem solving involves extensive information search.",false,"Extensive search happens in extensive problem solving."],
+[11,"The consideration set is larger than the evoked set.",false,"The consideration set is the part of the evoked set the consumer actually considers buying, so it is smaller."],
+[11,"The inept set contains brands the consumer actively rejects.",true,"Inept = rejected; inert = indifferent."],
+[11,"The inert set contains brands the consumer feels neither positive nor negative about.",true,"Inert set = indifferent brands."],
+[11,"The lexicographic rule is a noncompensatory rule.",true,"Per the slides: lexicographic, elimination-by-aspects, and conjunctive rules are all noncompensatory."],
+[11,"Under the conjunctive rule, brands are eliminated one attribute at a time.",false,"That is elimination-by-aspects. The conjunctive rule checks each brand against all cut-offs."],
+[11,"Under a compensatory rule, a strength on one attribute can make up for a weakness on another.",true,"That is why consumers can be generous."],
+[11,"In the jam study, more customers bought jam when 24 flavors were displayed than when 6 were displayed.",false,"24 jams: 3% bought; 6 jams: about 30% bought."],
+[11,"Judging quality by country of origin is an example of a heuristic.",true,"e.g., Ricola = Switzerland."],
+[11,"Determinant attributes are the attributes that actually decide which brand is chosen.",true,"Among evaluative criteria, they are the ones that make the difference."],
+[11,"Problem recognition occurs when a consumer notices a gap between the actual state and the ideal state.",true,"Stage 1 of decision making."],
+[11,"The weighted additive rule is a noncompensatory rule.",false,"Simple and weighted additive rules are compensatory."],
+[12,"A descriptive norm describes what most people actually do.",true,"Descriptive = what is done; injunctive = what ought to be done."],
+[12,"In the hotel towel study, injunctive norm messages were more effective than descriptive norm messages.",false,"Descriptive norms worked better, especially 'most guests who stayed in this room'."],
+[12,"A market maven is an expert in only one specific product category.",false,"Market mavens know about many kinds of products and markets; consistency and sincerity are key."],
+[12,"Informational influence is based on the reliability of information.",true,"Park & Lessig: informational = reliability."],
+[12,"Normative influence is based on conformity.",true,"Normative = conformity."],
+[12,"Value-expressive influence is based on identification.",true,"Value-expressive = identification."],
+[12,"Consumers tend to imitate the consumption behavior of a negative reference group.",false,"They do the opposite to distinguish themselves from that group."],
+[12,"An aspirational group is a group the consumer already belongs to.",false,"That is a membership group. An aspirational group is one the consumer wants to join."],
+[12,"FOMO is a consumer vulnerability related to normative influence.",true,"Limited editions, sold-out signs, long lines."],
+[12,"Social norms have a stronger effect on private consumption than on public consumption.",false,"Norms are stronger for public consumption."],
+[12,"Critical mass relates to a product becoming more useful as more people use it.",true,"e.g., fax machines, messengers."],
+[13,"Conscious consumers are aware, deliberate, and active.",true,"Webster (1975)."],
+[13,"Conscious consumerism means considering the social and environmental impact of one's consumption.",true,"Think about the impact before consuming."],
+[14,"In Piaget's sensorimotor stage, children learn object permanence.",true,"Ages 0–2."],
+[14,"Children in the preoperational stage can think abstractly and hypothetically.",false,"Abstract and hypothetical thinking appears in the formal operational stage (12+)."],
+[14,"Egocentrism decreases during the concrete operational stage.",true,"Ages 7–11: children can choose gifts others would like."],
+[14,"Cultivation theory argues that heavy media exposure leads people to believe the media world reflects reality.",true,"Gerbner & Gross (1976)."],
+[14,"The first stage of advertising literacy is evaluating ads critically.",false,"Cooperative information → recognizing persuasive intent → critical response. Criticism comes last."],
+[14,"Active mediation means parents talk with their children about advertising.",true,"Restrictive = limiting time/content; co-viewing = watching together."],
+[14,"In Roedder John's framework, the reflective stage (ages 11–16) involves evaluating persuasion critically.",true,"Perceptual 3–7 / analytical 7–11 / reflective 11–16."],
+[14,"Children in the perceptual stage carefully compare products by their functions.",false,"The perceptual stage (3–7) focuses on surface features such as logos and characters; comparison is the analytical stage."]
+];
+
+const MC_RAW=[
+[9,"A shopper buys an unfamiliar shampoo brand only because of a 'Buy 1 Get 1 Free' deal. Which level of commitment is this?",["Compliance","Identification","Internalization","Misattribution"],0,"Following a direct reward = compliance."],
+[9,"A student starts liking a brand because senior students in their department all love it. Which level of commitment is this?",["Compliance","Identification","Internalization","Habit"],1,"Adopting an attitude to match a group one identifies with = identification."],
+[9,"A consumer has adopted Apple's philosophy as a personal value and will not switch brands regardless of discounts. Which level of commitment is this?",["Compliance","Identification","Internalization","Conformity"],2,"The attitude is part of one's values = internalization, hard to change through persuasion."],
+[9,"'I feel relaxed whenever I'm in a Starbucks store.' Which ABC component is this?",["Affect","Behavior","Cognition","Arousal"],0,"Feelings = Affect."],
+[9,"'I believe Starbucks uses high-quality coffee beans.' Which ABC component is this?",["Affect","Behavior","Cognition","Mood"],2,"Beliefs = Cognition."],
+[9,"'I plan to try Starbucks' new drink next week.' Which ABC component is this?",["Affect","Behavior","Cognition","Motivation"],1,"Intentions to do = Behavior."],
+[9,"Researchers use reaction times (IAT) to uncover a brand preference that consumers are not aware of. What are they measuring?",["Explicit attitude","Implicit attitude","Attitude toward the ad (Aad)","Purchase intention"],1,"Indirect measurement = implicit attitude."],
+[9,"Our laptop has better battery life than competitors, but consumers don't think battery matters much. An ad that stresses 'Battery life is what matters most' uses which multi-attribute strategy?",["Strengthen product–attribute linkages","Capitalize on relative advantage (raise importance)","Add a new attribute","Comparative advertising"],1,"Raising the importance of an attribute where we lead = capitalizing on relative advantage."],
+[9,"An ad introduces 'AI features' as a new criterion that consumers never considered before. Which multi-attribute strategy is this?",["Strengthen product–attribute linkages","Capitalize on relative advantage","Add a new attribute","Comparative advertising"],2,"Presenting a new evaluation criterion = adding a new attribute."],
+[9,"I like an actor (+), the actor endorses a brand (+), but I dislike that brand (−). According to balance theory, what happens?",["The triad is balanced, so nothing changes","The triad is unbalanced, so the less important relation (usually the brand attitude) changes","The triad is unbalanced, so I must start disliking the actor","Balance theory does not apply here"],1,"(+)(+)(−) = − → unbalanced → the less important relation changes. This is how celebrity endorsement works."],
+[9,"Which theory best explains the effect of celebrity endorsement?",["Balance theory","Cultivation theory","Mood management theory","Focus theory"],0,"Consumer–celebrity–brand triad = balance theory."],
+[10,"A viewer sees an ad right after a depressing news story and, for no clear reason, starts disliking the brand. Which concept is this?",["Misattribution of affect","Hedonic contingency model","Mood management theory","Fear appeal"],0,"Blaming the ad for a bad mood = misattribution of affect."],
+[10,"A consumer in a good mood accepts an ad's claims without scrutinizing them. Which model explains this?",["Mood management theory","Feelings-as-information model","Hedonic contingency model","Balance theory"],1,"A good mood signals all is well, so people don't think deeply."],
+[10,"A consumer in a good mood skips a heavy public service ad but watches a fun ad to the end. Which model explains this?",["Mood management theory","Feelings-as-information model","Hedonic contingency model","Misattribution of affect"],2,"Processing only information that keeps them feeling good = hedonic contingency."],
+[10,"A student who failed an exam chooses a comedy movie to feel better. Which theory explains this?",["Mood management theory","Feelings-as-information model","Hedonic contingency model","Cultivation theory"],0,"Trying to escape a negative mood = mood management."],
+[10,"An anti-smoking ad shows damaged lungs, then says 'Call the quitline today.' What is the role of the second sentence?",["Efficacy message","Humor appeal","Anticipatory guilt","Program-induced mood"],0,"Fear appeal + a message showing what to do = efficacy message."],
+[10,"'Save Ralph' shows an injured rabbit from animal testing and implies the viewer's cosmetic choices caused it. Which appeal is this?",["Humor appeal","Guilt appeal","Cognitive empathy","Heuristic"],1,"One's consumption harms a value-related goal = guilt appeal."],
+[10,"An ad says 'One day you will have to apologize to your children,' triggering guilt the viewer expects to feel in the future. What is this?",["Anticipatory guilt","Misattribution of affect","Fear appeal","Humor appeal"],0,"Parents for Future 'Sorry' example."],
+[10,"A viewer automatically feels sad while watching a character cry in an ad. Which type of empathy is this?",["Affective empathy (emotional contagion)","Cognitive empathy (perspective-taking)","Identification","Compliance"],0,"Catching the emotion = affective empathy."],
+[10,"A viewer thinks, 'If I were in that character's position, I would feel the same.' Which type of empathy is this?",["Affective empathy","Cognitive empathy (perspective-taking)","Misattribution of affect","Mood management"],1,"Understanding another's perspective = cognitive empathy."],
+[10,"Someone feels down all day without any particular reason. This is a(n):",["Emotion","Mood","Feeling","Attitude"],1,"No clear cause, mild, long-lasting = mood."],
+[10,"A shopper is startled by a sudden loud noise in a store. This is a(n):",["Emotion","Mood","Attitude","Heuristic"],0,"Clear trigger, fast and intense = emotion."],
+[10,"Which is NOT a dimension of emotion measured by SAM?",["Valence","Arousal","Dominance","Frequency"],3,"SAM = valence, arousal, dominance."],
+[10,"Why are fear appeals rarely used in commercial advertising?",["They are too expensive to produce","Consumers may turn away from the brand itself because of the unpleasant feeling","They are illegal","An efficacy message cannot be included"],1,"Professor: consumers may avoid the brand."],
+[11,"A consumer buys the same milk every day without thinking. Which type of decision making is this?",["Routine/habitual problem solving","Limited problem solving","Extensive problem solving","Impulse buying only"],0,"Little thought or search = routine."],
+[11,"A first-time laptop buyer spends weeks comparing reviews and visiting stores. Which type of decision making is this?",["Routine problem solving","Limited problem solving","Extensive problem solving","Habit"],2,"Lots of information search = extensive."],
+[11,"'I'll never buy Samsung again after my last one broke.' For this consumer, Samsung is in the:",["Evoked set","Consideration set","Inept set","Inert set"],2,"Actively rejected = inept set."],
+[11,"'I don't really have any feelings about Lenovo or HP.' For this consumer, these brands are in the:",["Consideration set","Inept set","Inert set","Reference group"],2,"Neither positive nor negative = inert set."],
+[11,"'I pick the cheapest laptop because price matters most; if prices tie, I look at weight.' Which decision rule is this?",["Lexicographic rule","Elimination-by-aspects","Conjunctive rule","Weighted additive rule"],0,"Best on the most important attribute, then the next if tied = lexicographic."],
+[11,"'I drop brands below my price cut-off, then drop those below my weight cut-off... until one is left.' Which decision rule is this?",["Lexicographic rule","Elimination-by-aspects","Conjunctive rule","Simple additive rule"],1,"Eliminating attribute by attribute using cut-offs = EBA."],
+[11,"A shopper visits one store at a time, checks whether that brand meets every requirement, and leaves for another store if it fails any one. Which decision rule is this?",["Lexicographic rule","Elimination-by-aspects","Conjunctive rule","Weighted additive rule"],2,"Brand by brand, must pass all cut-offs = conjunctive."],
+[11,"'The battery is a bit weak, but the display is amazing, so I'll buy it.' What kind of rule is this consumer using?",["Compensatory rule","Noncompensatory rule","Heuristic only","Conjunctive rule"],0,"A strength makes up for a weakness = compensatory."],
+[11,"Samsung's '20 Years Global No.1' ad relies on which heuristic?",["Popularity","Country of origin","Scarcity","Price"],0,"Best-selling means good = popularity."],
+[11,"Ricola emphasizing 'Swiss Alpine herbs' relies on which heuristic?",["Popularity","Country of origin","Scarcity","Packaging"],1,"Country-of-origin heuristic."],
+[11,"The limited-edition Oreo × BABYMONSTER (red Oreo) relies on which heuristic?",["Country of origin","Scarcity","Price","Brand loyalty"],1,"Limited edition = scarcity."],
+[11,"A user trusts an AI chatbot's answer without checking it because it sounds fluent and warm. What is this?",["AI heuristic","Conjunctive rule","Internalization","Cultivation"],0,"Fluent answers, warm tone, professional look = AI heuristics."],
+[11,"What did the jam study (Iyengar & Lepper) show?",["More choices always increase purchases","Too many choices can reduce purchases (choice overload)","Higher prices increase purchases","Country of origin determines purchases"],1,"24 jams: 3% bought vs 6 jams: about 30%."],
+[11,"Which is NOT one of Duncan's (1990) six common heuristics?",["Brand","Packaging","Promotion","Country of origin"],3,"The six: brand, store, price, advertising, promotion, packaging. Country of origin is a separate heuristic."],
+[12,"A freshman buys the department jacket that all classmates wear. The classmates are a(n):",["Membership group","Aspirational group","Negative reference group","Virtual group"],0,"A group one already belongs to."],
+[12,"A consumer buys Calvin Klein after seeing Jung Kook in its ad, wanting to be like him. This group is a(n):",["Membership group","Aspirational group","Negative reference group","Tribe"],1,"A group one wants to belong to = aspirational."],
+[12,"A young man avoids a cologne brand because he doesn't want to look like a middle-aged man. This is an example of a(n):",["Positive reference group","Negative reference group","Membership group","Aspirational group"],1,"Acting opposite to a group one wants to avoid."],
+[12,"A hotel bathroom sign says 'Most guests in this room reused their towels.' Which norm is this?",["Descriptive norm","Injunctive norm","Informational influence","Value-expressive influence"],0,"What most people actually do = descriptive."],
+[12,"'Do not litter. Violators will be fined.' Which norm is this?",["Descriptive norm","Injunctive norm","Heuristic","Balance theory"],1,"What one ought to do + punishment = injunctive."],
+[12,"A student buys Pepero on Pepero Day because not giving any would seem odd. Which social influence is this?",["Normative influence","Informational influence","Value-expressive influence","Misattribution"],0,"Everyone does it = normative."],
+[12,"A consumer buys Sensodyne because the ad says dentists recommend it. Which social influence is this?",["Normative influence","Informational influence","Value-expressive influence","Compliance"],1,"Trust in reliable information = informational."],
+[12,"A consumer wears Patagonia to express support for environmental values. Which social influence is this?",["Normative influence","Informational influence","Value-expressive influence","Heuristic"],2,"Expressing values and identity = value-expressive."],
+[12,"Seeing that dujjonku is sold out everywhere and lines are long, a consumer lines up so as not to miss out. This is most related to:",["FOMO (normative influence)","Critical mass of informational influence","Negative reference group","Internalization"],0,"Fear of missing out = vulnerability linked to normative influence."],
+[12,"A friend consistently and sincerely shares shopping information across many product categories. This friend is a(n):",["Market maven","Opinion leader specialized in one field","Membership group","Celebrity endorser"],0,"Broad market knowledge + consistency and sincerity = market maven."],
+[12,"A consumer installs a messenger app because all their friends use it. The idea that 'the more people use it, the more useful it is' is called:",["Critical mass","Scarcity","Misattribution","Internalization"],0,"Utility and critical mass under informational influence."],
+[12,"TOMS 'One for One' (buy one, give one) mainly relies on which influence?",["Value-expressive influence","Injunctive norm","Fear appeal","Conjunctive rule"],0,"Value-based consumption = value-expressive."],
+[13,"'I learned that fast fashion seriously harms the environment.' Which characteristic of a conscious consumer is this?",["Aware","Deliberate","Active","Compliance"],0,"Knowing the impact = aware."],
+[13,"'Before buying clothes, I ask myself whether I really need them and how long I'll wear them.' Which characteristic is this?",["Aware","Deliberate","Active","Identification"],1,"Careful consideration = deliberate."],
+[13,"'I actually changed my habits by buying second-hand and repairing clothes.' Which characteristic is this?",["Aware","Deliberate","Active","Heuristic"],2,"Taking action = active."],
+[14,"A 4-year-old recognizes brands at the supermarket only by their characters and logos. Which Roedder John stage is this?",["Perceptual stage","Analytical stage","Reflective stage","Formal operational stage"],0,"Ages 3–7, surface features."],
+[14,"A 9-year-old compares the features of two toys and explains their own preference. Which Roedder John stage is this?",["Perceptual stage","Analytical stage","Reflective stage","Sensorimotor stage"],1,"Ages 7–11, comparison."],
+[14,"A 14-year-old says, 'Isn't this ad exaggerating?' Which Roedder John stage is this?",["Perceptual stage","Analytical stage","Reflective stage","Preoperational stage"],2,"Ages 11–16, critical evaluation of persuasion."],
+[14,"A child who watches a lot of TV comes to believe that the glamorous family life in ads is 'normal.' Which theory explains this?",["Cultivation theory","Balance theory","Mood management theory","Focus theory"],0,"Heavy exposure → believing the media world is real."],
+[14,"Parents limit their child's YouTube time to one hour a day. Which type of parental mediation is this?",["Active mediation","Restrictive mediation","Co-viewing","Consumer socialization"],1,"Limiting time/content = restrictive."],
+[14,"While watching an ad together, a parent explains, 'That ad was made to sell you something.' Which type of parental mediation is this?",["Active mediation","Restrictive mediation","No mediation","Co-viewing only"],0,"Talking about and explaining ads = active mediation."],
+[14,"A child realizes, 'This ad is trying to make me buy something.' Which stage of advertising literacy is this?",["Seeing ads as cooperative information","Recognizing persuasive intent","Critical response","Object permanence"],1,"The second stage."],
+[14,"A child starts using the same cosmetics brand as their mother. Which consumer socialization mechanism is this?",["Modeling/imitation","Cultivation","Restrictive mediation","Misattribution"],0,"Copying a parent's behavior."],
+[14,"A 5-year-old keeps asking 'Why?' about everything. Which Piaget stage is this?",["Sensorimotor","Preoperational","Concrete operational","Formal operational"],1,"Symbolic thinking and 'why' questions = preoperational."],
+[14,"Why are product placements in kid influencer videos especially problematic for children?",["The video quality is low","It is hard to recognize them as ads, so children struggle to recognize persuasive intent","The products are expensive","Parents cannot watch them"],1,"With embedded ads, persuasion knowledge is hard to activate."]
+];
+
+const SA_RAW=[
+[9,"The ABC model of attitudes: Affect, Behavior, and ______.",["cognition","인지"],"C = cognition (beliefs)."],
+[9,"The deepest level of commitment, where the attitude becomes part of one's values and is hard to change: ______.",["internalization","internalisation","내면화"],"Compliance < identification < internalization."],
+[9,"The lowest level of commitment, where people go along because of direct rewards or punishments: ______.",["compliance","순응"],"e.g., Buy 1 Get 1 Free."],
+[9,"The level of commitment where people adopt an attitude to meet the expectations of a group they identify with: ______.",["identification","동일시"],"e.g., liking a brand because senior students do."],
+[9,"The theory stating that people feel comfortable when the relations in a triad (e.g., consumer–celebrity–brand) are consistent, and change the less important relation when they are not: ______ theory.",["balance","balance theory","균형"],"Balance theory."],
+[9,"The model in which attitude = Σ (evaluation × importance): the ______ model.",["multi-attribute","multiattribute","multi-attribute attitude","다속성"],"Multi-attribute attitude model."],
+[9,"An attitude formed unconsciously and measured indirectly (e.g., IAT): ______ attitude.",["implicit","암묵적"],"Implicit attitude."],
+[10,"Mistakenly attributing one's bad mood to an ad seen at that moment: ______.",["misattribution of affect","misattribution","오귀인"],"Misattribution of affect."],
+[10,"A fear appeal must include a(n) ______ message that tells people what they can do.",["efficacy","효능감"],"Efficacy message."],
+[10,"Dimensions of emotion (SAM): valence, arousal, and ______.",["dominance","지배"],"Valence, arousal, dominance."],
+[10,"A primitive, fast, intense, short-lived state with a specific trigger: ______.",["emotion","감정"],"If it is mild, lasting, and has no clear cause, it is a mood."],
+[10,"The theory that people maintain positive moods and try to escape negative moods: ______ theory.",["mood management","mood management theory","기분관리"],"Mood management theory."],
+[10,"The model stating that people in a good mood actively process only information that will keep them feeling good: the ______ model.",["hedonic contingency","hedonic","쾌락연관","헤도닉"],"Hedonic contingency model."],
+[11,"The subset of the evoked set that the consumer actually considers buying: ______ set.",["consideration","consideration set","고려군"],"Consideration set."],
+[11,"The set of brands a consumer actively rejects: ______ set.",["inept","inept set","비고려군"],"Inept set."],
+[11,"The set of brands a consumer is indifferent to: ______ set.",["inert","inert set","무관심군"],"Inert set."],
+[11,"The rule of choosing the brand that performs best on the most important attribute: the ______ rule.",["lexicographic","사전식"],"Lexicographic rule (noncompensatory)."],
+[11,"The rule under which a brand must pass the cut-offs on all attributes to be chosen: the ______ rule.",["conjunctive","결합"],"Conjunctive rule (noncompensatory)."],
+[11,"The rule of eliminating brands that fall below the cut-off, one attribute at a time in order of importance: ______.",["elimination-by-aspects","elimination by aspects","eba","속성별제거"],"Elimination-by-aspects (EBA)."],
+[11,"Rules under which a weakness on one attribute can be offset by a strength on another: ______ rules.",["compensatory","보완가능"],"Compensatory rules."],
+[11,"Mental shortcuts used to make decisions quickly: ______.",["heuristics","heuristic","휴리스틱"],"Heuristics."],
+[12,"A norm that tells people what most others actually do: ______ norm.",["descriptive","서술적"],"Descriptive norm – more effective than injunctive."],
+[12,"A norm that tells people what they ought to do, expressing social approval or disapproval: ______ norm.",["injunctive","당위적"],"Injunctive norm."],
+[12,"Following the behavior of the majority: ______.",["conformity","동조"],"The core of normative influence."],
+[12,"A person who knows about many kinds of products and markets and shares information consistently and sincerely: ______.",["market maven","maven","마켓메이븐"],"Market maven."],
+[12,"Buying out of fear of being left out (a consumer vulnerability): ______.",["fomo","fear of missing out"],"FOMO."],
+[12,"Product information passed from person to person: ______ (abbreviation or full term).",["wom","word of mouth","word-of-mouth","구전"],"WOM."],
+[13,"Characteristics of the conscious consumer: aware, deliberate, and ______.",["active","행동"],"Aware – deliberate – active."],
+[14,"The theory that heavy media exposure leads people to accept the media's version of reality: ______ theory.",["cultivation","배양"],"Cultivation theory."],
+[14,"Understanding that an object still exists even when it is out of sight (sensorimotor stage): ______.",["object permanence","대상영속성"],"Object permanence."],
+[14,"Piaget's stage at ages 7–11, when children can generalize and become less egocentric: the ______ stage.",["concrete operational","concrete operations","구체적조작기"],"Concrete operational stage."],
+[14,"Knowledge that ads are commercial messages trying to persuade: ______ knowledge.",["persuasion","persuasion knowledge","설득"],"Persuasion knowledge (Friestad & Wright)."],
+[14,"Parental mediation in which parents watch media together with their child: ______.",["co-viewing","coviewing","공동시청"],"Co-viewing."]
+];
+
+const ES_RAW=[
+[9,"Explain the three levels of commitment (compliance, identification, internalization) with an example of each, and describe the implication for marketers.",["Compliance = going along for rewards/punishments + example","Identification = matching the expectations of a group one identifies with + example","Internalization = part of one's values, hard to change by persuasion + example","Implication: marketers must know the level of commitment to choose a strategy"],"Compliance is the shallowest level, where consumers go along because of a reward, such as buying a brand on a Buy 1 Get 1 deal. Identification occurs when consumers adopt an attitude to match a group they identify with, such as liking a brand because senior students do. Internalization is the deepest level, where the attitude becomes part of one's values, such as adopting Apple's philosophy. Because deeper attitudes are harder to change through persuasion, marketers must first identify the level of commitment: promotions work for compliance, reference groups for identification, and for loyal users with internalized attitudes toward a competitor, targeting other segments may be more effective."],
+[12,"Explain the difference between descriptive and injunctive norms, and state which is more effective, with evidence (a study or example).",["Descriptive = what most people actually do","Injunctive = what people ought to do; approval/disapproval, rewards/punishments","Descriptive norms are more effective because of conformity","Evidence such as the hotel towel study"],"A descriptive norm tells people what most others actually do, while an injunctive norm tells people what they ought to do and signals social approval or disapproval. Descriptive norms are generally more effective because people find it comfortable to follow the majority (conformity). In the hotel towel study, 'Most guests reuse their towels' produced higher reuse than an environmental appeal, and 'Most guests who stayed in this room' was the most effective."],
+[10,"Explain the difference between emotions and moods, and describe the implication for ad scheduling (which program an ad is placed after).",["Emotion: specific cause, intense, short","Mood: no clear cause, mild, lasting, positive/negative only","Misattribution of affect","Be careful placing ads after negative programs"],"Emotions have a specific cause and are fast, intense, and short. Moods are milder, longer-lasting, nonspecific, and felt only as positive or negative, so people cannot easily explain them. Because the cause of a mood is hard to identify, viewers may blame an ad they see while in a bad mood (misattribution of affect). Therefore, placing an ad right after depressing news can hurt brand evaluations; advertisers should consider the program-induced mood when scheduling."],
+[11,"Explain the difference between compensatory and noncompensatory decision rules and give one example of each.",["Noncompensatory: a weakness cannot be offset by strengths","Correct example: lexicographic / EBA / conjunctive","Compensatory: strengths can offset weaknesses","Example: simple or weighted additive"],"Under noncompensatory rules, a weakness on one attribute cannot be offset by strengths on others. For example, a consumer using the conjunctive rule visits stores brand by brand and rejects any brand that fails even one cut-off for price or weight. Under compensatory rules, strengths can make up for weaknesses: a consumer may accept weak battery life because the display is outstanding, adding up scores (simple or weighted additive rule)."],
+[9,"Choose two of the four marketing applications of the multi-attribute attitude model and explain each with an example.",["States the formula (Σ evaluation × importance)","Strategy 1 explained correctly + example","Strategy 2 explained correctly + example"],"In the multi-attribute model, attitude is the sum of each attribute's evaluation multiplied by its importance. (1) Capitalize on relative advantage: if our product leads on battery life, the ad raises the importance of battery life ('Battery is what matters most'). (2) Add a new attribute: introduce a criterion consumers did not consider before, such as a foldable screen, on which we are superior. Other applications are strengthening product–attribute linkages and comparative advertising."],
+[10,"Describe the conditions under which a fear appeal is effective, and explain why fear appeals are rarely used in commercial advertising.",["Must include an efficacy message","Tell people simply and specifically what to do","Commercial ads: risk that consumers avoid the brand","Mostly used in public service ads"],"A threat alone makes people avoid the message, so a fear appeal must include an efficacy message that tells people simply and specifically what to do (e.g., an anti-smoking ad plus a quitline number). In commercial advertising, the unpleasant feeling can transfer to the brand and consumers may turn away from it, so fear appeals are mainly used in public service advertising."],
+[14,"Describe the stages of children's advertising literacy and suggest two ways to protect child consumers.",["Cooperative information → recognizing persuasive intent → critical response","Persuasion knowledge / critical attitude toward advertising itself","One type of parental mediation (active, restrictive, co-viewing)","Another measure such as regulation"],"Children first see ads as helpful information, then recognize that ads intend to persuade them, and finally respond to ads critically. To protect them, (1) parents can use active mediation—talking with children about ads to build a critical attitude toward advertising itself—and (2) governments can regulate advertising aimed at children, including kid influencer content."],
+[9,"Use balance theory to explain why celebrity endorsement works.",["Consumer–celebrity–brand triad","Balanced when the product of signs is positive","When unbalanced, the less important relation changes","Result: brand attitude becomes positive"],"Balance theory says people feel comfortable when the consumer–celebrity–brand triad is balanced. If I like a celebrity (+) who endorses a brand (+) but I feel negative about the brand (−), the product of the signs is negative, so the triad is unbalanced. To reduce this discomfort, I change the less important relation—my attitude toward the brand—to positive, which is why celebrity endorsement can improve brand attitudes."]
+];
+
+const BN_RAW=[
+[13,"[Bonus] Apply conscious consumerism to one of your own consumption experiences, following the steps Aware → Deliberate → Active.",["Aware: what made you realize the social/environmental impact of your consumption","Deliberate: how you weighed the decision","Active: what you actually changed","A specific personal example (brand, product, situation)","Connection to a course concept (e.g., FOMO, norms, heuristics)"],"Sample (replace with your own experience): After watching 'Buy Now! The Shopping Conspiracy,' I realized that many items I returned might never be resold and could be thrown away (aware). Since then, when 'limited edition' or 'almost sold out' messages tempt me, I ask whether it is FOMO or real need and how often I will use the item (deliberate). I now leave items in my cart for three days before buying and look for second-hand options first (active)."],
+[13,"[Bonus] Describe your plan to become a conscious consumer using the steps Aware → Deliberate → Active.",["What you will do at the aware stage","Your criteria at the deliberate stage","A concrete, measurable action plan","Connection to your own situation"],"Sample: (Aware) I will look up information on the materials, labor, and disposal of products I often buy, such as cosmetics and clothes. (Deliberate) Before each purchase I will ask three questions: Do I need it? Will I use it for a long time? Is there a better alternative? (Active) I will track my monthly shopping and increase the share of refill and second-hand products."],
+[13,"[Bonus] As a future advertising professional, propose a campaign targeting conscious consumers and explain which stage (aware, deliberate, active) it supports.",["A specific campaign idea","Which stage it supports","Use of a course concept (descriptive norm, value-expressive influence, etc.)","Feasibility"],"Sample: A 'Wear It Once More' campaign. Store tags say '70% of people who bought this wore it for more than a year' (descriptive norm) and include a QR code for a repair service. It raises awareness of the value of wearing clothes longer and makes action (repairing) easy. Value-expressive influence is used to encourage people to share it on social media."]
+];
+
+const BANK=[];
+TF_RAW.forEach((x,i)=>BANK.push({id:"tf"+i,t:"tf",w:x[0],q:x[1],a:x[2],ex:x[3]}));
+MC_RAW.forEach((x,i)=>BANK.push({id:"mc"+i,t:"mc",w:x[0],q:x[1],opts:x[2],a:x[3],ex:x[4]}));
+SA_RAW.forEach((x,i)=>BANK.push({id:"sa"+i,t:"sa",w:x[0],q:x[1],a:x[2],ex:x[3]}));
+ES_RAW.forEach((x,i)=>BANK.push({id:"es"+i,t:"es",w:x[0],q:x[1],kp:x[2],model:x[3]}));
+BN_RAW.forEach((x,i)=>BANK.push({id:"bn"+i,t:"bn",w:x[0],q:x[1],kp:x[2],model:x[3]}));
+
+/* ================= 한국어 해설 ================= */
+const EX_KO={
+tf:[
+"태도 정의의 세 요소: 지속적(lasting)·일반적(general)·태도 대상(attitude object)이 있음.",
+"암묵적 태도(implicit attitude)는 본인도 알아차리기 어려워 IAT 같은 우회적 방법으로 측정. 설문으로 쉽게 재는 건 명시적 태도(explicit attitude).",
+"명시적 태도(explicit attitude): 신중하게 형성, 말로 표현, 설문으로 측정, 역동적이라 변할 수 있음.",
+"암묵적 태도(implicit attitude): 무의식에서 형성, 오래 지속, 잘 안 바뀜.",
+"순응(compliance)이 가장 낮고, 동일시(identification) → 내면화(internalization)가 가장 깊음.",
+"태도가 가치의 일부가 되었기 때문에 설득(persuasion)으로 바꾸기 가장 어려움.",
+"위계: 순응(compliance) < 동일시(identification) < 내면화(internalization).",
+"불균형이면 덜 중요한 관계의 태도를 바꿔 균형을 맞춤 (균형 이론, balance theory).",
+"(+)(+)(+), (+)(−)(−)처럼 세 부호의 곱이 +면 균형(balanced).",
+"다속성 태도 모델(multi-attribute model) 공식: 태도 = Σ(평가 × 중요도).",
+"활용 4가지: 제품–속성 연결 강화(strengthen product–attribute linkages), 상대적 이점 활용(capitalize on relative advantage), 새 속성 추가(add a new attribute), 비교 광고(comparative advertising).",
+"A 정서(affect) = 느낌, B 행동(behavior) = 행동 의도, C 인지(cognition) = 신념(beliefs).",
+"행동(behavior)은 무언가를 하려는 의도(intentions to do)까지 포함.",
+"설득(persuasion) = 태도 형성(shaping)·강화(reinforcing)·변화(modifying).",
+"정서(affect)는 감정(emotion)·기분(mood)·느낌(feeling)을 아우르는 상위 개념(umbrella term).",
+"반대. 기분(mood)은 감정(emotion)보다 약하고 더 오래 감.",
+"감정(emotion)은 외부 원인(trigger)이 있고, 기분(mood)은 뚜렷한 원인이 없음.",
+"기분(mood)은 구체적 대상이 없어(nonspecific) 이유를 설명하기 어려움.",
+"교수님 강조: 공포 소구(fear appeal)에는 '어떻게 하면 되는지' 쉽게 알려주는 효능감 메시지(efficacy message)가 항상 따라와야 함.",
+"상업 광고에서는 소비자가 브랜드 자체를 외면할 수 있어 잘 안 씀. 주로 공익 광고(public service ad)에서 씀.",
+"기분의 원인을 정확히 알기 어려워, 그때 본 광고를 원인으로 착각함 (오귀인, misattribution of affect).",
+"정보로서의 느낌 모델(feelings-as-information): 기분이 괜찮으면 '문제없다'고 보고 깊게 생각하지 않음.",
+"쾌락 연관 모델(hedonic contingency): 기분 좋게 해 줄 정보만 골라 적극 처리.",
+"기분 관리 이론(mood management theory): 긍정 기분은 유지, 부정 기분은 벗어나려 함 → 쾌락적 동기.",
+"감정(emotion)은 시간이 지나면 기분(mood)으로 옅어질 수 있음.",
+"유머 소구(humor appeal)는 광고 목표와 제품 카테고리에 맞아야 효과적.",
+"감정의 차원: 유인가(valence)·각성(arousal)·지배(dominance), SAM(Self-Assessment Manikin)으로 측정.",
+"정보 탐색을 많이 하는 건 확장적 문제해결(extensive problem solving).",
+"고려군(consideration set)은 상기군(evoked set) 중 실제로 구매를 고려하는 브랜드라 더 좁음.",
+"비고려군(inept set) = 싫어서 배척. 무관심군(inert set) = 별 생각 없음.",
+"무관심군(inert set) = 좋지도 나쁘지도 않은 브랜드.",
+"슬라이드 기준: 사전식(lexicographic)·속성별 제거(EBA)·결합(conjunctive) 규칙은 모두 보완불가 규칙(noncompensatory).",
+"속성별로 탈락시키는 건 속성별 제거(EBA). 결합 규칙(conjunctive)은 브랜드별로 모든 기준점(cut-off)을 통과하는지 봄.",
+"보완가능 규칙(compensatory)은 강점이 약점을 메울 수 있어 소비자가 관대해짐.",
+"잼 24종: 3% 구매 / 6종: 약 30% 구매 → 선택지가 많으면 오히려 덜 삼 (선택 과부하, choice overload).",
+"원산지(country of origin)로 품질을 추론하는 것은 휴리스틱(heuristic). 예: 리콜라 = 스위스.",
+"평가 기준(evaluative criteria) 중 실제로 선택을 가르는 속성 = 결정 속성(determinant attributes).",
+"의사결정 1단계 문제 인식(problem recognition): 현재 상태(actual state)와 이상 상태(ideal state)의 차이.",
+"단순 합산(simple additive)·가중 합산(weighted additive)은 보완가능 규칙(compensatory).",
+"서술적 규범(descriptive) = 실제로 하는 것(is), 당위적 규범(injunctive) = 해야 하는 것(ought).",
+"서술적 규범(descriptive norm)이 더 효과적. 특히 '이 방에 묵었던 손님 대부분'이 가장 효과적.",
+"마켓 메이븐(market maven)은 여러 제품·시장 정보를 두루 앎. 핵심은 일관성(consistency)·진정성(sincerity).",
+"Park & Lessig: 정보적 영향(informational) = 신뢰성(reliability).",
+"규범적 영향(normative) = 동조(conformity).",
+"가치표현적 영향(value-expressive) = 동일시(identification).",
+"부정적 준거집단(negative reference group)과는 반대로 행동해 나를 그 집단과 구분하려 함.",
+"이미 속한 집단은 소속 집단(membership group). 열망 집단(aspirational group)은 속하고 싶은 집단.",
+"FOMO(fear of missing out): 한정판·품절·긴 줄. 규범적 영향(normative influence)과 관련된 소비자의 취약성.",
+"규범의 영향은 남이 보는 공적 소비(public consumption)에서 더 강함.",
+"임계질량(critical mass): 많이 쓸수록 유용해짐. 예: 팩스, 메신저.",
+"Webster(1975): 의식적 소비자는 인식(aware)·숙고(deliberate)·행동(active). 교수님 표현: 인지·결정·행동.",
+"내 소비가 사회·환경에 줄 영향을 생각하고 소비하는 것 (의식적 소비자주의, conscious consumerism).",
+"감각운동기(sensorimotor, 0–2세)에 대상 영속성(object permanence)을 깨달음.",
+"추상적·가설적 사고는 형식적 조작기(formal operational, 12세~).",
+"구체적 조작기(concrete operational, 7–11세): 자기중심성(egocentrism) 감소, 남이 좋아할 선물을 고를 수 있음.",
+"배양이론(cultivation theory, Gerbner & Gross 1976): 노출이 많을수록 미디어 세계를 현실로 믿음.",
+"광고 리터러시(ad literacy): 협력적 정보로 봄 → 설득 의도 인식(recognize persuasive intent) → 비판적 반응(critical response). 비판은 마지막 단계.",
+"적극적 중재(active) = 대화·설명, 제한적 중재(restrictive) = 시간·내용 제한, 공동 시청(co-viewing) = 함께 봄.",
+"Roedder John: 지각 단계(perceptual) 3–7 / 분석 단계(analytical) 7–11 / 성찰 단계(reflective) 11–16.",
+"지각 단계(perceptual, 3–7세)는 로고·캐릭터 같은 겉모습 중심. 기능 비교는 분석 단계(analytical)."
+],
+mc:[
+"직접적인 보상(1+1)을 따른 것 → 순응(compliance).",
+"동일시하는 집단의 기대에 맞춘 태도 → 동일시(identification).",
+"가치의 일부가 된 태도 → 내면화(internalization). 설득으로 바꾸기 어려움.",
+"느낌 = 정서(Affect).",
+"신념 = 인지(Cognition).",
+"행동 의도(intentions to do) = 행동(Behavior).",
+"반응 시간 같은 우회적 측정(IAT) = 암묵적 태도(implicit attitude).",
+"우리가 앞서는 속성의 중요도(importance)를 높임 → 상대적 이점 활용(capitalize on relative advantage).",
+"새로운 평가 기준 제시 → 새 속성 추가(add a new attribute).",
+"(+)(+)(−) = − → 불균형 → 덜 중요한 관계(보통 브랜드 태도)가 바뀜. 셀럽 광고(celebrity endorsement)의 원리.",
+"소비자–셀럽–브랜드 삼각 관계(triad) = 균형 이론(balance theory).",
+"나쁜 기분을 광고 탓으로 착각 → 오귀인(misattribution of affect).",
+"기분이 좋으면 '문제없다'고 보고 깊게 생각 안 함 → 정보로서의 느낌 모델(feelings-as-information).",
+"기분을 유지해 줄 정보만 골라 처리 → 쾌락 연관 모델(hedonic contingency).",
+"부정 기분에서 벗어나려는 행동 → 기분 관리 이론(mood management theory).",
+"공포 소구(fear appeal) + 어떻게 하면 되는지 알려줌 → 효능감 메시지(efficacy message).",
+"내 소비가 가치 관련 목표에 피해를 줌 → 죄책감 소구(guilt appeal).",
+"미래에 느낄 죄책감 → 예상 죄책감(anticipatory guilt). Parents for Future 「Sorry」 사례.",
+"감정이 그대로 옮아옴 → 정서적 공감(affective empathy, 감정 전염 emotional contagion).",
+"상대 입장을 머리로 이해 → 인지적 공감(cognitive empathy, 관점 수용 perspective-taking).",
+"원인 불명·약하고 오래감 → 기분(mood).",
+"뚜렷한 원인·빠르고 강렬 → 감정(emotion).",
+"SAM = 유인가(valence)·각성(arousal)·지배(dominance). 빈도(frequency)는 없음.",
+"교수님: 불쾌감 때문에 소비자가 브랜드 자체를 외면할 수 있어서.",
+"생각·탐색이 거의 없음 → 일상적·습관적 문제해결(routine/habitual problem solving).",
+"정보 탐색이 많음 → 확장적 문제해결(extensive problem solving).",
+"싫어서 배척 → 비고려군(inept set).",
+"좋지도 나쁘지도 않음 → 무관심군(inert set).",
+"가장 중요한 속성에서 최고 → 동점이면 다음 속성 → 사전식 규칙(lexicographic rule).",
+"속성별로 기준점(cut-off) 미달 브랜드 탈락 → 속성별 제거(elimination-by-aspects, EBA).",
+"브랜드별로 모든 기준을 통과해야 함 → 결합 규칙(conjunctive rule).",
+"강점이 약점을 메움 → 보완가능 규칙(compensatory rule).",
+"많이 팔렸으니 좋겠지 → 인기(popularity) 휴리스틱.",
+"원산지(country of origin) 휴리스틱.",
+"한정판 → 희소성(scarcity) 휴리스틱.",
+"유창한 답(fluent answer)·따뜻한 말투·전문적 외관 → AI 휴리스틱(AI heuristics).",
+"잼 24종 3% vs 6종 약 30% 구매 → 선택 과부하(choice overload).",
+"Duncan(1990)의 6가지: 브랜드(brand)·매장(store)·가격(price)·광고(advertising)·판촉(promotion)·포장(packaging). 원산지(country of origin)는 별도 휴리스틱.",
+"이미 속한 집단 → 소속 집단(membership group).",
+"속하고 싶은 집단 → 열망 집단(aspirational group).",
+"멀리하고 싶은 집단과 반대로 행동 → 부정적 준거집단(negative reference group).",
+"다수가 실제로 하는 것 → 서술적 규범(descriptive norm).",
+"해야 한다 + 처벌 → 당위적 규범(injunctive norm).",
+"남들 다 하니까 → 규범적 영향(normative influence).",
+"믿을 만한 정보에 대한 신뢰 → 정보적 영향(informational influence).",
+"가치·정체성 표현 → 가치표현적 영향(value-expressive influence).",
+"놓칠까 봐 두려움 → FOMO, 규범적 영향(normative influence)과 관련된 취약성.",
+"여러 시장 정보 + 일관성·진정성 → 마켓 메이븐(market maven).",
+"많이 쓸수록 유용 → 정보적 영향의 유용성(utility)·임계질량(critical mass).",
+"가치 소비 → 가치표현적 영향(value-expressive influence).",
+"영향을 앎 → 인식(aware), 교수님 표현 '인지'.",
+"신중하게 따짐 → 숙고(deliberate), 교수님 표현 '결정'.",
+"실제로 실천 → 행동(active).",
+"3–7세, 겉모습 중심 → 지각 단계(perceptual stage).",
+"7–11세, 제품 비교 → 분석 단계(analytical stage).",
+"11–16세, 설득을 평가·비판 → 성찰 단계(reflective stage).",
+"노출이 많을수록 미디어 세계를 현실로 믿음 → 배양이론(cultivation theory).",
+"시간·내용 제한 → 제한적 중재(restrictive mediation).",
+"광고에 대해 대화·설명 → 적극적 중재(active mediation).",
+"광고 리터러시 두 번째 단계: 설득 의도 인식(recognizing persuasive intent).",
+"부모 행동을 따라 함 → 모델링·모방(modeling/imitation).",
+"상징적 사고, '왜?' 질문 → 전조작기(preoperational stage).",
+"영상 속 광고(embedded ads)는 광고인지 알아채기 어려워 설득 지식(persuasion knowledge)이 작동하기 힘듦."
+],
+sa:[
+"C = 인지(cognition), 대상에 대한 신념(beliefs).",
+"순응(compliance) < 동일시(identification) < 내면화(internalization).",
+"예: 마트 1+1 → 순응(compliance).",
+"예: 학과 선배들이 좋아하는 브랜드를 따라 좋아함 → 동일시(identification).",
+"균형 이론(balance theory).",
+"다속성 태도 모델(multi-attribute attitude model).",
+"암묵적 태도(implicit attitude).",
+"오귀인(misattribution of affect).",
+"효능감 메시지(efficacy message).",
+"SAM의 세 차원: 유인가(valence)·각성(arousal)·지배(dominance).",
+"감정(emotion). 원인 없이 약하고 오래가면 기분(mood).",
+"기분 관리 이론(mood management theory).",
+"쾌락 연관 모델(hedonic contingency model).",
+"고려군(consideration set).",
+"비고려군(inept set).",
+"무관심군(inert set).",
+"사전식 규칙(lexicographic rule), 보완불가(noncompensatory).",
+"결합 규칙(conjunctive rule), 보완불가(noncompensatory).",
+"속성별 제거(elimination-by-aspects, EBA), 보완불가(noncompensatory).",
+"보완가능 규칙(compensatory rules): 단순 합산(simple additive)·가중 합산(weighted additive).",
+"휴리스틱(heuristics) = 판단의 지름길.",
+"서술적 규범(descriptive norm). 당위적 규범(injunctive)보다 효과적.",
+"당위적 규범(injunctive norm).",
+"동조(conformity), 규범적 영향(normative influence)의 핵심.",
+"마켓 메이븐(market maven).",
+"놓칠까 봐 두려워 사는 심리 = FOMO(fear of missing out). 규범적 영향(normative influence)과 관련된 소비자의 취약성.",
+"구전(WOM, word of mouth).",
+"인식(aware)–숙고(deliberate)–행동(active).",
+"배양이론(cultivation theory).",
+"대상 영속성(object permanence).",
+"구체적 조작기(concrete operational stage).",
+"설득 지식(persuasion knowledge, Friestad & Wright).",
+"공동 시청(co-viewing)."
+],
+es:[
+[["순응(compliance) = 보상·처벌 때문에 따름 + 사례","동일시(identification) = 동일시 집단의 기대에 맞춤 + 사례","내면화(internalization) = 가치의 일부, 설득으로 바꾸기 어려움 + 사례","시사점: 헌신(commitment) 수준을 알아야 공략법을 정할 수 있음"],"순응(compliance)은 1+1처럼 보상 때문에 따르는 가장 얕은 수준, 동일시(identification)는 내가 닮고 싶은 집단(예: 학과 선배들)이 좋아해서 갖게 된 태도, 내면화(internalization)는 애플 철학을 내 가치로 삼은 것처럼 가치의 일부가 된 가장 깊은 수준이다. 깊을수록 설득(persuasion)으로 바꾸기 어렵기 때문에, 마케터는 소비자의 헌신(commitment) 수준을 먼저 파악해 순응 단계엔 판촉, 동일시 단계엔 준거집단(reference group) 활용, 경쟁 브랜드에 내면화된 충성 고객에겐 무리한 전환 시도보다 다른 타깃 공략 등 전략을 달리해야 한다."],
+[["서술적 규범(descriptive) = 다수가 실제로 하는 것(is)","당위적 규범(injunctive) = 해야 하는 것(ought), 승인/거부·보상/처벌","서술적이 더 효과적 – 동조(conformity)","호텔 수건 연구 등 근거"],"서술적 규범(descriptive norm)은 '대부분이 이렇게 한다'는 다수의 실제 행동, 당위적 규범(injunctive norm)은 '이렇게 해야 한다'는 사회적 승인·거부이다. 사람은 다수를 따르는 것이 편하기 때문에(동조, conformity) 서술적 규범이 더 효과적이다. 호텔 수건 연구(Goldstein et al., 2008)에서 '투숙객 대부분이 수건을 재사용한다'는 문구가 환경 보호 당위 문구보다 재사용률이 높았고, '이 객실 투숙객 대부분'일 때 가장 높았다."],
+[["감정(emotion): 원인 있음, 강렬·짧음","기분(mood): 원인 불명, 약하고 오래감, 긍정/부정만","오귀인(misattribution of affect)","부정적 프로그램 뒤 광고 배치 주의 (프로그램 유발 기분, program-induced mood)"],"감정(emotion)은 구체적 원인이 있고 빠르고 강렬하며 짧다. 기분(mood)은 원인을 설명하기 어렵고 덜 강렬하지만 오래가며 긍정/부정 정도로만 느껴진다. 기분은 원인을 알기 어려워 그때 본 광고를 원인으로 착각하는 오귀인(misattribution of affect)이 생긴다. 따라서 우울한 뉴스 뒤에 광고를 넣으면 브랜드 평가가 나빠질 수 있으므로, 프로그램이 만드는 기분(program-induced mood)을 고려해 편성해야 한다."],
+[["보완불가(noncompensatory): 단점을 장점이 못 메움","예: 사전식(lexicographic)/속성별 제거(EBA)/결합(conjunctive) 중 하나 정확히","보완가능(compensatory): 강점이 단점을 메움","예: 단순 합산(simple additive)·가중 합산(weighted additive)"],"보완불가 규칙(noncompensatory rule)은 한 속성의 단점을 다른 장점으로 메울 수 없다. 예를 들어 결합 규칙(conjunctive rule)을 쓰는 소비자는 매장별로 브랜드를 보며 가격·무게 등 모든 기준점(cut-off)을 넘어야 고르고 하나라도 미달이면 탈락시킨다. 보완가능 규칙(compensatory rule)은 강점이 단점을 상쇄할 수 있어, 배터리가 아쉬워도 디스플레이가 뛰어나면 점수를 합산해 선택한다(단순 합산·가중 합산)."],
+[["공식 언급: 태도 = Σ(평가 × 중요도)","전략 1 정확한 설명 + 사례","전략 2 정확한 설명 + 사례"],"다속성 태도 모델(multi-attribute model)에서 태도는 속성 평가×중요도의 합이다. ① 상대적 이점 활용(capitalize on relative advantage): 우리 제품이 앞서는 속성(예: 배터리)의 중요도를 높여 '배터리가 제일 중요하다'고 강조한다. ② 새 속성 추가(add a new attribute): 소비자가 생각하지 않던 기준(예: 접히는 화면)을 제시해 그 속성에서 우리가 우위에 서게 한다. 이 밖에 제품–속성 연결 강화(strengthen product–attribute linkages), 비교 광고(comparative advertising)가 있다."],
+[["효능감 메시지(efficacy message)가 함께 있어야 함","어떻게 하면 되는지 쉽고 구체적으로","상업 광고: 브랜드를 외면할 위험","주로 공익 광고(public service ad)에서 사용"],"공포 소구(fear appeal)는 위협만 주면 회피하므로 '이렇게 하면 된다'는 효능감 메시지(efficacy message)를 쉽고 구체적으로 함께 줘야 효과가 있다(예: 금연 광고 + 상담 전화). 상업 광고에서는 불쾌함이 브랜드로 옮겨가 소비자가 브랜드 자체를 외면할 수 있어 잘 쓰지 않고, 주로 공익 광고에서 쓴다."],
+[["협력적 정보 → 설득 의도 인식(persuasive intent) → 비판적 반응(critical response)","설득 지식(persuasion knowledge) / 광고 자체에 대한 비판적 태도","부모 중재(parental mediation: 적극적·제한적·공동 시청) 중 하나","규제(regulation) 등 또 하나"],"아이는 처음엔 광고를 도움이 되는 정보로 보다가, 광고가 자신을 설득하려 한다는 의도(persuasive intent)를 알아채고, 마지막에 비판적으로 반응(critical response)하게 된다. 보호 방안으로는 ① 부모가 광고에 대해 대화하며 설명하는 적극적 중재(active mediation)로 광고 자체에 비판적 태도를 길러 주는 것, ② 아동 대상 광고·키즈 인플루언서 광고에 대한 정부 규제(regulation)가 있다."],
+[["소비자–셀럽–브랜드 삼각 관계(triad)","세 부호의 곱이 +면 균형(balanced)","불균형이면 덜 중요한 관계가 바뀜","결과: 브랜드 태도가 긍정으로"],"균형 이론(balance theory)은 나–유명인–브랜드 세 관계가 균형일 때 편하다고 본다. 내가 좋아하는 유명인(+)이 브랜드를 광고하는데(+), 내가 그 브랜드에 부정적이면(−) 곱이 −라 불균형이다. 이 불편함을 줄이려 덜 중요한 관계인 브랜드에 대한 태도를 +로 바꾸게 되어, 유명인 광고(celebrity endorsement)가 브랜드 태도를 높인다."]
+],
+bn:[
+[["인식(aware): 내 소비의 사회·환경 영향을 알게 된 계기","숙고(deliberate): 그걸 바탕으로 어떻게 따졌는지","행동(active): 실제로 바꾼 행동","구체적인 내 사례(브랜드·제품·상황)","수업 개념 연결(예: FOMO, 규범(norm), 휴리스틱(heuristic))"],"예시(본인 경험으로 바꿔 쓰기): 영화 「Buy Now!」를 보고 내가 반품한 옷 상당수가 다시 팔리지 않고 버려질 수 있다는 걸 알게 됐다(인식, aware). 그 뒤 '한정판·품절 임박' 문구에 끌릴 때 FOMO 때문인지, 정말 필요한지, 몇 번 입을지 따져 보기로 했다(숙고, deliberate). 실제로 장바구니에 넣고 사흘 기다리는 규칙을 만들고, 필요한 옷은 중고거래로 먼저 찾는다(행동, active)."],
+[["인식(aware) 단계에서 할 일","숙고(deliberate) 단계의 판단 기준","행동(active) 계획: 구체적이고 측정 가능하게","내 상황과 연결"],"예시: (인식, aware) 내가 자주 사는 화장품·옷의 원료·노동·폐기 정보를 찾아본다. (숙고, deliberate) 살 때마다 '필요한가 / 오래 쓸까 / 더 나은 대안이 있나' 세 질문을 거친다. (행동, active) 한 달 쇼핑 횟수를 기록하고, 리필·중고 제품 비중을 늘린다."],
+[["캠페인 아이디어가 구체적","인식·숙고·행동 중 어느 단계를 돕는지","수업 개념 활용(서술적 규범(descriptive norm)·가치표현적 영향(value-expressive influence) 등)","실현 가능성"],"예시: 「한 번 더 입기」 캠페인 – 매장 태그에 '이 옷을 산 사람 70%가 1년 이상 입었어요'(서술적 규범, descriptive norm)와 수선 서비스 QR을 넣는다. 오래 입기의 가치를 알리고(인식, aware), 수선 이용을 쉽게 만들어 행동(active)으로 잇는다. 가치표현적 영향(value-expressive influence)을 이용해 SNS 인증을 유도한다."]
+]
+};
+BANK.forEach(q=>{const i=+q.id.slice(2);
+  if(q.t==="tf"||q.t==="mc"||q.t==="sa")q.ex=EX_KO[q.t][i];
+  else {q.kp=EX_KO[q.t][i][0];q.model=EX_KO[q.t][i][1];}
+});
+
+function koEx(s){
+  if(!s||/[가-힣]/.test(s))return s;
+  return s
+  .replace("Attitude = Σ (evaluation × importance). ","다속성 태도 모델(multi-attribute model): 태도 = Σ(평가 × 중요도). ")
+  .replace(" (Forgetting to multiply by importance gives the distractor scores.)"," (중요도를 곱하지 않으면 오답 보기의 점수가 나옴)")
+  .replace("Starting from the most important attribute, keep only the top-scoring brand(s): ","사전식 규칙(lexicographic): 가장 중요한 속성부터 최고점 브랜드만 남김 → ")
+  .replace(/ \(importance (\d)\): top score (\d) → /g,"(중요도 $1) 최고 $2점 → ")
+  .replace("Eliminate brands below the cut-off, attribute by attribute in order of importance: ","속성별 제거(EBA): 중요한 속성 순서대로 기준점 미달 브랜드 탈락 → ")
+  .replace(/ cut-off (\d) → remaining: /g," 기준점(cut-off) $1 미달 탈락 → 남음: ")
+  .replace(/^Check each brand against every cut-off\. Only (.+) passes all of them\.$/,"결합 규칙(conjunctive): 브랜드별로 모든 기준점(cut-off) 통과 여부 확인 → 전부 통과한 브랜드는 $1 하나뿐.")
+  .replace("Sum of score × importance","가중 합산(weighted additive): 점수×중요도의 합")
+  .replace("Simple sum of scores","단순 합산(simple additive): 점수의 단순 합")
+  .replace(" → highest: "," → 최고: ")
+  .replace(/^Signs (.+?), product = \+ → balanced\.$/,"균형 이론(balance theory): 세 부호 $1의 곱 = + → 균형(balanced).")
+  .replace(/^Signs (.+?), product = − → unbalanced; the less important relation \(usually the brand attitude\) changes to restore balance\.$/,"균형 이론(balance theory): 세 부호 $1의 곱 = − → 불균형(unbalanced). 덜 중요한 관계(보통 브랜드 태도)를 바꿔 균형을 맞춤.");
+}
+function fixQ(x){const q=Object.assign({},x),bq=BANK.find(b=>b.id===q.id);if(bq){q.ex=bq.ex;q.kp=bq.kp;q.model=bq.model;}else q.ex=koEx(q.ex);return q;}
+/* ================= GENERATORS ================= */
+const uid=()=>"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const RULES={lex:"lexicographic rule",eba:"elimination-by-aspects rule",con:"conjunctive rule",add:"simple additive rule",wad:"weighted additive rule"};
+function applyRule(rk,B,A,S,W,C){
+  const order=A.map((_,k)=>k).sort((x,y)=>W[y]-W[x]);
+  const all=B.map((_,b)=>b);
+  if(rk==="lex"){let cand=all,steps=[];for(const k of order){const m=Math.max(...cand.map(b=>S[b][k]));cand=cand.filter(b=>S[b][k]===m);steps.push(A[k]+"(중요도 "+W[k]+") 최고 "+m+"점 → "+cand.map(b=>B[b]).join(", "));if(cand.length===1)return{idx:cand[0],ex:"사전식 규칙(lexicographic): 가장 중요한 속성부터 최고점 브랜드만 남김 → "+steps.join(" / ")};}return{idx:-1};}
+  if(rk==="eba"){let cand=all,steps=[];for(const k of order){const nx=cand.filter(b=>S[b][k]>=C[k]);if(!nx.length)return{idx:-1};steps.push(A[k]+" 기준점(cut-off) "+C[k]+" 미달 탈락 → 남음: "+nx.map(b=>B[b]).join(", "));cand=nx;if(cand.length===1)return{idx:cand[0],ex:"속성별 제거(EBA): 중요한 속성 순서대로 기준점 미달 브랜드 탈락 → "+steps.join(" / ")};}return{idx:-1};}
+  if(rk==="con"){const p=all.filter(b=>A.every((_,k)=>S[b][k]>=C[k]));if(p.length!==1)return{idx:-1};return{idx:p[0],ex:"결합 규칙(conjunctive): 브랜드별로 모든 기준점(cut-off) 통과 여부 확인 → 전부 통과한 브랜드는 "+B[p[0]]+" 하나뿐."};}
+  const sc=all.map(b=>A.reduce((s,_,k)=>s+S[b][k]*(rk==="wad"?W[k]:1),0));
+  const m=Math.max(...sc);if(sc.filter(v=>v===m).length!==1)return{idx:-1};
+  return{idx:sc.indexOf(m),ex:(rk==="wad"?"가중 합산(weighted additive): 점수×중요도의 합":"단순 합산(simple additive): 점수의 단순 합")+": "+B.map((b,i)=>b+" "+sc[i]).join(" / ")+" → 최고: "+B[sc.indexOf(m)]};
+}
+function genRule(){
+  const rk=shuf(Object.keys(RULES))[0];
+  const B=shuf(["ASUS","Samsung","LG","Dell","Lenovo","Apple","HP","Acer"]).slice(0,4);
+  const A=shuf(["Price","Weight","Performance","Battery","After-sales support","Display"]).slice(0,4);
+  for(let t=0;t<800;t++){
+    const W=shuf([5,4,3,2]),C=A.map(()=>rint(2,4)),S=B.map(()=>A.map(()=>rint(1,5)));
+    const r=applyRule(rk,B,A,S,W,C);if(r.idx<0)continue;
+    if(t<600){const others=Object.keys(RULES).filter(k=>k!==rk).map(k=>applyRule(k,B,A,S,W,C).idx).filter(i=>i>=0);if(!others.some(i=>i!==r.idx))continue;}
+    let tb='<div class="tw"><table class="gtable"><tr><th>Attribute</th>'+B.map(b=>"<th>"+b+"</th>").join("")+"<th>Cut-off</th><th>Importance</th></tr>";
+    A.forEach((a,k)=>{tb+="<tr><td>"+a+"</td>"+B.map((_,b)=>"<td>"+S[b][k]+"</td>").join("")+"<td>"+C[k]+"</td><td>"+W[k]+"</td></tr>";});
+    tb+='</table></div><span class="small muted">Scores 1–5 (higher is better) · higher importance = more important</span>';
+    return{id:uid(),t:"mc",w:11,gen:1,q:"🧮 [Calculation] Based on the table below, which brand will a consumer using the <b>"+RULES[rk]+"</b> choose?"+tb,opts:B.slice(),a:r.idx,ex:r.ex};
+  }
+  return null;
+}
+function genMulti(){
+  const pairs=[["Apple Watch","Galaxy Watch"],["iPhone","Galaxy"],["Starbucks","Mega Coffee"],["Nike","Adidas"],["Dyson","LG"]];
+  const P=pairs[rint(0,pairs.length-1)],A=shuf(["Price","Design","Performance","Brand image","Convenience"]).slice(0,3);
+  for(let t=0;t<300;t++){
+    const I=A.map(()=>rint(1,5)),E=P.map(()=>A.map(()=>rint(1,5)));
+    const sc=E.map(e=>e.reduce((s,v,k)=>s+v*I[k],0)),raw=E.map(e=>e.reduce((s,v)=>s+v,0));
+    if(sc[0]===sc[1])continue;const w=sc[0]>sc[1]?0:1,l=1-w;
+    const opts=[P[w]+" ("+sc[w]+" points)",P[l]+" ("+sc[l]+" points)",P[w]+" ("+raw[w]+" points)",P[l]+" ("+raw[l]+" points)"];
+    if(new Set(opts).size<4)continue;
+    let tb='<div class="tw"><table class="gtable"><tr><th>Attribute</th><th>Importance</th><th>'+P[0]+' evaluation</th><th>'+P[1]+" evaluation</th></tr>";
+    A.forEach((a,k)=>{tb+="<tr><td>"+a+"</td><td>"+I[k]+"</td><td>"+E[0][k]+"</td><td>"+E[1][k]+"</td></tr>";});tb+="</table></div>";
+    const ex=P.map((p,i)=>p+": "+A.map((_,k)=>E[i][k]+"×"+I[k]).join(" + ")+" = "+sc[i]).join(" / ");
+    return{id:uid(),t:"mc",w:9,gen:1,q:"🧮 [Calculation] Using the multi-attribute attitude model, which brand has the more favorable attitude, and what is its score?"+tb,opts:opts,a:0,ex:"다속성 태도 모델(multi-attribute model): 태도 = Σ(평가 × 중요도). "+ex+" (중요도를 곱하지 않으면 오답 보기의 점수가 나옴)"};
+  }
+  return null;
+}
+function genBalance(){
+  const cele=["a favorite actor, P","a popular YouTuber, P","an idol group member, P","a famous athlete, P"][rint(0,3)];
+  const br=["Brand X","chicken brand X","golf brand X","cosmetics brand X"][rint(0,3)];
+  const s1=Math.random()<.5?1:-1,s2=Math.random()<.5?1:-1,s3=Math.random()<.5?1:-1;
+  const bal=s1*s2*s3>0,askBal=Math.random()<.5;
+  const q="⚖️ Consumer S "+(s1>0?"likes (+)":"dislikes (−)")+" "+cele+". P "+(s2>0?"endorses (+)":"publicly criticized (−)")+" "+br+". S "+(s3>0?"likes (+)":"dislikes (−)")+" "+br+". → According to balance theory, this triad is <b>"+(askBal?"balanced":"unbalanced")+"</b>.";
+  const sg=v=>v>0?"(+)":"(−)";
+  return{id:uid(),t:"tf",w:9,gen:1,q:q,a:askBal?bal:!bal,ex:"균형 이론(balance theory): 세 부호 "+sg(s1)+sg(s2)+sg(s3)+"의 곱 = "+(bal?"+ → 균형(balanced)":"− → 불균형(unbalanced). 덜 중요한 관계(보통 브랜드 태도)를 바꿔 균형을 맞춤")+"."};
+}
+
+/* ================= QUIZ ================= */
+let Q=LS.get("cp-quiz-en-v1",null);if(Q&&Q.qs)Q.qs=Q.qs.map(fixQ);
+const saveQ=()=>LS.set("cp-quiz-en-v1",Q);
+const wsel=LS.get("cp-weeks",[9,10,11,12,13,14]);
+$("#wkSel").innerHTML=Object.keys(WEEKS_EN).map(w=>'<label><input type="checkbox" value="'+w+'" '+(wsel.includes(+w)?"checked":"")+"> "+WEEKS_EN[w]+"</label>").join("");
+function selWeeks(){const w=[...document.querySelectorAll("#wkSel input:checked")].map(x=>+x.value);LS.set("cp-weeks",w);return w.length?w:[9,10,11,12,13,14];}
+function draw(t,n,W){const a=shuf(BANK.filter(q=>q.t===t&&W.includes(q.w))),b=shuf(BANK.filter(q=>q.t===t&&!W.includes(q.w)));return a.concat(b).slice(0,n);}
+function prepMC(q){if(q.t!=="mc")return q;const o=shuf(q.opts.map((t,i)=>({t,i})));return Object.assign({},q,{opts:o.map(x=>x.t),a:o.findIndex(x=>x.i===q.a)});}
+function newQuiz(){
+  const W=selWeeks();
+  let tf=draw("tf",6,W);
+  if(W.includes(9)&&Math.random()<.7)tf[5]=genBalance();
+  let gens=[];
+  if(W.includes(11))gens.push(genRule());
+  if(W.includes(11)&&Math.random()<.5)gens.push(genRule());
+  if(W.includes(9))gens.push(genMulti());
+  gens=gens.filter(Boolean);
+  const mc=draw("mc",11-gens.length,W).concat(gens);
+  const sa=draw("sa",5,W),es=draw("es",1,W),bn=draw("bn",1,[13]);
+  Q={mode:"exam",qs:shuf(tf).concat(shuf(mc)).concat(sa,es,bn).map(prepMC),ans:{},res:{},self:{},graded:false};
+  saveQ();renderQuiz();
+}
+const WKEY="cp-wrong-en-v1";
+function retryWrong(){
+  const W=LS.get(WKEY,{}),items=Object.values(W).map(x=>fixQ(x.q));
+  if(!items.length){alert("Your wrong-answer notebook is empty.");return;}
+  const ord={tf:0,mc:1,sa:2,es:3,bn:4};
+  Q={mode:"retry",qs:shuf(items).sort((a,b)=>ord[a.t]-ord[b.t]).map(prepMC),ans:{},res:{},self:{},graded:false};
+  saveQ();goTab("quiz");renderQuiz();
+}
+const norm=s=>String(s||"").toLowerCase().replace(/[\s\-_.,·'"’‘「」()\[\]/]/g,"");
+const SUFX=["theory","rule","rules","norm","model","set","attitude","stage","knowledge","message","규범","이론","규칙","모델","태도"];
+function strip(s){for(const x of SUFX){if(s.length>x.length+1&&s.endsWith(x))return s.slice(0,-x.length);}return s;}
+function saCorrect(q,m){
+  if(!m||!String(m).trim())return false;
+  const parts=[m].concat(String(m).split(/[()\[\]/,·]| or /)).map(norm).filter(Boolean);
+  const acc=q.a.map(norm);
+  return parts.some(p=>acc.some(a=>p===a||strip(p)===strip(a)));
+}
+function isRight(q,m){
+  if(q.t==="tf")return m!==undefined&&(m==="true")===q.a;
+  if(q.t==="mc")return m!==undefined&&+m===q.a;
+  if(q.t==="sa")return saCorrect(q,m);
+  return null;
+}
+const PTS={tf:1,mc:1,sa:2};
+const LET="ABCDE";
+function ansText(q){if(q.t==="tf")return q.a?"True":"False";if(q.t==="mc")return LET[q.a]+". "+q.opts[q.a];if(q.t==="sa")return q.a[0];return q.model;}
+function mineText(q,m){if(m===undefined||m==="")return "(no answer)";if(q.t==="tf")return m==="true"?"True":"False";if(q.t==="mc")return LET[+m]+". "+q.opts[+m];return m;}
+function cardHTML(q,i,n){
+  const m=Q.ans[i],g=Q.graded,r=Q.res[i];
+  let cls="q"+(g&&r===true?" right":"")+(g&&r===false?" wrong":"");
+  let h='<div class="'+cls+'"><div><span class="qn">'+n+'.</span><span class="tag">'+WEEKS_EN[q.w]+"</span>"+(q.gen?'<span class="tag">auto-generated</span>':"")+"</div><div>"+q.q+"</div>";
+  const dis=g?" disabled":"";
+  if(q.t==="tf")h+=['true','false'].map(v=>'<label><input type="radio" name="a'+i+'" data-i="'+i+'" value="'+v+'"'+(m===v?" checked":"")+dis+"> "+(v==="true"?"True":"False")+"</label>").join("");
+  if(q.t==="mc")h+=q.opts.map((o,k)=>'<label><input type="radio" name="a'+i+'" data-i="'+i+'" value="'+k+'"'+(m!==undefined&&+m===k?" checked":"")+dis+"> "+LET[k]+". "+o+"</label>").join("");
+  if(q.t==="sa")h+='<input type="text" data-i="'+i+'" value="'+esc(m||"")+'" placeholder="Type your answer"'+dis+">";
+  if(q.t==="es"||q.t==="bn")h+='<textarea data-i="'+i+'" placeholder="Write your answer"'+dis+">"+esc(m||"")+"</textarea>";
+  if(g){
+    h+='<div class="fb">';
+    if(q.t==="tf"||q.t==="mc"||q.t==="sa")h+=(r?"✅ Correct":"❌ Incorrect · Your answer: "+esc(mineText(q,m)))+"<br><b>Answer:</b> "+esc(ansText(q))+"<br><b>해설:</b> "+q.ex;
+    else{
+      h+="<b>채점 포인트 (스스로 체크)</b>"+q.kp.map(k=>"<label class=small><input type=checkbox> "+k+"</label>").join("")+"<b>모범 답안</b><br>"+q.model;
+      h+='<br><br>My score: <select data-self="'+i+'">'+[0,1,2,3].map(v=>"<option"+(Q.self[i]==v?" selected":"")+">"+v+"</option>").join("")+'</select> / 3 <button class="btn sub" data-keep="'+i+'">Save to wrong-answer notebook</button>';
+    }
+    h+="</div>";
+  }
+  return h+"</div>";
+}
+function scoreLine(){
+  let o=0,s=0,b=0;Q.qs.forEach((q,i)=>{if(PTS[q.t]&&Q.res[i])o+=PTS[q.t];if(q.t==="es")s+=+(Q.self[i]||0);if(q.t==="bn")b+=+(Q.self[i]||0);});
+  const right=Q.qs.filter((q,i)=>PTS[q.t]&&Q.res[i]).length,tot=Q.qs.filter(q=>PTS[q.t]).length;
+  return Q.mode==="exam"?"Score: T/F·MC·Short answer "+o+"/27 + Essay "+s+"/3 = <b>"+(o+s)+" / 30</b> · Bonus +"+b+" ("+right+"/"+tot+" correct)":"Wrong-answer review: "+right+" / "+tot+" correct";
+}
+function renderQuiz(){
+  const box=$("#quizBox");
+  if(!Q){box.innerHTML='<div class="card muted">Click "New Exam" to start.</div>';return;}
+  let h=Q.graded?'<div class="score" id="scoreBar">'+scoreLine()+"</div>":"";
+  if(Q.mode==="retry")h+='<div class="card small">🔁 Wrong-answer review mode ('+Q.qs.length+" questions)</div>";
+  const SEC=[["tf","Part 1. True/False","1 point each"],["mc","Part 2. Multiple choice","1 point each"],["sa","Part 3. Short answer","2 points each"],["es","Part 4. Short essay","3 points"],["bn","Bonus question","up to 3 additional points"]];
+  let n=0;
+  SEC.forEach(([t,nm,pt])=>{const it=Q.qs.map((q,i)=>[q,i]).filter(x=>x[0].t===t);if(!it.length)return;h+="<h3>"+nm+' <span class="muted">('+pt+")</span></h3>";it.forEach(([q,i])=>{n++;h+=cardHTML(q,i,n);});});
+  h+=Q.graded?'<button class="btn" id="btnNew2">🔄 New Exam</button>':'<button class="btn" id="btnGrade">✅ Submit &amp; Grade</button>';
+  box.innerHTML=h;
+  const gb=$("#btnGrade");if(gb)gb.onclick=grade;
+  const nb=$("#btnNew2");if(nb)nb.onclick=()=>{Q.mode==="retry"?retryWrong():newQuiz();window.scrollTo(0,0);};
+}
+$("#quizBox").addEventListener("input",e=>{const i=e.target.dataset.i;if(i===undefined||Q.graded)return;Q.ans[i]=e.target.value;saveQ();});
+$("#quizBox").addEventListener("change",e=>{
+  const i=e.target.dataset.i;if(i!==undefined&&!Q.graded){Q.ans[i]=e.target.value;saveQ();}
+  const s=e.target.dataset.self;if(s!==undefined){Q.self[s]=+e.target.value;saveQ();const sb=$("#scoreBar");if(sb)sb.innerHTML=scoreLine();}
+});
+$("#quizBox").addEventListener("click",e=>{const k=e.target.dataset.keep;if(k===undefined)return;addWrong(Q.qs[k],Q.ans[k]);e.target.textContent="Saved ✓";e.target.disabled=true;});
+function grade(){
+  const rm=$("#rmOk").checked;
+  Q.qs.forEach((q,i)=>{const r=isRight(q,Q.ans[i]);Q.res[i]=r;
+    if(r===false)addWrong(q,Q.ans[i]);
+    if(r===true&&Q.mode==="retry"&&rm){const W2=LS.get(WKEY,{});delete W2[q.id];LS.set(WKEY,W2);}
+  });
+  Q.graded=true;saveQ();renderQuiz();window.scrollTo(0,$("#quizBox").offsetTop-60);
+}
+function addWrong(q,m){const W=LS.get(WKEY,{});const p=W[q.id];W[q.id]={q:q,mine:m===undefined?"":m,n:(p?p.n:0)+1,at:Date.now()};LS.set(WKEY,W);}
+
+/* ================= WRONG NOTE ================= */
+function renderWrong(){
+  const W=LS.get(WKEY,{}),items=Object.entries(W);
+  const box=$("#wrongBox");
+  if(!items.length){box.innerHTML='<div class="card muted">No wrong answers yet. Questions you miss in the quiz are collected here automatically.</div>';return;}
+  let h='<p class="muted">Total: '+items.length+" questions</p>";
+  Object.keys(WEEKS_EN).forEach(w=>{
+    const it=items.filter(([,v])=>v.q.w==w);if(!it.length)return;
+    h+="<h3>"+WEEKS_EN[w]+" ("+it.length+")</h3>";
+    it.sort((a,b)=>b[1].n-a[1].n).forEach(([id,v])=>{const q=fixQ(v.q);
+      h+='<div class="q wrong"><div><span class="tag">'+{tf:"True/False",mc:"Multiple choice",sa:"Short answer",es:"Essay",bn:"Bonus"}[q.t]+'</span><span class="tag">Missed '+v.n+"×</span></div><div>"+q.q+"</div>";
+      if(q.t==="mc")h+='<div class="small">'+q.opts.map((o,k)=>LET[k]+". "+o).join("<br>")+"</div>";
+      h+='<div class="fb">';
+      if(q.t==="es"||q.t==="bn")h+="<b>Your answer:</b> "+esc(v.mine||"(no answer)")+"<br><b>채점 포인트:</b> "+q.kp.join(" / ")+"<br><b>모범 답안:</b> "+q.model;
+      else h+="<b>Your answer:</b> "+esc(mineText(q,v.mine))+"<br><b>Answer:</b> "+esc(ansText(q))+"<br><b>해설:</b> "+q.ex;
+      h+='<br><button class="btn red" data-del="'+id+'">Delete</button></div></div>';
+    });
+  });
+  box.innerHTML=h;
+}
+$("#wrongBox").addEventListener("click",e=>{const id=e.target.dataset.del;if(!id)return;const W=LS.get(WKEY,{});delete W[id];LS.set(WKEY,W);renderWrong();});
+$("#btnClearW").onclick=()=>{if(confirm("Clear the entire wrong-answer notebook?")){LS.set(WKEY,{});renderWrong();}};
+$("#btnRetry").onclick=retryWrong;
+$("#btnNew").onclick=newQuiz;
+renderQuiz();
+
+/* ================= VOCAB QUIZ ================= */
+const VOC_RAW=[
+[9,"attitude","태도","사람·사물·광고·이슈에 대한 지속적이고 일반적인 평가"],
+[9,"attitude object","태도 대상","태도가 향하는 대상(사람·제품·광고 등)"],
+[9,"ABC model of attitudes","태도의 ABC 모델","태도를 정서·행동·인지 세 요소로 보는 모델"],
+[9,"affect","정서","대상에 대한 느낌. ABC 모델의 A"],
+[9,"behavior","행동","무언가를 하려는 의도(intentions to do). ABC 모델의 B"],
+[9,"cognition","인지","대상에 대한 신념(beliefs). ABC 모델의 C"],
+[9,"explicit attitude","명시적 태도","의식적으로 형성되고 말로 표현·설문 측정이 가능하며 변할 수 있는 태도"],
+[9,"implicit attitude","암묵적 태도","무의식에서 형성되어 본인도 알아차리기 어렵고 IAT 등 우회적 방법으로 재는 태도"],
+[9,"semantic differential scale","의미분별척도","좋다–나쁘다처럼 반대 형용사 쌍으로 태도를 재는 척도"],
+[9,"persuasion","설득","태도를 형성·강화·변화시키려는 시도"],
+[9,"compliance","순응","보상을 얻거나 처벌을 피하려고 따르는 가장 낮은 헌신 수준"],
+[9,"identification","동일시","동일시하는 집단의 기대에 맞추려고 태도를 갖는 수준"],
+[9,"internalization","내면화","태도가 가치의 일부가 된 가장 깊은 헌신 수준"],
+[9,"levels of commitment","태도의 위계(헌신 수준)","순응 < 동일시 < 내면화로 이어지는 태도의 깊이"],
+[9,"involvement","관여도","대상이 나에게 얼마나 중요하고 관련 있는지의 정도"],
+[9,"attitude toward the ad","광고 태도","광고 자체에 대한 태도(Aad)",["aad"]],
+[9,"multi-attribute attitude model","다속성 태도 모델","태도 = Σ(속성 평가 × 중요도)로 보는 모델",["multiattribute model","multi-attribute model"]],
+[9,"relative advantage","상대적 이점","우리가 앞서는 속성의 중요도를 높이는 전략에서의 이점"],
+[9,"comparative advertising","비교 광고","경쟁 제품과 나란히 비교해 우위를 보여주는 광고"],
+[9,"balance theory","균형 이론","나–대상–타인 세 관계가 균형일 때 편하고, 불균형이면 덜 중요한 관계를 바꾼다는 이론"],
+[9,"triad","삼각 관계","균형 이론에서 나·대상·타인 세 요소의 관계"],
+[9,"celebrity endorsement","유명인 광고(셀럽 보증)","유명인을 모델로 써서 브랜드 태도를 높이는 것"],
+[10,"emotion","감정","원인이 뚜렷하고 빠르고 강렬하며 짧은 상태"],
+[10,"mood","기분","원인이 불분명하고 약하며 오래가는 긍정/부정 상태"],
+[10,"feeling","느낌(필링)","감정·기분을 의식할 수 있을 만큼 느껴 말로 표현 가능한 것"],
+[10,"valence","유인가","감정의 긍정–부정 차원"],
+[10,"arousal","각성","감정의 흥분–차분 차원"],
+[10,"dominance","지배","감정의 통제감 차원"],
+[10,"fear appeal","공포 소구","위협을 보여주어 행동을 유도하는 소구. 효능감 메시지가 필요"],
+[10,"efficacy message","효능감 메시지","어떻게 하면 위협을 피할 수 있는지 알려주는 메시지"],
+[10,"guilt appeal","죄책감 소구","내 소비가 타인·가치에 피해를 준다고 느끼게 하는 소구"],
+[10,"anticipatory guilt","예상 죄책감","앞으로 느낄 것 같은 죄책감"],
+[10,"humor appeal","유머 소구","웃음으로 수용성을 높이는 소구. 목표·카테고리 적합성이 중요"],
+[10,"empathy appeal","공감 소구","등장인물의 감정이나 처지에 공감하게 하는 소구"],
+[10,"affective empathy","정서적 공감","상대의 감정이 그대로 옮아오는 공감"],
+[10,"emotional contagion","감정 전염","타인의 감정이 나에게 전해지는 현상"],
+[10,"cognitive empathy","인지적 공감","상대의 입장을 머리로 이해하는 공감"],
+[10,"perspective-taking","관점 수용","타인의 관점에서 상황을 바라보는 것"],
+[10,"mood management theory","기분 관리 이론","긍정 기분은 유지하고 부정 기분에서는 벗어나려 한다는 이론"],
+[10,"feelings-as-information model","정보로서의 느낌 모델","기분이 괜찮으면 문제없다고 보고 깊게 생각하지 않는다는 모델",["feelings as information"]],
+[10,"hedonic contingency model","쾌락 연관 모델","기분을 좋게 유지해 줄 정보만 골라서 처리한다는 모델",["hedonic contingency"]],
+[10,"misattribution of affect","오귀인","기분의 원인을 그때 본 광고 등으로 잘못 돌리는 것",["misattribution"]],
+[10,"program-induced mood","프로그램 유발 기분","광고 앞 프로그램이 만든 기분"],
+[10,"authenticity","진정성","광고·브랜드가 진짜라고 느껴지는 정도"],
+[11,"routine problem solving","일상적 문제해결","거의 생각·탐색 없이 습관적으로 하는 결정",["habitual problem solving"]],
+[11,"limited problem solving","제한적 문제해결","간단한 규칙으로 빠르게 하는 결정"],
+[11,"extensive problem solving","확장적 문제해결","정보를 많이 찾고 오래 비교하는 결정"],
+[11,"purchase momentum","구매 모멘텀","한 번 사기 시작하면 계속 사게 되는 흐름"],
+[11,"problem recognition","문제 인식","현재 상태와 이상 상태의 차이를 느끼는 것"],
+[11,"information search","정보 탐색","결정을 위해 정보를 찾는 단계"],
+[11,"prepurchase search","구매 전 탐색","특정 구매를 앞두고 하는 정보 탐색"],
+[11,"ongoing search","지속 탐색","구매 계획 없이 평소에 계속하는 정보 탐색"],
+[11,"internal search","내부 탐색","기억 속 정보를 떠올리는 탐색"],
+[11,"external search","외부 탐색","광고·리뷰·지인 등 바깥에서 정보를 찾는 탐색"],
+[11,"evoked set","상기군","떠오르는 브랜드 전체"],
+[11,"consideration set","고려군","실제로 구매를 고려하는 브랜드"],
+[11,"inept set","비고려군","싫어서 배척하는 브랜드"],
+[11,"inert set","무관심군","좋지도 나쁘지도 않은 브랜드"],
+[11,"evaluative criteria","평가 기준","대안을 비교할 때 쓰는 속성들"],
+[11,"determinant attributes","결정 속성","실제로 선택을 가르는 속성"],
+[11,"choice overload","선택 과부하","선택지가 너무 많으면 오히려 덜 사는 현상"],
+[11,"noncompensatory rule","보완불가 규칙","한 속성의 단점을 다른 장점이 메울 수 없는 결정 규칙"],
+[11,"compensatory rule","보완가능 규칙","강점이 약점을 메울 수 있는 결정 규칙"],
+[11,"lexicographic rule","사전식 규칙","가장 중요한 속성에서 최고인 브랜드를 고르고, 동점이면 다음 속성으로"],
+[11,"elimination-by-aspects","속성별 제거 규칙","중요한 속성 순서대로 기준점 미달 브랜드를 하나씩 탈락",["eba"]],
+[11,"conjunctive rule","결합 규칙","브랜드별로 모든 속성의 기준점을 통과해야 선택"],
+[11,"simple additive rule","단순 합산 규칙","속성 점수를 그냥 더해 가장 높은 브랜드 선택"],
+[11,"weighted additive rule","가중 합산 규칙","점수 × 중요도를 더해 가장 높은 브랜드 선택"],
+[11,"cut-off","기준점","이 점수 아래면 탈락시키는 최소 기준",["cutoff"]],
+[11,"heuristic","휴리스틱","하나하나 따지지 않고 쓰는 판단의 지름길",["heuristics"]],
+[11,"market beliefs","시장 신념","'비싸면 좋다'처럼 시장에 대해 갖는 믿음"],
+[11,"country of origin","원산지","어디서 만들었는지로 품질을 추론하는 단서"],
+[11,"scarcity","희소성","한정판처럼 드물다는 것으로 가치를 높이는 단서"],
+[11,"popularity","인기","많이 팔렸다는 것으로 품질을 추론하는 단서"],
+[11,"default","기본값","미리 정해진 선택지. 선택 환경의 일부"],
+[12,"reference group","준거집단","내 평가·행동의 기준이 되는 집단"],
+[12,"membership group","소속 집단","내가 이미 속해 있는 집단"],
+[12,"aspirational group","열망 집단","내가 속하고 싶은 집단"],
+[12,"negative reference group","부정적 준거집단","멀리하고 싶어서 반대로 행동하게 되는 집단"],
+[12,"normative influence","규범적 영향","규범에 순응·동조하게 만드는 사회적 영향"],
+[12,"informational influence","정보적 영향","타인 정보를 믿을 만하다고 여겨 받는 영향"],
+[12,"value-expressive influence","가치표현적 영향","가치·정체성을 드러내려고 집단과 동일시하며 받는 영향"],
+[12,"descriptive norm","서술적 규범","다수가 실제로 하는 행동(is). 더 효과적"],
+[12,"injunctive norm","당위적 규범","해야 하는 것(ought). 사회적 승인·거부"],
+[12,"focus theory","초점 이론","그 순간 주의가 가는 규범이 행동에 영향을 준다는 이론"],
+[12,"conformity","동조","다수의 행동을 따라 하는 것"],
+[12,"susceptibility to interpersonal influence","대인 영향 민감성","타인의 영향을 잘 받는 개인 성향"],
+[12,"fear of missing out","포모(FOMO)","놓칠까 봐 두려워 사는 심리",["fomo"]],
+[12,"critical mass","임계질량","많은 사람이 쓸수록 유용성이 커지는 지점"],
+[12,"opinion leader","의견 선도자","특정 분야 전문성으로 타인 의견에 영향을 주는 사람"],
+[12,"market maven","마켓 메이븐","여러 제품·시장 정보를 두루 알고 꾸준히 진정성 있게 나누는 사람",["maven"]],
+[12,"two-step flow","2단계 흐름","미디어 → 의견 선도자 → 대중으로 정보가 흐른다는 모델",["two step flow"]],
+[12,"word of mouth","구전","사람 입에서 입으로 전해지는 제품 정보",["wom"]],
+[12,"viral marketing","바이럴 마케팅","소비자끼리 퍼뜨리게 만드는 마케팅"],
+[12,"tribe","트라이브(무리)","가치를 공유하는 소비자 무리(Seth Godin)",["tribes"]],
+[13,"conscious consumerism","의식적 소비자주의","내 소비가 사회·환경에 줄 영향을 생각하고 소비하는 것"],
+[13,"aware","인식","내 소비의 영향을 아는 것 (교수님 표현: 인지)"],
+[13,"deliberate","숙고","영향을 따져 신중하게 결정하는 것 (교수님 표현: 결정)"],
+[13,"active","행동","실제로 소비 행동을 바꾸는 것"],
+[14,"sensorimotor stage","감각운동기","0–2세. 대상 영속성을 깨닫는 단계"],
+[14,"object permanence","대상 영속성","안 보여도 물체가 존재함을 아는 것"],
+[14,"preoperational stage","전조작기","2–7세. 상징적 사고, '왜?' 질문"],
+[14,"concrete operational stage","구체적 조작기","7–11세. 일반화·예측, 자기중심성 감소"],
+[14,"formal operational stage","형식적 조작기","12세~. 추상적·가설적 사고"],
+[14,"egocentrism","자기중심성","자기 관점에서만 세상을 보는 경향"],
+[14,"perceptual stage","지각 단계","3–7세. 로고·캐릭터 같은 겉모습으로 브랜드를 앎"],
+[14,"analytical stage","분석 단계","7–11세. 제품 비교, 취향 파악"],
+[14,"reflective stage","성찰 단계","11–16세. 설득을 평가하고 비판"],
+[14,"consumer socialization","소비자 사회화","아이가 소비 지식·태도를 배우는 과정"],
+[14,"observational learning","관찰 학습","남의 행동을 보고 배우는 것"],
+[14,"modeling","모델링","타인의 행동을 본보기로 따라 하는 것",["imitation"]],
+[14,"cultivation theory","배양이론","미디어 노출이 많을수록 미디어 속 세상을 현실로 믿게 된다는 이론"],
+[14,"embedded advertising","영상 속 광고(내재 광고)","콘텐츠 안에 섞여 광고인지 알기 어려운 광고",["embedded ads"]],
+[14,"kid influencer","키즈 인플루언서","아동 인플루언서. 영상 속 광고가 문제됨"],
+[14,"persuasion knowledge","설득 지식","광고가 나를 설득하려는 상업적 메시지임을 아는 지식"],
+[14,"advertising literacy","광고 리터러시","광고를 이해하고 비판적으로 받아들이는 능력",["ad literacy"]],
+[14,"persuasive intent","설득 의도","광고가 사게 만들려는 의도"],
+[14,"parental mediation","부모 중재","부모가 아이의 미디어 이용에 개입하는 것"],
+[14,"active mediation","적극적 중재","부모가 광고에 대해 대화·설명하는 것"],
+[14,"restrictive mediation","제한적 중재","부모가 시간·내용을 제한하는 것"],
+[14,"co-viewing","공동 시청","부모가 아이와 함께 보는 것",["coviewing"]],
+[14,"gender marketing","성별 마케팅","성별에 따라 제품·광고를 나눠 파는 마케팅"]
+];
+const VOC=VOC_RAW.map(x=>({w:x[0],en:x[1],ko:x[2],def:x[3],alt:x[4]||[]}));
+const VBY={};VOC.forEach(v=>VBY[v.en]=v);
+const VW_KEY="cp-vocab-wrong";
+let VQ=LS.get("cp-vq",null);
+const vwsel=LS.get("cp-vweeks",[9,10,11,12,13,14]);
+$("#vWk").innerHTML=Object.keys(WEEKS).map(w=>'<label><input type="checkbox" value="'+w+'" '+(vwsel.includes(+w)?"checked":"")+"> "+WEEKS[w]+"</label>").join("");
+function vWeeks(){const w=[...document.querySelectorAll("#vWk input:checked")].map(x=>+x.value);LS.set("cp-vweeks",w);return w.length?w:[9,10,11,12,13,14];}
+const VMODE={en2ko:"영어 → 한국어 뜻",ko2en:"한국어 → 영어",def2en:"설명 → 영어 용어",type:"영어로 직접 쓰기"};
+function vMake(v,m){
+  const it={en:v.en,m:m};
+  if(m!=="type"){
+    const f=m==="en2ko"?"ko":"en";
+    const pool=shuf(VOC.filter(x=>x.en!==v.en&&x.w===v.w)).concat(shuf(VOC.filter(x=>x.w!==v.w)));
+    const ds=[];for(const x of pool){if(x[f]!==v[f]&&!ds.includes(x[f]))ds.push(x[f]);if(ds.length===3)break;}
+    it.opts=shuf([v[f]].concat(ds));it.a=it.opts.indexOf(v[f]);
+  }
+  return it;
+}
+function vNew(){
+  const W=vWeeks(),mode=$("#vMode").value,n=$("#vCnt").value,only=$("#vOnlyWrong").checked;
+  let pool;
+  if(only){const ww=LS.get(VW_KEY,{});pool=VOC.filter(v=>ww[v.en]);if(!pool.length){alert("틀린 단어가 아직 없어요.");return;}}
+  else pool=VOC.filter(v=>W.includes(v.w));
+  pool=shuf(pool);if(n!=="all")pool=pool.slice(0,+n);
+  const ms=Object.keys(VMODE);
+  VQ={only:only,items:pool.map(v=>vMake(v,mode==="mix"?ms[rint(0,3)]:mode)),ans:{},res:{},graded:false};
+  LS.set("cp-vq",VQ);vRender();
+}
+function vRight(it,m){
+  if(m===undefined||m==="")return false;
+  if(it.m!=="type")return +m===it.a;
+  const v=VBY[it.en],u=norm(m);
+  return [v.en].concat(v.alt).some(x=>norm(x)===u);
+}
+function vRender(){
+  const box=$("#vBox");
+  if(!VQ){box.innerHTML='<div class="card muted">범위·유형·문항 수를 고르고 「단어 퀴즈 만들기」를 누르세요.</div>';return;}
+  let h="";
+  if(VQ.graded){const r=VQ.items.filter((_,i)=>VQ.res[i]).length;h+='<div class="score">단어 퀴즈: '+r+" / "+VQ.items.length+" 정답</div>";}
+  VQ.items.forEach((it,i)=>{
+    const v=VBY[it.en];if(!v)return;const m=VQ.ans[i],g=VQ.graded,dis=g?" disabled":"";
+    let p=it.m==="en2ko"?"<b>"+v.en+"</b> 의 뜻은?":it.m==="ko2en"?"<b>"+v.ko+"</b> 을(를) 영어로 하면?":it.m==="def2en"?"「"+v.def+"」 — 이 개념의 영어 용어는?":"<b>"+v.ko+"</b> 을(를) 영어로 쓰세요 <span class='small muted'>("+v.def+")</span>";
+    h+='<div class="q'+(g?(VQ.res[i]?" right":" wrong"):"")+'"><div><span class="qn">'+(i+1)+'.</span><span class="tag">'+WEEKS[v.w]+'</span><span class="tag">'+VMODE[it.m]+"</span></div><div>"+p+"</div>";
+    if(it.m==="type")h+='<input type="text" data-v="'+i+'" value="'+esc(m||"")+'" placeholder="영어로 입력"'+dis+">";
+    else h+=it.opts.map((o,k)=>'<label><input type="radio" name="v'+i+'" data-v="'+i+'" value="'+k+'"'+(m!==undefined&&+m===k?" checked":"")+dis+"> "+LET[k]+". "+o+"</label>").join("");
+    if(g)h+='<div class="fb">'+(VQ.res[i]?"✅ 정답":"❌ 오답"+(it.m==="type"?" · 내 답: "+esc(m||"(무응답)"):""))+"<br><b>"+v.en+"</b> = "+v.ko+"<br><span class='small'>"+v.def+"</span></div>";
+    h+="</div>";
+  });
+  h+=VQ.graded?'<button class="btn" id="vAgain">🔄 단어 퀴즈 다시 만들기</button>':'<button class="btn" id="vGrade">✅ 채점하기</button>';
+  box.innerHTML=h;
+  const gb=$("#vGrade");if(gb)gb.onclick=vGrade;
+  const ab=$("#vAgain");if(ab)ab.onclick=()=>{vNew();window.scrollTo(0,$("#vBox").offsetTop-60);};
+}
+function vGrade(){
+  const ww=LS.get(VW_KEY,{});
+  VQ.items.forEach((it,i)=>{const r=vRight(it,VQ.ans[i]);VQ.res[i]=r;
+    if(!r)ww[it.en]=(ww[it.en]||0)+1;else if(VQ.only)delete ww[it.en];});
+  LS.set(VW_KEY,ww);VQ.graded=true;LS.set("cp-vq",VQ);vRender();window.scrollTo(0,$("#vBox").offsetTop-60);
+}
+$("#vBox").addEventListener("input",e=>{const i=e.target.dataset.v;if(i===undefined||VQ.graded)return;VQ.ans[i]=e.target.value;LS.set("cp-vq",VQ);});
+$("#vBox").addEventListener("change",e=>{const i=e.target.dataset.v;if(i===undefined||VQ.graded)return;VQ.ans[i]=e.target.value;LS.set("cp-vq",VQ);});
+$("#vNewBtn").onclick=vNew;
+function vList(){
+  let h="";Object.keys(WEEKS).forEach(w=>{const it=VOC.filter(v=>v.w==w);h+="<h3>"+WEEKS[w]+" ("+it.length+")</h3><div class='tw'><table><tr><th>영어</th><th>한국어</th><th>뜻</th></tr>"+it.map(v=>"<tr><td>"+v.en+"</td><td>"+v.ko+"</td><td>"+v.def+"</td></tr>").join("")+"</table></div>";});
+  $("#vList").innerHTML=h;$("#vCount").textContent=VOC.length;
+}
+function renderVW(){
+  const ww=LS.get(VW_KEY,{}),ks=Object.keys(ww).filter(k=>VBY[k]);
+  let h="<h3>📖 틀린 단어 ("+ks.length+")</h3>";
+  if(!ks.length)h+='<div class="card muted">단어 퀴즈에서 틀린 단어가 여기 모입니다.</div>';
+  else h+='<div class="tw"><table><tr><th>영어</th><th>한국어</th><th>뜻</th><th>틀린 횟수</th><th></th></tr>'+ks.sort((a,b)=>ww[b]-ww[a]).map(k=>{const v=VBY[k];return "<tr><td><b>"+v.en+"</b></td><td>"+v.ko+"</td><td class='small'>"+v.def+"</td><td>"+ww[k]+"</td><td><button class='btn red' data-vdel=\""+esc(k)+"\">삭제</button></td></tr>";}).join("")+"</table></div><p class='small muted'>단어 퀴즈 탭에서 「틀린 단어만」을 체크하면 이 단어들만 다시 풀 수 있어요.</p>";
+  $("#vwBox").innerHTML=h;
+}
+$("#vwBox").addEventListener("click",e=>{const k=e.target.dataset.vdel;if(!k)return;const ww=LS.get(VW_KEY,{});delete ww[k];LS.set(VW_KEY,ww);renderVW();});
+const _rwOrig=renderWrong;renderWrong=function(){_rwOrig();renderVW();};
+vList();vRender();
+
+/* ================= SYNC (폰·PC 오답 기록 공유, Firebase 클라우드 — 노트북 꺼져도 됨) ================= */
+(function(){
+  const SK=[WKEY,VW_KEY]; // 메모는 공유하지 않음 (기기마다 따로)
+  const CLOUD="https://sodium-inkwell-460304-u1-default-rtdb.asia-southeast1.firebasedatabase.app/cp-bofwldz9jciayqsghvun/sync.json";
+  const snap=()=>{const o={};SK.forEach(k=>o[k]=LS.get(k,k.startsWith("cp-memo")?"":{}));return o;};
+  function merge(a,b){const o={};SK.forEach(k=>{const x=a&&a[k],y=b&&b[k];
+    if(k.startsWith("cp-memo")){o[k]=!x?(y||""):!y?x:(x.length>=y.length?x:y);return;}
+    const r=Object.assign({},x||{});Object.entries(y||{}).forEach(([id,v])=>{const p=r[id];
+      if(p===undefined)r[id]=v;else if(typeof v==="number")r[id]=Math.max(p,v);else if((v.at||0)>(p.at||0))r[id]=v;});o[k]=r;});return o;}
+  if(location.hash==="#selftest")return;
+  const bar=document.createElement("div");bar.className="small muted";bar.style.margin="4px 0 10px";
+  $("#wrongBox").before(bar);
+  const status=(t)=>{bar.textContent=t;};
+  let applying=false,timer=null;
+  const origSet=LS.set.bind(LS);
+  LS.set=function(k,v){origSet(k,v);if(!applying&&SK.includes(k)){origSet("cp-sync-ts",Date.now());clearTimeout(timer);timer=setTimeout(push,600);}};
+  function apply(data){applying=true;SK.forEach(k=>{if(data[k]!==undefined)LS.set(k,data[k]);});applying=false;
+    ["memoFilm","memoBonus"].forEach(id=>{const el=$("#"+id);if(el&&document.activeElement!==el)el.value=LS.get("cp-"+id,"");});
+    renderWrong();}
+  const hhmm=()=>new Date().toTimeString().slice(0,5);
+  async function push(){const ts=LS.get("cp-sync-ts",Date.now());
+    try{const r=await fetch(CLOUD,{method:"PUT",body:JSON.stringify({ts:ts,data:JSON.stringify(snap())})});
+      if(!r.ok)throw 0;status("☁️ 폰·PC 기록 공유 중 · "+hhmm()+" 저장됨");}catch(e){status("⚠️ 인터넷 연결 안 됨 — 이 기기에만 저장 중 (연결되면 자동으로 올립니다)");}}
+  async function pull(){try{const r=await fetch(CLOUD,{cache:"no-store"});if(!r.ok)throw 0;const raw=(await r.json())||{ts:0,data:null};
+      const s={ts:raw.ts||0,data:raw.data?JSON.parse(raw.data):null};
+      const lt=LS.get("cp-sync-ts",0);
+      if(!LS.get("cp-sync-joined",false)){apply(merge(s.data||{},snap()));origSet("cp-sync-joined",true);origSet("cp-sync-ts",Date.now());await push();return;}
+      if(s.data&&s.ts>lt){apply(s.data);origSet("cp-sync-ts",s.ts);}
+      else if(lt>s.ts){await push();return;}
+      status("☁️ 폰·PC 기록 공유 중 · "+hhmm()+" 확인");
+    }catch(e){status("⚠️ 인터넷 연결 안 됨 — 이 기기에만 저장 중 (연결되면 자동으로 올립니다)");}}
+  if(location.hash.startsWith("#import=")){try{const d=JSON.parse(decodeURIComponent(location.hash.slice(8)));apply(merge(snap(),d));origSet("cp-sync-ts",Date.now());}catch(e){}
+    history.replaceState(null,"",location.pathname);}
+  pull();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull();});
+  setInterval(()=>{if(!document.hidden)pull();},15000);
+})();
+
+/* ================= SELF TEST (#selftest) ================= */
+if(location.hash==="#selftest"){
+  const out={err:[]};
+  try{
+    localStorage.removeItem(WKEY);
+    let bad=0;
+    for(let k=0;k<60;k++){newQuiz();const c={};Q.qs.forEach(q=>c[q.t]=(c[q.t]||0)+1);
+      if(c.tf!==6||c.mc!==11||c.sa!==5||c.es!==1||c.bn!==1)bad++;
+      Q.qs.forEach(q=>{if(q.t==="mc"&&(q.a<0||q.a>=q.opts.length||new Set(q.opts).size!==q.opts.length))bad++;});}
+    out.badQuizzes=bad;
+    let gr=0;for(let k=0;k<200;k++){if(genRule())gr++;}out.genRuleOk=gr;
+    let gm=0;for(let k=0;k<200;k++){if(genMulti())gm++;}out.genMultiOk=gm;
+    const kr=/[가-힣]/;out.koreanInQuestions=BANK.concat([genRule(),genMulti(),genBalance()]).filter(q=>kr.test(q.q+(q.opts||[]).join("")+(q.t==="sa"?q.a[0]:""))).map(q=>q.id);
+    newQuiz();Q.qs.forEach((q,i)=>{if(q.t==="tf")Q.ans[i]=String(!q.a);if(q.t==="mc")Q.ans[i]=String((q.a+1)%q.opts.length);if(q.t==="sa")Q.ans[i]=i%2?q.a[0]:"wrong";});
+    grade();out.wrongAfterGrade=Object.keys(LS.get(WKEY,{})).length;
+    out.questionsHaveKorean=[...document.querySelectorAll("#quizBox .q")].some(c=>kr.test(c.children[1].innerText+[...c.querySelectorAll(":scope > label")].map(l=>l.innerText).join("")));out.exNotKorean=BANK.filter(q=>!kr.test(q.ex||q.model)).map(q=>q.id).concat([genRule(),genMulti(),genBalance()].filter(q=>!kr.test(q.ex)).map(q=>q.id));out.fbKoreanCount=[...document.querySelectorAll("#quizBox .fb")].filter(x=>x.innerText.includes("해설")||x.innerText.includes("모범 답안")).length;
+    retryWrong();out.retryLen=Q.qs.length;
+    Q.qs.forEach((q,i)=>{if(q.t==="tf")Q.ans[i]=String(q.a);if(q.t==="mc")Q.ans[i]=String(q.a);if(q.t==="sa")Q.ans[i]=q.a[0];});
+    grade();out.wrongAfterRetry=Object.keys(LS.get(WKEY,{})).length;
+    out.saTests=[saCorrect({a:["compliance","순응"]},"Compliance"),saCorrect({a:["descriptive","서술적"]},"descriptive norm"),saCorrect({a:["consideration","consideration set"]},"inept set"),saCorrect({a:["cultivation","배양"]},"Cultivation Theory"),saCorrect({a:["elimination-by-aspects","eba"]},"EBA")];
+    out.bank={tf:TF_RAW.length,mc:MC_RAW.length,sa:SA_RAW.length,es:ES_RAW.length,bn:BN_RAW.length};
+    localStorage.removeItem(WKEY);localStorage.removeItem("cp-quiz-en-v1");
+  }catch(e){out.err.push(String(e&&e.stack||e));}
+  const d=document.createElement("pre");d.id="selftest";d.textContent=JSON.stringify(out);document.body.appendChild(d);
+}
+
+window.addEventListener("error",e=>{const d=document.createElement("pre");d.className="jserr";d.textContent="JSERR "+e.message;document.body.appendChild(d);});
+</script>
+</body>
+</html>
